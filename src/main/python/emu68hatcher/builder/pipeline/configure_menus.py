@@ -47,9 +47,20 @@ _HATCHER_PREFS_STACK = 65536
 # p96_modern: editor exists only in the user-supplied modern Picasso96 archive, not the aminet one.
 # wb_launch: Workbench mode keeps the icon stack and tooltypes for editors that need them.
 _PREFS_ENTRIES: tuple[dict, ...] = (
+    {"title": "AAText", "exe": "Prefs/AATextPrefs", "requires": ("aatext",), "wb_launch": True},
     {"title": "AHI", "exe": "Prefs/AHI", "requires": ("ahi", "ahi6"), "wb_launch": True},
+    # the Prefs/BirdiePrefs icon is an IconX script that only runs bprefs
+    {"title": "Birdie", "exe": "Prefs/bprefs", "requires": ("birdie_prefs",)},
     {"title": "DefaultIcons", "exe": "Prefs/DefaultIcons"},
     {"title": "Font", "exe": "Prefs/Font"},
+    {
+        "title": "FullPalette",
+        "exe": "Prefs/FullPalette",
+        "requires": ("fullpalette",),
+        "wb_launch": True,
+    },
+    # VisualPrefs' editor; installed without an icon, so no Workbench start
+    {"title": "GUI", "exe": "Prefs/GUI", "requires": ("visualprefs",)},
     {"title": "IControl", "exe": "Prefs/IControl"},
     {"title": "Input", "exe": "Prefs/Input"},
     {"title": "Locale", "exe": "Prefs/Locale"},
@@ -59,6 +70,7 @@ _PREFS_ENTRIES: tuple[dict, ...] = (
         "requires": ("magicmenu",),
         "wb_launch": True,
     },
+    {"title": "MCP", "exe": "Prefs/MCPPrefs", "requires": ("mcp",), "wb_launch": True},
     {"title": "MUI", "exe": "Programs/MUI/MUI", "requires": ("mui38", "mui5"), "wb_launch": True},
     {"title": "Overscan", "exe": "Prefs/Overscan"},
     {
