@@ -11,8 +11,8 @@ versions:
 # built from the hatcher-updater repo and pinned by scripts/sync-native-tools.py
 download:
   source: web
-  url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/701f5825a9b1cf73a1a98d478ce7e327-Hatcher-Updater.lha
-  hash: 701f5825a9b1cf73a1a98d478ce7e327
+  url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/0c980b21d9c03f34e3e1e1eae241b42a-Hatcher-Updater.lha
+  hash: 0c980b21d9c03f34e3e1e1eae241b42a
   filename: Hatcher-Updater.lha
 install:
 - from: Hatcher-Updater
