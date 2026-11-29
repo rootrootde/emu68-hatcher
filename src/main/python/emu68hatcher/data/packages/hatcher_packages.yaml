@@ -11,8 +11,8 @@ versions:
 # built from the hatcher-packages repo and pinned by scripts/sync-native-tools.py
 download:
   source: web
-  url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/1f0854506d62c792997d981c24f9bc64-Hatcher-Packages.lha
-  hash: 1f0854506d62c792997d981c24f9bc64
+  url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/c292c29af0db0a35761f9ec2d78fa9cb-Hatcher-Packages.lha
+  hash: c292c29af0db0a35761f9ec2d78fa9cb
   filename: Hatcher-Packages.lha
 install:
 - from: Hatcher-Packages

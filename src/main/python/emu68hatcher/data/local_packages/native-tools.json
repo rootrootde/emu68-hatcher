@@ -2,12 +2,12 @@
   "hatcher-packages": {
     "archive": ".build/Hatcher-Packages.lha",
     "built_clean": true,
-    "commit": "be6917f3945956fb71f2ffab88e827807a88c7fa",
+    "commit": "f44985173644ca55dcbdeefabb3263823110f46d",
     "file": "Hatcher-Packages.lha",
-    "md5": "1f0854506d62c792997d981c24f9bc64",
+    "md5": "c292c29af0db0a35761f9ec2d78fa9cb",
     "repository": "hatcher-packages",
-    "sha256": "2c44c5b0c055adbd0a129b152a72af8154cdf77a12bec920ca36edaf993dc3f7",
-    "size": 333650
+    "sha256": "8c24443272ce4d90e64362e2516eba8a93408c0a4c730970714f18e68f74d61d",
+    "size": 335181
   },
   "hatcher-prefs": {
     "archive": ".build/Hatcher-Prefs.lha",
