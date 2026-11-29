@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 
 INSTALLATION_FILE = "Emu68-Hatcher/Installation.json"
 INSTALLATION_FORMAT = "hatcher-installation-1"
-_SETTINGS_TOOLS = ("hatcher_prefs", "hatcher_packages")
+_SETTINGS_TOOLS = ("hatcher_prefs", "hatcher_updater")
 
 
 def _boot_files(staging_dir) -> dict[str, str]:

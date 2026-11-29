@@ -1,14 +1,4 @@
 {
-  "hatcher-packages": {
-    "archive": ".build/Hatcher-Packages.lha",
-    "built_clean": true,
-    "commit": "aa5f0c12b23233082c382f867aff2355c08bd11b",
-    "file": "Hatcher-Packages.lha",
-    "md5": "1165634d8cdaf47daea4ecc851916bf0",
-    "repository": "hatcher-packages",
-    "sha256": "dd6ad04f5a9f4a56905ebfcd88bec4254365295b2da567714fe8ed39e8ee9cea",
-    "size": 335279
-  },
   "hatcher-prefs": {
     "archive": ".build/Hatcher-Prefs.lha",
     "built_clean": true,
@@ -18,5 +8,15 @@
     "repository": "hatcher-prefs",
     "sha256": "d420c851d44e9b59afb9acab8374572397122499a533517f717e1ce9a72b970b",
     "size": 55584
+  },
+  "hatcher-updater": {
+    "archive": ".build/Hatcher-Updater.lha",
+    "built_clean": true,
+    "commit": "2fa8512d6d841a41389fcd262abd1ab516b2f732",
+    "file": "Hatcher-Updater.lha",
+    "md5": "701f5825a9b1cf73a1a98d478ce7e327",
+    "repository": "hatcher-updater",
+    "sha256": "9f7610381dc0131ce12fd48df965e880e3f18356b1f78a053207203e4d2e55c9",
+    "size": 335249
   }
 }

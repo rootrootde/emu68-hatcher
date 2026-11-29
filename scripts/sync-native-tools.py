@@ -23,7 +23,7 @@ LOCK = DATA / "local_packages/native-tools.json"
 # (repo, package YAML name, archive file under BUILD_DIR)
 TOOLS = (
     ("hatcher-prefs", "hatcher_prefs", "Hatcher-Prefs.lha"),
-    ("hatcher-packages", "hatcher_packages", "Hatcher-Packages.lha"),
+    ("hatcher-updater", "hatcher_updater", "Hatcher-Updater.lha"),
 )
 SUBMODULES = ("lib",)  # git archive skips gitlinks, so these are exported separately
 BUILD_DIR = ".build"  # relative to the repo root

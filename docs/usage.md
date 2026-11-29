@@ -76,9 +76,9 @@ addresses and DNS. Every network stack installs it. Open it from **Network →
 Network Settings** or the **Network Settings** icon in **SYS:Utilities**. Save keeps
 the replaced files under **SYS:Emu68-Hatcher/Backup/Network/**.
 
-**Hatcher Packages**, also in **System Tools**, installs and updates programs on
+**Hatcher Updater**, also in **System Tools**, installs and updates programs on
 the Amiga from the same signed package list the desktop app uses. Open it from
-**System → Hatcher Packages**. **Update list** downloads the current list, **Install**
+**System → Hatcher Updater**. **Update list** downloads the current list, **Install**
 adds a package or updates an installed one, **Update all** updates every installed
 package, itself included, and **Undo last change** takes the last change back. A
 file you changed yourself is kept as it is. System parts such as drivers and the

@@ -1,0 +1,31 @@
+name: hatcher_updater
+friendly_name: Hatcher Updater
+group: System Tools
+description: 'installs and updates programs from the Hatcher package list'
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+# built from the hatcher-updater repo and pinned by scripts/sync-native-tools.py
+download:
+  source: web
+  url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/701f5825a9b1cf73a1a98d478ce7e327-Hatcher-Updater.lha
+  hash: 701f5825a9b1cf73a1a98d478ce7e327
+  filename: Hatcher-Updater.lha
+install:
+- from: Hatcher-Updater
+  to: Emu68-Hatcher/Tools/
+  recursive: true
+menu_entry:
+  title: Hatcher Updater
+  path: Emu68-Hatcher/Tools/Hatcher-Updater/Hatcher-Updater
+  menu: System
+  wb_launch: true
+default: true
+# AmiSSL checks the package list signature and fetches over HTTPS, xadmaster extracts archives
+requires:
+- mui
+- amissl
+- xadmaster

@@ -104,7 +104,7 @@ validation leaves the last compatible cache available.
 
 ## Amiga tools
 
-Hatcher Packages on the Amiga reads **manifest-v2.json** and installs and updates
+Hatcher Updater on the Amiga reads **manifest-v2.json** and installs and updates
 packages from its catalog. The build receipts in
 **Emu68-Hatcher/Packages/build-receipts.json** tell it what the card build installed:
 each package's files and MD5 **hash**, and **local** for packages from the user's own
@@ -112,10 +112,10 @@ package files, which it does not update. The publish workflow also writes
 **emu68-releases-v1.json**, the signed export of **data/reference/emu68_releases.yaml**,
 next to the manifests with the same revision.
 
-Hatcher Prefs and Hatcher Packages are packages like any other, pinned by MD5 to an
+Hatcher Prefs and Hatcher Updater are packages like any other, pinned by MD5 to an
 archive on the archive mirror. A new build reaches cards and running Amigas like this:
 
-1. Commit the change in the tool's repo (**hatcher-prefs** or **hatcher-packages**).
+1. Commit the change in the tool's repo (**hatcher-prefs** or **hatcher-updater**).
 2. Run **scripts/sync-native-tools.py --build**. It builds the committed tree in a
    clean export, writes **.build/\<md5\>-\<name\>.lha** in the tool's repo, copies it
    into the download cache, and updates the package YAML and
