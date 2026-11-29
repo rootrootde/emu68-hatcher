@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Copy the Hatcher-Prefs archive from the sibling hatcher-prefs repo into local_packages."""
+"""Pin the Hatcher tool archives from their sibling repos to the archive mirror."""
 
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -11,18 +12,24 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "src/main/python/emu68hatcher/data"
-LOCAL = DATA / "local_packages"
-LOCK = LOCAL / "native-tools.json"
+sys.path.insert(0, str(ROOT / "src" / "main" / "python"))
 
-NAME = "hatcher-prefs"  # key in native-tools.json
-REPO = "hatcher-prefs"
+from emu68hatcher.builder.host.downloads import archive_asset_name, archive_mirror_url  # noqa: E402
+from emu68hatcher.utils.paths import get_cache_dir  # noqa: E402
+
+DATA = ROOT / "src/main/python/emu68hatcher/data"
+LOCK = DATA / "local_packages/native-tools.json"
+
+# (repo, package YAML name, archive file under BUILD_DIR)
+TOOLS = (
+    ("hatcher-prefs", "hatcher_prefs", "Hatcher-Prefs.lha"),
+    ("hatcher-packages", "hatcher_packages", "Hatcher-Packages.lha"),
+)
 SUBMODULES = ("lib",)  # git archive skips gitlinks, so these are exported separately
-ARCHIVE = ".build/Hatcher-Prefs.lha"  # relative to the repo root
 BUILD_DIR = ".build"  # relative to the repo root
 SEED = ("deps",)  # dependency paths under BUILD_DIR copied into a clean export
 COMMAND = ("make", "dist")  # its Makefile calls docker
-DEST = "Hatcher-Prefs.lha"  # file name under local_packages
+UPLOAD = "gh release upload archives {} -R rootrootde/emu68-hatcher-archives"
 
 
 def _git(repo: Path, *args: str) -> str:
@@ -45,21 +52,30 @@ def _copy_tree(src: Path, dst: Path) -> None:
         shutil.copy2(src, dst)
 
 
-def _clean_build(repo: Path, commit: str, work: Path) -> Path:
-    export = work / REPO
+def _copy_file(src: Path, dst: Path) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(dst.name + ".tmp")
+    shutil.copyfile(src, tmp)
+    tmp.replace(dst)
+
+
+def _clean_build(repo: Path, commit: str, archive: str, work: Path) -> Path:
+    name = repo.name
+    export = work / name
     export.mkdir()
-    archive = subprocess.run(
+    tree = subprocess.run(
         ["git", "-C", str(repo), "archive", "--format=tar", commit],
         check=True,
         capture_output=True,
     ).stdout
-    subprocess.run(["tar", "-x", "-C", str(export)], input=archive, check=True)
+    subprocess.run(["tar", "-x", "-C", str(export)], input=tree, check=True)
     for rel in SUBMODULES:
         sub = repo / rel
         if not (sub / ".git").exists():
             raise SystemExit(
-                f"{REPO}: submodule {rel} not checked out; run git submodule update --init"
+                f"{name}: submodule {rel} not checked out; run git submodule update --init"
             )
+        # the pinned commit may not be pushed yet, so export it from the local checkout
         pinned = _git(repo, "rev-parse", f"{commit}:{rel}")
         tree = subprocess.run(
             ["git", "-C", str(sub), "archive", "--format=tar", pinned],
@@ -71,52 +87,77 @@ def _clean_build(repo: Path, commit: str, work: Path) -> Path:
     for rel in SEED:
         src = repo / BUILD_DIR / rel
         if not src.exists():
-            raise SystemExit(f"{REPO}: missing dependency {src}; run its deps target first")
+            raise SystemExit(f"{name}: missing dependency {src}; run its deps target first")
         _copy_tree(src, export / BUILD_DIR / rel)
-    print(f"{REPO}: building {commit[:12]} in {export}", flush=True)
+    print(f"{name}: building {commit[:12]} in {export}", flush=True)
     result = subprocess.run(list(COMMAND), cwd=export, capture_output=True, text=True)
     if result.returncode:
         sys.stderr.write(result.stdout[-4000:] + result.stderr[-4000:])
-        raise SystemExit(f"{REPO}: build failed ({result.returncode})")
-    built = export / ARCHIVE
+        raise SystemExit(f"{name}: build failed ({result.returncode})")
+    built = export / BUILD_DIR / archive
     if not built.is_file():
-        raise SystemExit(f"{REPO}: build produced no {ARCHIVE}")
+        raise SystemExit(f"{name}: build produced no {BUILD_DIR}/{archive}")
     return built
 
 
-def sync(siblings: Path, build: bool, lock: dict) -> None:
-    repo = siblings / REPO
+def _update_package(path: Path, url: str, md5: str, filename: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    for key, value in (("url", url), ("hash", md5), ("filename", filename)):
+        text, count = re.subn(rf"(?m)^  {key}:.*$", f"  {key}: {value}", text)
+        if count != 1:
+            raise SystemExit(f"{path}: expected exactly one download {key} line")
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def sync(name: str, package: str, archive: str, siblings: Path, build: bool, lock: dict) -> None:
+    yaml_path = DATA / "packages" / f"{package}.yaml"
+    if not yaml_path.is_file():
+        print(f"{name}: no {yaml_path.name} yet, skipped")
+        return
+    repo = siblings / name
     if not (repo / ".git").exists():
-        raise SystemExit(f"{NAME}: no git checkout at {repo}")
+        raise SystemExit(f"{name}: no git checkout at {repo}")
     commit = _git(repo, "rev-parse", "HEAD")
     # a prebuilt archive may contain uncommitted work; --build exports the commit itself
     if not build and _git(repo, "status", "--porcelain", "--untracked-files=no"):
-        raise SystemExit(f"{NAME}: {repo} has uncommitted changes; commit them or pass --build")
+        raise SystemExit(f"{name}: {repo} has uncommitted changes; commit them or pass --build")
 
+    entry = lock.get(name, {})
+    pinned = repo / BUILD_DIR / archive_asset_name(entry.get("md5", ""), archive)
     with tempfile.TemporaryDirectory(prefix="native-tools-") as tmp:
-        if build:
-            source = _clean_build(repo, commit, Path(tmp))
+        # a rebuild of the same commit gets new lha timestamps, so keep the pinned archive
+        if entry.get("commit") == commit and pinned.is_file():
+            source, build = pinned, entry["built_clean"]
+            print(f"{name}: {commit[:12]} already pinned, keeping {pinned.name}")
+        elif build:
+            source = _clean_build(repo, commit, archive, Path(tmp))
         else:
-            source = repo / ARCHIVE
+            source = repo / BUILD_DIR / archive
             if not source.is_file():
-                raise SystemExit(f"{NAME}: {source} missing; build it or pass --build")
+                raise SystemExit(f"{name}: {source} missing; build it or pass --build")
             committed = int(_git(repo, "log", "-1", "--format=%ct"))
             if source.stat().st_mtime < committed:
-                raise SystemExit(f"{NAME}: {source} is older than {commit[:12]}; pass --build")
-        dest = LOCAL / DEST
-        shutil.copyfile(source, dest)
+                raise SystemExit(f"{name}: {source} is older than {commit[:12]}; pass --build")
+        md5 = _digest(source, "md5")
+        named = repo / BUILD_DIR / archive_asset_name(md5, archive)
+        if source != named:
+            _copy_file(source, named)
 
-    lock[NAME] = {
-        "repository": REPO,
+    # pinned by md5, so the cache takes the file without a .url sidecar
+    _copy_file(named, get_cache_dir() / "downloads" / package / archive)
+    _update_package(yaml_path, archive_mirror_url(md5, archive), md5, archive)
+    lock[name] = {
+        "repository": name,
         "commit": commit,
-        "archive": ARCHIVE,
+        "archive": f"{BUILD_DIR}/{archive}",
         "built_clean": build,
-        "file": DEST,
-        "size": dest.stat().st_size,
-        "sha256": _digest(dest, "sha256"),
-        "md5": _digest(dest, "md5"),
+        "file": archive,
+        "size": named.stat().st_size,
+        "sha256": _digest(named, "sha256"),
+        "md5": md5,
     }
-    print(f"{NAME}: {DEST} from {commit[:12]} sha256 {lock[NAME]['sha256']}")
+    print(f"{name}: {archive} from {commit[:12]} md5 {md5} sha256 {lock[name]['sha256']}")
+    print(f"{name}: upload with: {UPLOAD.format(named)}")
 
 
 def main() -> int:
@@ -126,10 +167,12 @@ def main() -> int:
     args = parser.parse_args()
 
     lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
-    sync(args.siblings.resolve(), args.build, lock)
-    LOCK.write_text(
-        json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
-    )
+    for name, package, archive in TOOLS:
+        sync(name, package, archive, args.siblings.resolve(), args.build, lock)
+        # written per tool so a later failure keeps the record of what was pinned
+        LOCK.write_text(
+            json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+        )
     return 0
 
 

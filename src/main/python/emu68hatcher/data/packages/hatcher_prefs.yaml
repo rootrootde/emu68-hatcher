@@ -8,10 +8,11 @@ versions:
 - 3.2.2.1
 - 3.2.3
 - '3.9'
-# archive synced from the hatcher-prefs repo by scripts/sync-native-tools.py
+# built from the hatcher-prefs repo and pinned by scripts/sync-native-tools.py
 download:
-  source: local
-  path: Hatcher-Prefs.lha
+  source: web
+  url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/7ad4ac1f5e0ef2d7b26e878c909049fe-Hatcher-Prefs.lha
+  hash: 7ad4ac1f5e0ef2d7b26e878c909049fe
   filename: Hatcher-Prefs.lha
 install:
 # the Network Settings icon and the System menu name SYS:C/Hatcher-Prefs
