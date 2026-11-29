@@ -112,10 +112,15 @@ class CatalogSnapshot:
     revision: int
     source_commit: str
     _content: bytes = field(repr=False)
+    # names that come from the user's own package files
+    local: frozenset[str] = frozenset()
 
     @classmethod
-    def create(cls, data: CatalogData, *, id="bundled", revision=0, source_commit="bundled"):
-        return cls(id, revision, source_commit, data.model_dump_json(by_alias=True).encode())
+    def create(
+        cls, data: CatalogData, *, id="bundled", revision=0, source_commit="bundled", local=()
+    ):
+        content = data.model_dump_json(by_alias=True).encode()
+        return cls(id, revision, source_commit, content, frozenset(local))
 
     def data(self) -> CatalogData:
         return CatalogData.model_validate_json(self._content)
@@ -254,10 +259,12 @@ def _merge_extra_packages(snapshot: CatalogSnapshot, files: list[Path]) -> Catal
     logger = logging.getLogger(__name__)
     data = snapshot.data()
     packages = dict(data.packages)
+    local = set()
     for path in files:
         try:
             package = Package.model_validate(read_catalog_yaml(path))
             packages[package.name] = package
+            local.add(package.name)
         except (OSError, ValueError, yaml.YAMLError) as error:
             logger.warning(f"Ignoring package file {path}: {error}")
     try:
@@ -271,4 +278,5 @@ def _merge_extra_packages(snapshot: CatalogSnapshot, files: list[Path]) -> Catal
         id=snapshot.id + _EXTRA_SUFFIX,
         revision=snapshot.revision,
         source_commit=snapshot.source_commit,
+        local=local,
     )

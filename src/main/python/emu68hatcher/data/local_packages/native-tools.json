@@ -1,4 +1,14 @@
 {
+  "hatcher-packages": {
+    "archive": ".build/Hatcher-Packages.lha",
+    "built_clean": true,
+    "commit": "be6917f3945956fb71f2ffab88e827807a88c7fa",
+    "file": "Hatcher-Packages.lha",
+    "md5": "1f0854506d62c792997d981c24f9bc64",
+    "repository": "hatcher-packages",
+    "sha256": "2c44c5b0c055adbd0a129b152a72af8154cdf77a12bec920ca36edaf993dc3f7",
+    "size": 333650
+  },
   "hatcher-prefs": {
     "archive": ".build/Hatcher-Prefs.lha",
     "built_clean": true,

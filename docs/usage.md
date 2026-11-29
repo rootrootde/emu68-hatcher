@@ -70,11 +70,20 @@ Ethernet, WiFi, USB, NVMe, I2C clock support and diagnostic tools are separate
 packages; a network stack brings the Ethernet and WiFi drivers with it. USB and
 NVMe are offered only for Emu68 versions that support them.
 
-**Hatcher Prefs** in the **Utilities** group is Hatcher's own network window for
+**Hatcher Prefs** in the **System Tools** group is Hatcher's own network window for
 the Amiga: connect, disconnect, check the connection, WiFi name and password,
 addresses and DNS. Every network stack installs it. Open it from **Network →
 Network Settings** or the **Network Settings** icon in **SYS:Utilities**. Save keeps
 the replaced files under **SYS:Emu68-Hatcher/Backup/Network/**.
+
+**Hatcher Packages**, also in **System Tools**, installs and updates programs on
+the Amiga from the same signed package list the desktop app uses. Open it from
+**System → Hatcher Packages**. **Update list** downloads the current list, **Install**
+adds a package or updates an installed one, **Update all** updates every installed
+package, itself included, and **Undo last change** takes the last change back. A
+file you changed yourself is kept as it is. System parts such as drivers and the
+network stack can be updated but not removed. Packages the card got from your own
+package files are not updated from the list.
 
 The **Fonts** group has four optional packs: Workbench (Apparent, Dina,
 Terminus), MagicWB (XEN, XHelvetica, XCourier), Retro, and Scalable (Bitstream

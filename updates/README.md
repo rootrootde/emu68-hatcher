@@ -104,11 +104,28 @@ validation leaves the last compatible cache available.
 
 ## Amiga tools
 
-No Amiga tool that reads these files ships with Hatcher. The publish workflow
-writes **emu68-releases-v1.json**, the signed export of
-**data/reference/emu68_releases.yaml**, next to the manifests with the same revision.
-The build receipts in **Emu68-Hatcher/Packages/build-receipts.json** record each
-package's MD5 **hash**; no Amiga tool reads them.
+Hatcher Packages on the Amiga reads **manifest-v2.json** and installs and updates
+packages from its catalog. The build receipts in
+**Emu68-Hatcher/Packages/build-receipts.json** tell it what the card build installed:
+each package's files and MD5 **hash**, and **local** for packages from the user's own
+package files, which it does not update. The publish workflow also writes
+**emu68-releases-v1.json**, the signed export of **data/reference/emu68_releases.yaml**,
+next to the manifests with the same revision.
+
+Hatcher Prefs and Hatcher Packages are packages like any other, pinned by MD5 to an
+archive on the archive mirror. A new build reaches cards and running Amigas like this:
+
+1. Commit the change in the tool's repo (**hatcher-prefs** or **hatcher-packages**).
+2. Run **scripts/sync-native-tools.py --build**. It builds the committed tree in a
+   clean export, writes **.build/\<md5\>-\<name\>.lha** in the tool's repo, copies it
+   into the download cache, and updates the package YAML and
+   **data/local_packages/native-tools.json**. A tool whose commit is already pinned
+   keeps its archive from **.build/**, because lha builds are not reproducible.
+3. Upload the archive with the **gh release upload** command the script prints.
+   Until then a card build without that file in its download cache cannot download
+   the package.
+4. Commit the YAML and **native-tools.json**, then publish the list as described
+   above. Amigas get the new build through **Update list** and **Update all**.
 
 ## Package checks
 

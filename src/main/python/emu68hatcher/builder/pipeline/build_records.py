@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 
 INSTALLATION_FILE = "Emu68-Hatcher/Installation.json"
 INSTALLATION_FORMAT = "hatcher-installation-1"
-_SETTINGS_TOOLS = ("hatcher_prefs",)
+_SETTINGS_TOOLS = ("hatcher_prefs", "hatcher_packages")
 
 
 def _boot_files(staging_dir) -> dict[str, str]:
@@ -71,6 +71,7 @@ def write_build_records(workflow: BuildWorkflow, image: CreatedImage) -> None:
         user_archives=user_archives,
         catalog=catalog,
         builder_version=__version__,
+        local=workflow.catalog.local,
     )
     write_json(resolve_staging_path(boot_root, RECEIPTS_FILE), receipts)
     for skipped in receipts["not_recorded"]:

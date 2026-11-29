@@ -147,6 +147,7 @@ def build_receipts(
     user_archives: set[str],
     catalog: dict,
     builder_version: str,
+    local: frozenset[str] = frozenset(),
 ) -> dict:
     """receipts for every package that left something on the image"""
     receipts = []
@@ -193,6 +194,9 @@ def build_receipts(
         if any(s.when_user_archive is not None for s in package.scripts) or (name in user_archives):
             # provenance only: never the archive path, key files or registration data
             receipt["user_archive"] = name in user_archives
+        if name in local:
+            # the Amiga tool leaves packages from the user's own package files alone
+            receipt["local"] = True
         receipts.append(receipt)
     return {
         "format": RECEIPTS_FORMAT,
