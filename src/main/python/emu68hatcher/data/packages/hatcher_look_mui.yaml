@@ -1,0 +1,19 @@
+name: hatcher_look_mui
+friendly_name: Hatcher Look MUI
+group: Appearance
+description: 'MUI 5 settings that go with Hatcher Look'
+default: false
+versions:
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+requires:
+- hatcher_look
+- mui5
+download:
+  source: local
+install:
+- from: Look/Prefs/Env-Archive/mui
+  to: Prefs/Env-Archive/
+- from: Look/Programs/MUI/Presets/AmigaOS3.prefs
+  to: Programs/MUI/Presets/

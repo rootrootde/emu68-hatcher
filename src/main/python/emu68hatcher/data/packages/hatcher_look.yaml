@@ -1,0 +1,35 @@
+name: hatcher_look
+friendly_name: Hatcher Look
+group: Appearance
+description: 'preset Workbench look (window gadgets, palette, fonts, pointer, menus) for VisualPrefs, FullPalette, TitleShadow, Birdie, MagicMenu, MCP and AAText; needs an RTG screen'
+default: false
+versions:
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+# the *_config and *_prefs entries make this install after them, so these files replace their defaults
+requires:
+- visualprefs
+- fullpalette
+- titleshadow
+- birdie
+- akdatatypes_png
+- aatext
+- magicmenu
+- mcp
+- fonts_dina
+- birdie_config
+- aatext_config
+- magicmenu_prefs
+- workbench_prefs
+download:
+  source: local
+install:
+- from: Look/Prefs/Env-Archive/*.prefs
+  to: Prefs/Env-Archive/
+- from: Look/Prefs/Env-Archive/Sys
+  to: Prefs/Env-Archive/
+- from: Look/Prefs/Env-Archive/MCP2
+  to: Prefs/Env-Archive/
+- from: Look/Prefs/Presets
+  to: Prefs/

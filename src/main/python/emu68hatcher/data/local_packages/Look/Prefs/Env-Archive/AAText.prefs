@@ -1,0 +1,14 @@
+# real TrueType widths instead of the bitmap cells (AATextPrefs: Appearance)
+gamma 0.80
+hinting normal
+real on
+kerning on
+cache 256
+fontmem 8192
+offscreen off
+aga off
+antialias on
+subpixel rgb
+lcdfilter light
+auto on
+charset latin1
