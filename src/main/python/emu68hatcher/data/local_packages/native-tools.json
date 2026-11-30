@@ -12,11 +12,11 @@
   "hatcher-updater": {
     "archive": ".build/Hatcher-Updater.lha",
     "built_clean": true,
-    "commit": "bec2627ff5608acd3514b88cb6f6f6ad291b9073",
+    "commit": "92e7a94c42068d301c7537bba37e9c09d103a445",
     "file": "Hatcher-Updater.lha",
-    "md5": "1f63d27d0160b1b53004d33c2249dbeb",
+    "md5": "b3e40551bf2d1de9db502e7649b27b0d",
     "repository": "hatcher-updater",
-    "sha256": "7f70cf985c8c6b2e8ba4d3bac18e84569556ca3ff958c3e0ff82d155ea82a3e1",
-    "size": 335568
+    "sha256": "100dc0fd050fa3594579a64aa3c61aae7481ee72723b4105a50e7b85a5f4976b",
+    "size": 335595
   }
 }
