@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from emu68hatcher.builder.errors import BuildError
 from emu68hatcher.builder.staging.scripts.generator import generate_boot_partition_files
 from emu68hatcher.builder.state import CreatedImage
+from emu68hatcher.config.constants import USB_STACKS
 from emu68hatcher.config.defaults import EMU68_BOOT_PARTITION_NAME
 from emu68hatcher.utils.paths import ensure_dir
 
@@ -144,7 +145,7 @@ def _generate_boot_config(
         if screen_mode == "Custom" and workflow.config.display.custom:
             custom_cvt = workflow.config.display.custom.to_cvt_string()
 
-    # otg_mode=1 only when the poseidon package is in the build - it flips the
+    # otg_mode=1 only when a usb stack is in the build - it flips the
     # pi4/cm4 usb-c controller into host mode for xhci.device unit 0
     from emu68hatcher.builder.pipeline._selection import get_resolution
 
@@ -156,7 +157,7 @@ def _generate_boot_config(
         custom_cvt=custom_cvt,
         rom_filename=rom_filename,
         emu68_version=workflow.config.emu68_version.value,
-        usb_otg="poseidon" in selected,
+        usb_otg=bool(USB_STACKS & set(selected)),
         boot_settings=workflow.config.emu68_boot,
         rgb2rtg_video=workflow.config.rgb2rtg.video if workflow.config.rgb2rtg.enabled else None,
     )

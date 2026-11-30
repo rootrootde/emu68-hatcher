@@ -14,3 +14,6 @@ MIN_AMIGA_PARTITION_SIZE: Final[int] = 10 * 1024 * 1024
 MAX_AMIGA_PARTITIONS: Final[int] = 10
 DEFAULT_BOOT_DEVICE: Final[str] = "SDH0"
 EMU68_BOOT_PARTITION_NAME: Final[str] = "EMU68BOOT"
+
+# usb stack packages; either puts the usb-c port in host mode (otg_mode=1)
+USB_STACKS: Final = frozenset({"poseidon", "neptune"})

@@ -29,6 +29,7 @@ from emu68hatcher import __version__
 from emu68hatcher.builder.host.disk_info import normalise_device
 from emu68hatcher.builder.staging.scripts.generator import render_boot_partition_files
 from emu68hatcher.config.boot_models import Emu68BootSettings
+from emu68hatcher.config.constants import USB_STACKS
 from emu68hatcher.config.display_models import CustomScreenMode
 from emu68hatcher.config.loader import load_config, save_config
 from emu68hatcher.config.schema import OutputType
@@ -453,7 +454,7 @@ class MainWindow(QMainWindow):
             custom_cvt=custom_cvt,
             rom_filename=self._current_boot_rom_filename(),
             emu68_version=self.emu68_tab.get_emu68_version().value,
-            usb_otg="poseidon" in self.packages_tab.resolution.selected,
+            usb_otg=bool(USB_STACKS & set(self.packages_tab.resolution.selected)),
             boot_settings=self._collect_emu68_boot_settings(),
             rgb2rtg_video=rgb.video if rgb.enabled else None,
         )

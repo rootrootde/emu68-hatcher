@@ -13,7 +13,7 @@ Runs on macOS, Linux and Windows.
 - Customizable [package set](packages.md), filtered for the chosen OS and Emu68 version: MUI, WHDLoad+WHDLoadWrapper, IBrowse, HippoPlayer, ViNCEd, font packs, ... plus your own package files
 - RTG via Picasso96, with optional full **Picasso96.lha**; experimental [RGB2RTG](usage.md#rgb2rtg) for the A1200 with PiStorm32-lite
 - Roadshow, MiamiDX or lwip-amiga networking with WiFi and Ethernet drivers, plus a Network Settings window on the Amiga; full Roadshow archive supported
-- USB (Poseidon), NVMe and I2C real-time clock support
+- USB (Poseidon or Neptune), NVMe and I2C real-time clock support
 - Partition layout editor (PFS3 + FFS), optional per-partition "extra content" folder to pre-load Work / Data volumes (WHDLoad games, backups, ...)
 - Build to an **.img** file (sparse by default), write it to an SD card after the build with optional verify, or write straight to the card
 - Build configs as JSON (save / load)
@@ -50,6 +50,7 @@ Bundled / downloaded at build time:
 - [7-Zip](https://github.com/ip7z/7zip) (GNU LGPL) - downloaded at install time, License.txt copied alongside the binary
 - [emu68-driver-stack](https://github.com/rondoval/emu68-driver-stack) by rondoval - lwip-amiga, genet, USB and NVMe drivers, downloaded at build time
 - [Poseidon USB stack](https://wiki.icomp.de/wiki/RapidRoad) by Chris Hodges - downloaded from the iComp wiki when USB support is selected
+- [Neptune USB stack](https://github.com/rondoval/neptune-usb-stack) by rondoval (AROS Public License), a fork of Poseidon - downloaded when selected
 - Aminet packages (MUI, HippoPlayer, IBrowse, akDatatypes, Picasso96, ...) - downloaded from [aminet.net](https://aminet.net) at build time; each ships its own readme with license
 
 [Code signing policy](https://github.com/rootrootde/emu68-hatcher#code-signing-policy)

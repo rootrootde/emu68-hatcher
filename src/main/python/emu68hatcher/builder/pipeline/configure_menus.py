@@ -72,6 +72,12 @@ _PREFS_ENTRIES: tuple[dict, ...] = (
     },
     {"title": "MCP", "exe": "Prefs/MCPPrefs", "requires": ("mcp",), "wb_launch": True},
     {"title": "MUI", "exe": "Programs/MUI/MUI", "requires": ("mui38", "mui5"), "wb_launch": True},
+    {
+        "title": "Neptune USB",
+        "exe": "Prefs/NeptuneUSB",
+        "requires": ("neptune",),
+        "wb_launch": True,
+    },
     {"title": "Overscan", "exe": "Prefs/Overscan"},
     {
         "title": "P96Prefs",

@@ -17,6 +17,11 @@ requires:
 - stackattack
 - emu68_usb
 - mui
+# one usb stack at a time (neptune)
+provides:
+- usb_stack
+conflicts:
+- usb_stack
 download:
   source: web
   url: https://wiki.icomp.de/w/images/4/40/PoseidonV4.lha
