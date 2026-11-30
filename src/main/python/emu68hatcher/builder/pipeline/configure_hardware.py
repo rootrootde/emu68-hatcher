@@ -177,6 +177,10 @@ def _seed_poseidon_config(workflow: BuildWorkflow, boot_staging: Path) -> None:
     seed = Path(__file__).parent.parent.parent / "data" / "reference" / "poseidon.psdc"
     if target is None or not seed.exists():
         return
+    # the seed names the 5.x driver; a catalog pinning another layout would leave it dangling
+    if resolve_source_path(boot_staging, "Devs/USBHardware/xhci-legacy.device") is None:
+        workflow.logger.warning("xhci-legacy.device not staged; Poseidon config not seeded")
+        return
     form = seed.read_bytes()
     data = target.read_bytes()
     offset = data.find(b"FORM")

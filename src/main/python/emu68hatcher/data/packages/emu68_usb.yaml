@@ -17,5 +17,5 @@ archive_package: emu68_driver_stack
 requires:
 - emu68_driver_libraries
 install:
-- from: Storage/DEVS/USBHardware/xhci.device
+- from: DEVS/USBHardware/xhci-legacy.device
   to: Devs/USBHardware/

@@ -2,7 +2,7 @@ name: lwip_amiga
 friendly_name: lwip-amiga
 group: Network
 description: 'fast open TCP/IP stack from the Emu68 driver stack (netdev genet, Roadshow-compatible commands)'
-upstream_version: '1.6'
+upstream_version: '1.9'
 versions:
 - '3.2'
 - 3.2.2.1
@@ -22,10 +22,7 @@ conflicts:
 install:
 - from: LIBS/bsdsocket.library
   to: Libs/
-# netdev genet.device: only this stack can open it. install order puts
-# emu68_ethernet (a dependency via network_config) first, so this copy wins
-- from: DEVS/Networks/genet.device
-  to: Devs/Networks/
+# genet.device comes from emu68_ethernet (required via network_config)
 - from: C/AddNetInterface
   to: C/
 - from: C/RemoveNetInterface
@@ -43,8 +40,6 @@ install:
 - from: C/traceroute
   to: C/
 - from: C/netinfo
-  to: C/
-- from: C/netdev-stats
   to: C/
 - from: C/mdns
   to: C/

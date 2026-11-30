@@ -19,7 +19,10 @@ requires:
 provides:
 - ethernet_driver
 install:
-- from: Storage/DEVS/Networks/genet.device
+- from: DEVS/Networks/genet.device
   to: Devs/Networks/
-- from: Storage/C/genet-stats
+- from: C/genet-stats
+  to: C/
+# sets genet's interrupt coalescing for every stack since genet.device 5.x
+- from: C/netdev-stats
   to: C/
