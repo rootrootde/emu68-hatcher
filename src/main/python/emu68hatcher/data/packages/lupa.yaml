@@ -2,7 +2,7 @@ name: lupa
 friendly_name: Lupa
 group: Commodities
 description: 'search bar for programs, games and files (Left Amiga + Space)'
-upstream_version: '1.1.11'
+upstream_version: '1.1.12'
 versions:
 - '3.1'
 - '3.2'
@@ -13,26 +13,26 @@ default: false
 download:
   source: aminet
   path: util/cdity/Lupa.lha
-  hash: 5074F91590AA59B49AB7AC7879269506
+  hash: 0D2D82FA960CEB72D9B4832B6B030D1D
   filename: Lupa.lha
 # same layout as the upstream installer's defaults: the 68020 binary (Lupa.000 is the
 # 68000 one) with LupaMac.dic in WBStartup, the shipped .info carries DONOTWAIT and
 # CX_POPUP=NO; Lupa-Prefs and Lupa-Update go to Prefs
 install:
-- from: Lupa-1.1.11/Lupa
+- from: Lupa-1.1.12/Lupa
   to: WBStartup/
-- from: Lupa-1.1.11/Lupa.info
+- from: Lupa-1.1.12/Lupa.info
   to: WBStartup/
-- from: Lupa-1.1.11/LupaMac.dic
+- from: Lupa-1.1.12/LupaMac.dic
   to: WBStartup/
-- from: Lupa-1.1.11/Lupa-Prefs
+- from: Lupa-1.1.12/Lupa-Prefs
   to: Prefs/
-- from: Lupa-1.1.11/Lupa-Prefs.info
+- from: Lupa-1.1.12/Lupa-Prefs.info
   to: Prefs/
-- from: Lupa-1.1.11/Lupa-Update
+- from: Lupa-1.1.12/Lupa-Update
   to: Prefs/
-- from: Lupa-1.1.11/Lupa-Update.info
+- from: Lupa-1.1.12/Lupa-Update.info
   to: Prefs/
 # the spanish catalog drawer has a latin1 name that does not survive extraction, so only german
-- from: Lupa-1.1.11/Catalogs/deutsch/lupa.catalog
+- from: Lupa-1.1.12/Catalogs/deutsch/lupa.catalog
   to: Locale/Catalogs/deutsch/
