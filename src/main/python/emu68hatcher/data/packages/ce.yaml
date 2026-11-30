@@ -2,6 +2,7 @@ name: ce
 friendly_name: CE
 group: System
 description: 'test if a dir is empty'
+upstream_version: '1.4'
 versions:
 - '3.1'
 - '3.2'

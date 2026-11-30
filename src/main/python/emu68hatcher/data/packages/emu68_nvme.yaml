@@ -2,6 +2,7 @@ name: emu68_nvme
 friendly_name: Pi NVMe
 group: Drivers
 description: Pi NVMe
+upstream_version: '1.9'
 versions:
 - '3.1'
 - '3.2'

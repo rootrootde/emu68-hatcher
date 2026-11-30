@@ -2,6 +2,7 @@ name: additem
 friendly_name: AddItem 2.1
 group: System
 description: 'native Workbench Tools menu entries'
+upstream_version: '2.1'
 versions:
 - '3.1'
 - '3.2'

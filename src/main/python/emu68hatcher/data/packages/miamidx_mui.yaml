@@ -2,6 +2,7 @@ name: miamidx_mui
 friendly_name: MiamiDX MUI
 group: System
 description: 'MUI interface modules for MiamiDX'
+upstream_version: '1.0c'
 versions:
 - '3.1'
 - '3.2'

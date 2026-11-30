@@ -2,6 +2,7 @@ name: fat95
 friendly_name: FAT95
 group: System
 description: 'FAT12/16/32 filesystem handler'
+upstream_version: '20261127'
 versions:
 - '3.1'
 - '3.2'

@@ -2,6 +2,7 @@ name: codesets
 friendly_name: codesets.library
 group: System
 description: 'character set conversion library'
+upstream_version: '6.22'
 versions:
 - '3.1'
 - '3.2'

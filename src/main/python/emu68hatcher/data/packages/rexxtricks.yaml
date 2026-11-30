@@ -2,6 +2,7 @@ name: rexxtricks
 friendly_name: RexxTricks
 group: Libraries
 description: 'ARexx extension library'
+upstream_version: '38.6'
 versions:
 - '3.1'
 - '3.2'

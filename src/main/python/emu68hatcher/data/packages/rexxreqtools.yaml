@@ -2,6 +2,7 @@ name: rexxreqtools
 friendly_name: RexxReqTools
 group: Libraries
 description: 'ARexx wrapper for reqtools.library'
+upstream_version: '2.9a'
 versions:
 - '3.1'
 - '3.2'

@@ -2,6 +2,7 @@ name: fonts_magicwb
 friendly_name: MagicWB fonts
 group: Fonts
 description: 'XEN, XHelvetica and XCourier'
+upstream_version: '2.1p'
 bundle: fonts_magicwb
 download:
   source: aminet

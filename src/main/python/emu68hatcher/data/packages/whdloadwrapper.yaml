@@ -3,6 +3,7 @@ friendly_name: WHDLoadWrapper
 group: Games
 bundle: whdload
 description: 'emu68-specific WHDLoad wrapper (for compatibility)'
+upstream_version: '0.20'
 versions:
 - '3.1'
 - '3.2'

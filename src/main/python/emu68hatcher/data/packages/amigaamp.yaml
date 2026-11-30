@@ -2,6 +2,7 @@ name: amigaamp
 friendly_name: AmigaAMP
 group: Music
 description: 'MP3 and audio player'
+upstream_version: '3.35'
 # no 3.1: AmigaAMP-Prefs needs ReAction window.class V41+ (absent on 3.1) and the recursive
 # copy drags it in with no per-file exclude
 versions:

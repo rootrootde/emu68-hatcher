@@ -2,6 +2,7 @@ name: identify
 friendly_name: Identify
 group: Libraries
 description: 'hardware/board identification librray'
+upstream_version: '45.2.1'
 versions:
 - '3.1'
 - '3.2'

@@ -2,6 +2,7 @@ name: winzoom
 friendly_name: WinZoom
 group: Commodities
 description: 'arrange windows with hotkeys'
+upstream_version: '1.0'
 versions:
 - '3.1'
 - '3.2'

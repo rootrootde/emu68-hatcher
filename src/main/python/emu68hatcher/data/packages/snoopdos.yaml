@@ -2,6 +2,7 @@ name: snoopdos
 friendly_name: SnoopDOS
 group: System Tools
 description: 'system call viewer'
+upstream_version: '3.11'
 versions:
 - '3.1'
 - '3.2'

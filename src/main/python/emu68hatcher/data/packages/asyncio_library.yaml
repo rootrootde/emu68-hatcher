@@ -2,6 +2,7 @@ name: asyncio_library
 friendly_name: asyncio.library
 group: System
 description: 'asynchronous file I/O library'
+upstream_version: '40.6'
 versions:
 - '3.1'
 - '3.2'

@@ -2,6 +2,7 @@ name: expat_library
 friendly_name: expat.library
 group: Libraries
 description: 'XML parser library'
+upstream_version: '4.3'
 versions:
 - '3.2'
 - 3.2.2.1

@@ -2,6 +2,7 @@ name: titlebar_image
 friendly_name: titlebar.image
 group: Libraries
 description: 'titlebar gadget images for ReAction programs'
+upstream_version: '40.18'
 # 3.9 ships 40.11 from the same author, this is 40.18
 versions:
 - '3.2'

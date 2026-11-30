@@ -2,6 +2,7 @@ name: fonts_topazpro
 friendly_name: TopazPro
 group: Fonts
 description: 'Topaz redrawn for square pixels, size 16'
+upstream_version: '1.0'
 bundle: fonts_retro
 download:
   source: aminet

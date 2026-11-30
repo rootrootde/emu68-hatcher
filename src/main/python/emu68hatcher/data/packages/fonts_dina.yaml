@@ -2,6 +2,7 @@ name: fonts_dina
 friendly_name: Dina
 group: Fonts
 description: 'fixed-width bitmap fonts, including bold and italic'
+upstream_version: '1'
 bundle: fonts_workbench
 download:
   source: aminet

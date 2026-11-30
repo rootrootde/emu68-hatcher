@@ -2,6 +2,7 @@ name: rtb_files_skick
 friendly_name: RTB Files - SKick
 group: System
 description: 'softkick RTB files for kickstart patching (WHDLoad)'
+upstream_version: '3.46'
 versions:
 - '3.1'
 - '3.2'

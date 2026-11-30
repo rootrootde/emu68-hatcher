@@ -2,6 +2,7 @@ name: toolsdaemon_patch
 friendly_name: ToolsDaemon 2.2 Patch
 group: System
 description: 'ToolsDaemon 2.2 binary updates'
+upstream_version: '2.2'
 versions:
 - '3.1'
 - '3.2'

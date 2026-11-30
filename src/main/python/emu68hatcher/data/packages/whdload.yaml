@@ -3,6 +3,7 @@ friendly_name: WHDLoad
 group: Games
 bundle: whdload
 description: 'runs amiga games+demos from HD'
+upstream_version: '20.1'
 versions:
 - '3.1'
 - '3.2'

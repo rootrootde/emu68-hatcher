@@ -2,6 +2,7 @@ name: workbench_library
 friendly_name: Workbench.library
 group: System
 description: 'workbench.library replacement'
+upstream_version: '40.5'
 versions:
 - '3.1'
 mandatory: true

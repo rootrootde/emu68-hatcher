@@ -3,6 +3,7 @@ friendly_name: HippoPlayer
 bundle: hippoplayer
 group: Music
 description: 'hippoplayer update'
+upstream_version: '2.67'
 versions:
 - '3.1'
 - '3.2'

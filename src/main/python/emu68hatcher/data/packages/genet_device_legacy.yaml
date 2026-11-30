@@ -2,6 +2,7 @@ name: genet_device_legacy
 friendly_name: genet.device (legacy)
 group: Drivers
 description: 'ethernet driver (Pi4/CM4) - polled IO, last release before the gic400.library dependency'
+upstream_version: '1.3'
 versions:
 - '3.1'
 - '3.2'

@@ -2,6 +2,7 @@ name: lha
 friendly_name: LHA
 group: Archivers
 description: 'LHA/LZH archiver'
+upstream_version: '2.15'
 versions:
 - '3.1'
 - '3.2'

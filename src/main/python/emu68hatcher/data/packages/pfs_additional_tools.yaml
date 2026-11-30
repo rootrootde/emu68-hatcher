@@ -2,6 +2,7 @@ name: pfs_additional_tools
 friendly_name: PFS - Additional Tools
 group: System Tools
 description: 'PFS3 maintenance tools: pfsdoctor and setfnsize'
+upstream_version: '5.3'
 versions:
 - '3.1'
 - '3.2'

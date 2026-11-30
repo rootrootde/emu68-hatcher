@@ -2,6 +2,7 @@ name: emu68_usb_neptune
 friendly_name: Pi USB for Neptune (xhci 6.x)
 group: System
 description: 'xhci.device 6.x, the context-interface driver Neptune needs for USB 3'
+upstream_version: '6.6'
 versions:
 - '3.1'
 - '3.2'

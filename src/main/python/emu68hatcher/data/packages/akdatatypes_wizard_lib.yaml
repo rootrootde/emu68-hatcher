@@ -2,6 +2,7 @@ name: akdatatypes_wizard_lib
 friendly_name: akDatatypes - Wizard Lib
 group: System
 description: 'shared wizard.library for ak datatypes'
+upstream_version: '42'
 versions:
 - '3.1'
 - '3.2'

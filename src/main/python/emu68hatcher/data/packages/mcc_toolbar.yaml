@@ -2,6 +2,7 @@ name: mcc_toolbar
 friendly_name: MCC Toolbar
 group: Libraries
 description: 'MUI Toolbar class'
+upstream_version: '15.12'
 versions:
 - '3.1'
 - '3.2'
