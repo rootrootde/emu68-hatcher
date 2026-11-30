@@ -20,5 +20,7 @@ download:
   # rangeops needs custom Emu68 firmware; Hatcher ships official builds
   filename: emu68-drivers-2.2.0.lha
   hash: 83B581A6197B79E8202CF07D346545F3
+  # held at 2.2.0 for 1.5.0: 2.4.0 drops the Storage/ drivers and needs the 1.6.0 poseidon seed
+  check_latest_release: false
 # selectable Amiga stacks need the SANA-II genet and Poseidon 4.x xhci variants in Storage/
 # bundled lwIP libraries and commands would overwrite the selected TCP/IP stack
