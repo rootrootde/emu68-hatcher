@@ -3481,11 +3481,11 @@
             "download": {
               "check_latest_release": true,
               "filename": "AAText.lha",
-              "hash": "E841C2C9C9CDDB1E712E634B00BC3EFA",
+              "hash": "0F5B2275A4E00F0D92B3248984D5B917",
               "path": null,
               "repo": "Sdursun/AAText",
               "source": "github",
-              "tag": "v0.48",
+              "tag": "v0.49",
               "url": null
             },
             "emu68_versions": null,
@@ -3568,7 +3568,7 @@
                 "when_user_archive": null
               }
             ],
-            "upstream_version": "0.48",
+            "upstream_version": "0.49",
             "versions": [
               "3.2",
               "3.2.2.1",
@@ -4590,7 +4590,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "AmiFire.lha",
-              "hash": "4C8A6B6DA8A3A3B521358AEAC006CDD7",
+              "hash": "8F44AA37EFE8F04591EB515134C0EB5B",
               "path": "comm/www/AmiFire.lha",
               "repo": null,
               "source": "aminet",
@@ -4628,7 +4628,7 @@
               "amissl"
             ],
             "scripts": [],
-            "upstream_version": "0.9.436",
+            "upstream_version": "0.9.474",
             "versions": [
               "3.1",
               "3.2",
@@ -9087,7 +9087,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Lupa.lha",
-              "hash": "5074F91590AA59B49AB7AC7879269506",
+              "hash": "0D2D82FA960CEB72D9B4832B6B030D1D",
               "path": "util/cdity/Lupa.lha",
               "repo": null,
               "source": "aminet",
@@ -9099,7 +9099,7 @@
             "group": "Commodities",
             "install": [
               {
-                "from": "Lupa-1.1.11/Lupa",
+                "from": "Lupa-1.1.12/Lupa",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9108,7 +9108,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.11/Lupa.info",
+                "from": "Lupa-1.1.12/Lupa.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9117,7 +9117,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.11/LupaMac.dic",
+                "from": "Lupa-1.1.12/LupaMac.dic",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9126,7 +9126,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.11/Lupa-Prefs",
+                "from": "Lupa-1.1.12/Lupa-Prefs",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9135,7 +9135,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.11/Lupa-Prefs.info",
+                "from": "Lupa-1.1.12/Lupa-Prefs.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9144,7 +9144,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.11/Lupa-Update",
+                "from": "Lupa-1.1.12/Lupa-Update",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9153,7 +9153,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.11/Lupa-Update.info",
+                "from": "Lupa-1.1.12/Lupa-Update.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9162,7 +9162,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.11/Catalogs/deutsch/lupa.catalog",
+                "from": "Lupa-1.1.12/Catalogs/deutsch/lupa.catalog",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9180,7 +9180,7 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": "1.1.11",
+            "upstream_version": "1.1.12",
             "versions": [
               "3.1",
               "3.2",
@@ -15318,7 +15318,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "webpdt.m68k-amigaos.lha",
-              "hash": "3e3a401c094ca6d624c2dea55deb043f",
+              "hash": "ecf67f64764084886899e0898a8b8692",
               "path": "util/dtype/webpdt.m68k-amigaos.lha",
               "repo": null,
               "source": "aminet",
@@ -15357,7 +15357,7 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": "45.2",
+            "upstream_version": "45.3",
             "versions": [
               "3.1",
               "3.2",
@@ -16644,8 +16644,8 @@
             ]
           }
         },
-        "revision": 3,
-        "source_commit": "0251e64131f4de9a5ffced09eb1e1926cf664fe8"
+        "revision": 4,
+        "source_commit": "95fc7461ff959f2f4acea82dced4f9f731f68c4d"
       }
     ],
     "hatcher": {
@@ -16690,12 +16690,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.5.0",
       "version": "1.5.0"
     },
-    "revision": 1796034718,
+    "revision": 1796035319,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "Lq6/cEx5qdQjkqugN/0SDtlHPmi9ejFXg1EsowNkEQNEGPEAtIZA4WFjHy0qWFYNUoIcQr7f+/8bUzI4EL83DQ=="
+    "value": "Szuk13cbWYggbJIQLqgVQCUUxaYLJEcratya1dO+/quTqkeYtQzwoG2QJBZcARkjN1Ltq93WgQcGZn+rVnfNCQ=="
   }
 }
