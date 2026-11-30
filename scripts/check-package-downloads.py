@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check remote package files against their configured MD5 checksums."""
+"""Check remote package files against their configured MD5 checksums and upstream_version."""
 
 from __future__ import annotations
 
@@ -7,13 +7,17 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TypeVar
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "main" / "python"))
@@ -27,6 +31,10 @@ from emu68hatcher.data.package_urls import (  # noqa: E402
 )
 
 _MAX_DOWNLOAD_BYTES = 512 * 1024 * 1024
+# shortcut: fixed pause, aminet sends no Retry-After; pace per host if daily runs still get 429
+_RATE_LIMIT_PAUSE = 30
+# their readme carries the Miami version (3.2b2), not the MiamiDx one
+_README_VERSION_EXEMPT = frozenset({"miamidx", "miamidx_mui"})
 
 
 class IncompleteDownload(OSError):
@@ -37,6 +45,8 @@ class IncompleteDownload(OSError):
 class PackageSpec:
     name: str
     download: DownloadInfo
+    version: str | None
+    members: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -59,9 +69,19 @@ class CheckResult:
 
 def _load_specs(packages_dir: Path) -> list[PackageSpec]:
     catalog = load_catalog_source(packages_dir)
+    packages = catalog.packages.values()
     return [
-        PackageSpec(p.name, p.download)
-        for p in catalog.packages.values()
+        PackageSpec(
+            p.name,
+            p.download,
+            p.upstream_version,
+            tuple(
+                f"{m.name} {m.upstream_version}"
+                for m in sorted(packages, key=lambda m: m.name)
+                if m.archive_package == p.name and m.upstream_version
+            ),
+        )
+        for p in packages
         if p.download and p.download.source != SourceType.LOCAL
     ]
 
@@ -135,15 +155,41 @@ def _remote_digest(url: str, timeout: float) -> Digest:
     return Digest(md5.hexdigest().upper(), size)
 
 
-def _remote_digest_retrying(url: str, timeout: float, attempts: int = 3) -> Digest:
-    """aminet cuts transfers short now and then; a short read is not a changed file"""
+T = TypeVar("T")
+
+
+def _retrying(fetch: Callable[[], T], attempts: int = 4) -> T:
     for attempt in range(attempts):
         try:
-            return _remote_digest(url, timeout)
+            return fetch()
         except IncompleteDownload:
             if attempt == attempts - 1:
                 raise
+        except urllib.error.HTTPError as error:
+            if error.code != 429 or attempt == attempts - 1:
+                raise
+            time.sleep(_RATE_LIMIT_PAUSE)
     raise AssertionError("unreachable")
+
+
+def _remote_digest_retrying(url: str, timeout: float, attempts: int = 4) -> Digest:
+    """aminet cuts transfers short now and then; a short read is not a changed file"""
+    return _retrying(lambda: _remote_digest(url, timeout), attempts)
+
+
+def _readme_version(path: str, timeout: float) -> str | None:
+    url = aminet_url(re.sub(r"(\.tar)?\.[^./]+$", ".readme", path))
+
+    def fetch() -> str:
+        with _request(url, timeout) as response:
+            return response.read().decode("latin-1")
+
+    try:
+        text = _retrying(fetch)
+    except Exception:
+        return None
+    match = re.search(r"(?mi)^Version:[ \t]*(.+)$", text)
+    return match.group(1).strip() if match else None
 
 
 def _check_package(spec: PackageSpec, timeout: float) -> CheckResult:
@@ -159,6 +205,10 @@ def _check_package(spec: PackageSpec, timeout: float) -> CheckResult:
         detail = str(error) or type(error).__name__
         return CheckResult(spec.name, source, "download failed", detail)
 
+    readme_version = None
+    if spec.download.source == SourceType.AMINET and spec.download.path:
+        readme_version = _readme_version(spec.download.path, timeout)
+
     observed_hash, size = digest.md5, digest.size
     expected_hash = spec.download.hash
     if not expected_hash:
@@ -169,19 +219,41 @@ def _check_package(spec: PackageSpec, timeout: float) -> CheckResult:
             f"current MD5 is {observed_hash} ({size} bytes)",
         )
     if observed_hash.lower() != expected_hash.lower():
+        detail = f"got {observed_hash} ({size} bytes), expected {expected_hash.upper()}"
+        if readme_version:
+            detail += f"; readme version is {readme_version}"
+        if spec.version:
+            detail += f"; upstream_version is {spec.version}, update it with the checksum"
+        if spec.members:
+            detail += f"; also check {', '.join(spec.members)}"
+        return CheckResult(spec.name, source, "content changed", detail)
+    if spec.version and spec.download.tag:
+        tag_version = re.sub(r"^[^0-9]*", "", spec.download.tag).replace("_", ".")
+        if tag_version != spec.version:
+            return CheckResult(
+                spec.name,
+                source,
+                "version differs",
+                f"upstream_version {spec.version}, tag {spec.download.tag} gives {tag_version}",
+            )
+    # shortcut: substring misses 46.4.605 -> 46.4.700; go exact once readmes are trusted
+    if (
+        spec.version
+        and readme_version
+        and spec.name not in _README_VERSION_EXEMPT
+        and spec.version not in readme_version
+    ):
         return CheckResult(
             spec.name,
             source,
-            "content changed",
-            f"got {observed_hash} ({size} bytes), expected {expected_hash.upper()}",
+            "version differs",
+            f"upstream_version {spec.version}, readme says {readme_version}",
         )
     if latest_tag and latest_tag != spec.download.tag:
-        return CheckResult(
-            spec.name,
-            source,
-            "update available",
-            f"configured {spec.download.tag}, latest release is {latest_tag}",
-        )
+        detail = f"configured {spec.download.tag}, latest release is {latest_tag}"
+        if spec.members:
+            detail += f"; also check {', '.join(spec.members)}"
+        return CheckResult(spec.name, source, "update available", detail)
     return CheckResult(spec.name, source, "current", f"MD5 {observed_hash}")
 
 
@@ -215,12 +287,14 @@ def _report(results: list[CheckResult], source_counts: Counter) -> str:
             [
                 "",
                 "Changed files are not accepted automatically. Check their contents and install "
-                "rules before updating the checksum or release tag.",
+                "rules before updating the checksum, release tag or upstream_version.",
                 "",
             ]
         )
     else:
-        lines.extend(["No changed files, newer GitHub releases, or broken links found.", ""])
+        lines.extend(
+            ["No changed files, version drift, newer GitHub releases, or broken links found.", ""]
+        )
     coverage = ", ".join(f"{source}: {count}" for source, count in sorted(source_counts.items()))
     lines.extend(["## Coverage", "", coverage + ".", ""])
     return "\n".join(lines)
