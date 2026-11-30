@@ -12,7 +12,7 @@ default: true
 download:
   source: web
   url: http://juen.in/latest/amelinium/Amelinium.lha
-  hash: D9E5F244880C70AEBCBE7C9329F7A657
+  hash: 63BEA22DD8D320B399BF6607783954F8
   filename: Amelinium.lha
 install:
 - from: Amelinium_040
