@@ -19,6 +19,8 @@ requires:
 - emu68_driver_libraries
 provides:
 - ethernet_driver
+conflicts:
+- ethernet_driver
 install:
 - from: DEVS/Networks/genet.device
   to: Devs/Networks/

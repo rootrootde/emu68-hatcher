@@ -24,4 +24,6 @@ install:
   to: Devs/Networks/
 provides:
 - ethernet_driver
+conflicts:
+- ethernet_driver
 default: true
