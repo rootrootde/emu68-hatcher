@@ -35,3 +35,8 @@ install:
 default: true
 requires:
 - mui
+menu_entries:
+- title: AHI
+  path: Prefs/AHI
+  menu: System/Prefs
+  wb_launch: true

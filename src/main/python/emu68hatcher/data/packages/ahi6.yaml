@@ -34,3 +34,8 @@ install:
 - from: m68k-amigaos-ahi/User/Prefs/AHI.info
   to: Prefs/
   stack: 32000
+menu_entries:
+- title: AHI
+  path: Prefs/AHI
+  menu: System/Prefs
+  wb_launch: true

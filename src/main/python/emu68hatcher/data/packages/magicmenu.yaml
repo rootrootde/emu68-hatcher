@@ -41,3 +41,8 @@ install:
 # locale.library falls back to english for those four
 - from: MagicMenu/Catalogs/*
   to: Locale/Catalogs/
+menu_entries:
+- title: MagicMenu
+  path: Prefs/MagicMenuPrefs
+  menu: System/Prefs
+  wb_launch: true

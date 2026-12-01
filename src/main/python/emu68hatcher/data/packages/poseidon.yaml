@@ -57,3 +57,8 @@ scripts:
     If Exists ENVARC:PsdStackloader
       ENVARC:PsdStackloader
     EndIf
+menu_entries:
+- title: Trident
+  path: Prefs/Trident
+  menu: System/Prefs
+  wb_launch: true

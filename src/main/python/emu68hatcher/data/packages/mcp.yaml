@@ -42,3 +42,8 @@ scripts:
   after: '^(?:C:)?Assign\s+(?:>NIL:\s+)?ENV:\s'
   content: |
     C:MCP
+menu_entries:
+- title: MCP
+  path: Prefs/MCPPrefs
+  menu: System/Prefs
+  wb_launch: true

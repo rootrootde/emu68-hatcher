@@ -41,3 +41,8 @@ scripts:
   after: '^(?:C:)?IPrefs(?:\s|$)'
   content: |
     Run >NIL: C:AAText
+menu_entries:
+- title: AAText
+  path: Prefs/AATextPrefs
+  menu: System/Prefs
+  wb_launch: true

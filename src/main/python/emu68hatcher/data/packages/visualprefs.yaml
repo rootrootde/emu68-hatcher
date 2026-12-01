@@ -27,3 +27,8 @@ scripts:
   before: '^(?:C:)?IPrefs(?:\s|$)'
   content: |
     Run >NIL: C:VisualPrefs
+# the editor is installed without an icon, so no Workbench start
+menu_entries:
+- title: GUI
+  path: Prefs/GUI
+  menu: System/Prefs

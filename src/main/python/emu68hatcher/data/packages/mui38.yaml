@@ -92,3 +92,8 @@ scripts:
        endif
     endif
     ;END MUI
+menu_entries:
+- title: MUI
+  path: Programs/MUI/MUI
+  menu: System/Prefs
+  wb_launch: true

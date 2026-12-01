@@ -57,3 +57,8 @@ scripts:
     ;BEGIN Neptune USB Stack
     C:USBStart >NIL: xhci.device 0
     ;END Neptune USB Stack
+menu_entries:
+- title: Neptune USB
+  path: Prefs/NeptuneUSB
+  menu: System/Prefs
+  wb_launch: true

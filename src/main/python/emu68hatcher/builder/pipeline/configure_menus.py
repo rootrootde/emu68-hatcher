@@ -42,42 +42,16 @@ class _MenuLauncher:
 _HATCHER_PREFS = "SYS:C/Hatcher-Prefs"
 _HATCHER_PREFS_STACK = 65536
 
-# System->Prefs submenu launchers.
+# System->Prefs submenu launchers; package editors come from their System/Prefs menu_entries.
 # requires: package name(s) that must be installed for the editor to exist; empty = stock editor.
 # p96_modern: editor exists only in the user-supplied modern Picasso96 archive, not the aminet one.
 # wb_launch: Workbench mode keeps the icon stack and tooltypes for editors that need them.
 _PREFS_ENTRIES: tuple[dict, ...] = (
-    {"title": "AAText", "exe": "Prefs/AATextPrefs", "requires": ("aatext",), "wb_launch": True},
-    {"title": "AHI", "exe": "Prefs/AHI", "requires": ("ahi", "ahi6"), "wb_launch": True},
-    # the Prefs/BirdiePrefs icon is an IconX script that only runs bprefs
-    {"title": "Birdie", "exe": "Prefs/bprefs", "requires": ("birdie_prefs",)},
     {"title": "DefaultIcons", "exe": "Prefs/DefaultIcons"},
     {"title": "Font", "exe": "Prefs/Font"},
-    {
-        "title": "FullPalette",
-        "exe": "Prefs/FullPalette",
-        "requires": ("fullpalette",),
-        "wb_launch": True,
-    },
-    # VisualPrefs' editor; installed without an icon, so no Workbench start
-    {"title": "GUI", "exe": "Prefs/GUI", "requires": ("visualprefs",)},
     {"title": "IControl", "exe": "Prefs/IControl"},
     {"title": "Input", "exe": "Prefs/Input"},
     {"title": "Locale", "exe": "Prefs/Locale"},
-    {
-        "title": "MagicMenu",
-        "exe": "Prefs/MagicMenuPrefs",
-        "requires": ("magicmenu",),
-        "wb_launch": True,
-    },
-    {"title": "MCP", "exe": "Prefs/MCPPrefs", "requires": ("mcp",), "wb_launch": True},
-    {"title": "MUI", "exe": "Programs/MUI/MUI", "requires": ("mui38", "mui5"), "wb_launch": True},
-    {
-        "title": "Neptune USB",
-        "exe": "Prefs/NeptuneUSB",
-        "requires": ("neptune",),
-        "wb_launch": True,
-    },
     {"title": "Overscan", "exe": "Prefs/Overscan"},
     {
         "title": "P96Prefs",
@@ -94,13 +68,6 @@ _PREFS_ENTRIES: tuple[dict, ...] = (
         "wb_launch": True,
     },
     {"title": "ScreenMode", "exe": "Prefs/ScreenMode"},
-    {
-        "title": "Trasfondo",
-        "exe": "Prefs/TrasfondoPrefs",
-        "requires": ("trasfondo",),
-        "wb_launch": True,
-    },
-    {"title": "Trident", "exe": "Prefs/Trident", "requires": ("poseidon",), "wb_launch": True},
     {"title": "WBPattern", "exe": "Prefs/WBPattern"},
     {"title": "Workbench", "exe": "Prefs/Workbench"},
 )
@@ -134,8 +101,10 @@ def _network_entries(network_stack: NetworkStack | None) -> list[_MenuLauncher]:
     return [_MenuLauncher("System", "Network Settings", _HATCHER_PREFS, stack=_HATCHER_PREFS_STACK)]
 
 
-def _prefs_entries(all_packages: list[str], p96_modern: bool) -> list[_MenuLauncher]:
-    entries: list[_MenuLauncher] = []
+def _prefs_entries(
+    all_packages: list[str], p96_modern: bool, package_entries: list[_MenuLauncher]
+) -> list[_MenuLauncher]:
+    entries: list[_MenuLauncher] = list(package_entries)
     installed = set(all_packages)
     for entry in _PREFS_ENTRIES:
         requires = entry.get("requires")
@@ -153,7 +122,8 @@ def _prefs_entries(all_packages: list[str], p96_modern: bool) -> list[_MenuLaunc
                 wb_launch=wb_launch,
             )
         )
-    return entries
+    # alternatives such as mui38/mui5 declare the same editor once each
+    return sorted(dict.fromkeys(entries), key=lambda item: item.title.lower())
 
 
 def _append_launcher(lines: list[str], entry: _MenuLauncher, keyword: str = "ITEM") -> None:
@@ -229,6 +199,8 @@ def _build_toolsdaemon_menu(
     if network_actions:
         lines.append(f"{_MENU_INDENT}ITEMBAR")
     system_apps = package_menus.pop("System", [])
+    package_prefs = [entry for entry in system_apps if entry.menu == "System/Prefs"]
+    system_apps = [entry for entry in system_apps if entry.menu != "System/Prefs"]
     _append_menu(lines, system_apps)
     if system_apps:
         lines.append(f"{_MENU_INDENT}ITEMBAR")
@@ -247,7 +219,7 @@ def _build_toolsdaemon_menu(
         lines.append(f"{_MENU_INDENT}ITEMBAR")
 
     lines.append(f"{_MENU_INDENT}ITEM Prefs")
-    for entry in _prefs_entries(all_packages, p96_modern):
+    for entry in _prefs_entries(all_packages, p96_modern, package_prefs):
         _append_launcher(lines, entry, keyword="SUB")
     lines.append(f"{_MENU_INDENT}SUBBAR")
     open_prefs = (

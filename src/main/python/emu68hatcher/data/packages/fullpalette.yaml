@@ -23,3 +23,8 @@ scripts:
   after: '^(?:C:)?IPrefs(?:\s|$)'
   content: |
     FPPrefs
+menu_entries:
+- title: FullPalette
+  path: Prefs/FullPalette
+  menu: System/Prefs
+  wb_launch: true

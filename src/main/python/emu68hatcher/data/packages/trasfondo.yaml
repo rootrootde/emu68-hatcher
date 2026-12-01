@@ -68,3 +68,8 @@ menu_entry:
   title: Trasfondo
   path: Programs/Trasfondo/Trasfondo
   menu: System
+menu_entries:
+- title: Trasfondo
+  path: Prefs/TrasfondoPrefs
+  menu: System/Prefs
+  wb_launch: true

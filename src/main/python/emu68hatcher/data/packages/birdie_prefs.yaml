@@ -23,3 +23,8 @@ install:
   rename: BirdiePrefs.info
 - from: bprefs
   to: Prefs/
+# the BirdiePrefs icon is an IconX script that only runs bprefs, so a CLI start
+menu_entries:
+- title: Birdie
+  path: Prefs/bprefs
+  menu: System/Prefs
