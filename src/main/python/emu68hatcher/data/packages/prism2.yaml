@@ -15,6 +15,7 @@ mandatory: false
 download:
   source: local
   path: Prism2v2.lha
+  hash: c2c6060c016dc4f22902c8809477985a
   filename: Prism2v2.lha
 install:
 - from: prism2v2/C/WirelessManager

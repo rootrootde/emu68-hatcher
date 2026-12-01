@@ -12,6 +12,8 @@ mandatory: false
 download:
   source: local
   path: System/Prefs/Env-Archive/ReqTools.prefs
+  hash: 21b36024cffadeb8d2a63ce4ae4c80b0
+  filename: reqtools_prefs.zip
 install:
 - from: System/Prefs/Env-Archive/ReqTools.prefs
   to: Prefs/Env-Archive/

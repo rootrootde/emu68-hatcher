@@ -12,6 +12,8 @@ mandatory: false
 download:
   source: local
   path: System/Storage/DosDrivers/SMB0
+  hash: e06645344c7159906c4316619c26fd45
+  filename: smb0_device.zip
 install:
 - from: System/Storage/DosDrivers/SMB0
   to: Storage/DOSDrivers/

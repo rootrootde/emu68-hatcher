@@ -4,6 +4,8 @@ group: System
 description: 'default Birdie.prefs: the first sample pattern'
 download:
   source: local
+  hash: 80635c898430af6d7d8250502ee5375f
+  filename: birdie_config.zip
 # one line of Birdie arguments, read at boot via "Birdie ? <ENV:Birdie.prefs"
 install:
 - from: System/Prefs/Env-Archive/Birdie.prefs

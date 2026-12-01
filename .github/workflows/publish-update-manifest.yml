@@ -51,6 +51,9 @@ jobs:
             git -C "$RUNNER_TEMP/published" rm -rf --ignore-unmatch .
           fi
 
+      - name: Check local package pins
+        run: python scripts/pack-local-packages.py --check
+
       - name: Build and sign manifests
         env:
           UPDATE_MANIFEST_PRIVATE_KEY: ${{ secrets.UPDATE_MANIFEST_PRIVATE_KEY }}

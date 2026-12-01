@@ -12,6 +12,8 @@ versions:
 download:
   source: local
   path: System/Prefs/Env-Archive/MagicMenu.prefs
+  hash: 0f7e8afb663980b43db2da5342eb8585
+  filename: magicmenu_prefs.zip
 # without ENV:MagicMenu.prefs, MagicMenu opens its editor on first boot (PAL, too big to use).
 # this saved config (identical on 3.1 and 3.2) suppresses that. ENVARC: is copied to ENV: at boot.
 install:
