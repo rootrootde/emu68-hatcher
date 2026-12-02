@@ -1,6 +1,6 @@
 """Host tool rows and the tool download flow on Overview."""
 
-from PySide6.QtCore import QObject, Qt, Signal, Slot
+from PySide6.QtCore import QObject, Qt, QTimer, Signal, Slot
 from PySide6.QtWidgets import (
     QGroupBox,
     QHBoxLayout,
@@ -29,6 +29,9 @@ class ToolStatusPanel(QObject):
         super().__init__(host)
         self._host = host
         self._worker = None
+        self._version_worker = None
+        self._recheck = False
+        self._paths: dict = {}
         self._row_widgets: dict[str, tuple[QLabel, QLabel]] = {}
         self._fresh_downloads: set[str] = set()
 
@@ -94,7 +97,7 @@ class ToolStatusPanel(QObject):
         self.progress_group.setVisible(False)
 
     def workers(self) -> list:
-        return [self._worker]
+        return [self._worker, self._version_worker]
 
     def shutdown_workers(self, timeout_ms: int = 500) -> bool:
         running = [worker for worker in self.workers() if worker is not None and worker.isRunning()]
@@ -116,9 +119,12 @@ class ToolStatusPanel(QObject):
         }
         any_missing = False
         any_stale = False
+        self._paths = {}
 
         for name, _ in _TOOL_ROWS:
             path = finders[name]()
+            if path:
+                self._paths[name] = path
             status_label, path_label = self._row_widgets[name]
             if not path:
                 set_status_icon(
@@ -155,6 +161,39 @@ class ToolStatusPanel(QObject):
         else:
             self.download_btn.setText("All Tools Installed")
         self.status_changed.emit()
+        # from the event loop: a window built without one (smoke check) starts no thread
+        QTimer.singleShot(0, self._start_version_check)
+
+    def _start_version_check(self) -> None:
+        from emu68hatcher.gui.workers import ToolVersionWorker
+
+        # one check at a time; a refresh during a check repeats it afterwards
+        if self._version_worker is not None:
+            self._recheck = True
+            return
+        self._recheck = False
+        if not self._paths:
+            return
+        self._version_worker = ToolVersionWorker(dict(self._paths), self)
+        self._version_worker.versions_ready.connect(self._on_versions_ready)
+        self._version_worker.finished.connect(self._version_worker_finished)
+        self._version_worker.start()
+
+    @Slot()
+    def _version_worker_finished(self) -> None:
+        self.sender().deleteLater()
+        self._version_worker = None
+        if self._recheck:
+            self._start_version_check()
+
+    @Slot(dict)
+    def _on_versions_ready(self, found: dict) -> None:
+        if self._recheck:
+            return  # the labels were reset meanwhile, the repeated check fills them
+        for name, version in found.items():
+            if version:
+                path_label = self._row_widgets[name][1]
+                path_label.setText(f"{path_label.text()}: version {version}")
 
     @Slot()
     def start_download(self):

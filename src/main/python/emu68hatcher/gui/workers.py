@@ -105,6 +105,29 @@ class BuildWorker(QThread):
             workflow.cancel()
 
 
+class ToolVersionWorker(QThread):
+    """ask each installed host tool for its version"""
+
+    versions_ready = Signal(dict)  # tool name -> version or None
+
+    def __init__(self, paths: dict[str, Path], parent=None):
+        super().__init__(parent)
+        self._paths = paths
+
+    def run(self):
+        from emu68hatcher.utils.host_tools import tool_version
+
+        found = {}
+        try:
+            for name, path in self._paths.items():
+                if self.isInterruptionRequested():
+                    break
+                found[name] = tool_version(name, path)
+        except Exception:
+            logger.exception("tool version check failed")
+        self.versions_ready.emit(found)
+
+
 class ToolDownloadWorker(QThread):
     """fetch missing host tools"""
 

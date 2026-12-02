@@ -3,6 +3,7 @@
 import hashlib
 import logging
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -136,6 +137,34 @@ def get_hst_imager_env() -> dict[str, str]:
     env = os.environ.copy()
     env[DOTNET_BUNDLE_ENV_VAR] = str(get_dotnet_bundle_dir())
     return env
+
+
+_VERSION_PATTERNS = {
+    "hst-imager": (["--version"], re.compile(r"\bv?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)")),
+    "7z": ([], re.compile(r"7-Zip(?: \(\w\))? (\d+\.\d+)")),
+}
+
+
+def tool_version(tool: str, path: Path) -> str | None:
+    """version string the tool prints about itself, None when it cannot be read"""
+    args, pattern = _VERSION_PATTERNS[tool]
+    try:
+        result = subprocess.run(
+            [str(path), *args],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=15,
+            env=get_hst_imager_env() if tool == "hst-imager" else None,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+    except (subprocess.SubprocessError, OSError) as e:
+        logger.debug(f"{tool} version check failed: {e}")
+        return None
+    # the last match: hst-imager prints its banner first and the full version last
+    matches = pattern.findall(result.stdout or result.stderr or "")
+    return matches[-1] if matches else None
 
 
 def localize_for_hst(path: Path, local_dir: Path) -> Path:
