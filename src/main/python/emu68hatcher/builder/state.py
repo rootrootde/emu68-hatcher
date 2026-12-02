@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from emu68hatcher.builder.host.elevation import ElevationToken
+from emu68hatcher.config.partition_models import Filesystem
 from emu68hatcher.data.install_media import IdentifiedInstallMedia
 
 if TYPE_CHECKING:
@@ -83,7 +84,7 @@ class DownloadedArtifacts:
     required_packages: set[str] = field(default_factory=set)
     # optional packages whose download failed or was declined; later stages leave them out
     skipped_packages: set[str] = field(default_factory=set)
-    pfs3_handler_path: Path | None = None
+    fs_handler_paths: dict[Filesystem, Path] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)

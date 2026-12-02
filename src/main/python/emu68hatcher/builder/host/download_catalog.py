@@ -20,21 +20,21 @@ from emu68hatcher.data.package_urls import (
 from emu68hatcher.utils.logging import get_logger
 
 
-def get_pfs3aio_download() -> DownloadItem | None:
-    """pfs3aio FS handler from tools.yaml, None if unresolvable"""
+def get_fs_handler_download(tool: str, extract_file: str) -> DownloadItem | None:
+    """FS handler archive from tools.yaml, None if unresolvable"""
     from emu68hatcher.builder.host.tools import resolve_tool_download
 
-    info = resolve_tool_download("pfs3aio")
+    info = resolve_tool_download(tool)
     if not info or not info.get("url"):
         return None
 
     return DownloadItem(
-        name="pfs3aio",
+        name=tool,
         url=info["url"],
-        filename=info.get("filename") or "pfs3aio.lha",
+        filename=info.get("filename") or f"{tool}.lha",
         expected_hash=info.get("hash") or None,
         extract=True,
-        extract_file="pfs3aio",
+        extract_file=extract_file,
     )
 
 

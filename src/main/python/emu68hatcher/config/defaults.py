@@ -13,6 +13,7 @@ from emu68hatcher.config.constants import (
     MIN_BOOT_PARTITION_SIZE,
     PFS3_MAX_PARTITION_SIZE,
     RDB_OVERHEAD,
+    SFS_MAX_PARTITION_SIZE,
 )
 
 __all__ = [
@@ -28,4 +29,5 @@ __all__ = [
     "MIN_BOOT_PARTITION_SIZE",
     "PFS3_MAX_PARTITION_SIZE",
     "RDB_OVERHEAD",
+    "SFS_MAX_PARTITION_SIZE",
 ]

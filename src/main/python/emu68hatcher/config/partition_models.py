@@ -18,12 +18,21 @@ from emu68hatcher.config.constants import (
     MIN_BOOT_PARTITION_SIZE,
     PFS3_MAX_PARTITION_SIZE,
     RDB_OVERHEAD,
+    SFS_MAX_PARTITION_SIZE,
 )
 
 
 class Filesystem(str, Enum):
     PFS3 = "PFS3"
     FFS = "FFS"
+    SFS = "SFS"
+
+
+FILESYSTEM_MAX_SIZE = {
+    Filesystem.PFS3: PFS3_MAX_PARTITION_SIZE,
+    Filesystem.FFS: FFS_MAX_PARTITION_SIZE,
+    Filesystem.SFS: SFS_MAX_PARTITION_SIZE,
+}
 
 
 class AmigaPartition(BaseModel):
@@ -164,6 +173,10 @@ class PartitionConfig(BaseModel):
         return self._uses(Filesystem.PFS3)
 
     @property
+    def uses_sfs(self) -> bool:
+        return self._uses(Filesystem.SFS)
+
+    @property
     def uses_ffs(self) -> bool:
         return self._uses(Filesystem.FFS)
 
@@ -182,11 +195,7 @@ def _validate_amiga_partition(part: AmigaPartition) -> None:
         )
     if part.size % CYLINDER_SIZE:
         raise ValueError(f"{part.device}: size must be cylinder aligned ({CYLINDER_SIZE} bytes)")
-    limits = {
-        Filesystem.PFS3: PFS3_MAX_PARTITION_SIZE,
-        Filesystem.FFS: FFS_MAX_PARTITION_SIZE,
-    }
-    limit = limits[part.filesystem]
+    limit = FILESYSTEM_MAX_SIZE[part.filesystem]
     if part.size > limit:
         raise ValueError(
             f"{part.device}: {part.filesystem.value} partition cannot exceed "

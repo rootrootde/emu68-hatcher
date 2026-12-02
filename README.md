@@ -16,7 +16,7 @@ Runs on macOS, Linux and Windows.
 - RTG via Picasso96, with optional full **Picasso96.lha**; experimental [RGB2RTG](https://rootrootde.github.io/emu68hatcher/usage/#rgb2rtg) for the A1200 with PiStorm32-lite
 - Roadshow, MiamiDX or lwip-amiga networking with WiFi and Ethernet drivers, plus a Network Settings window on the Amiga; full Roadshow archive supported
 - USB (Poseidon or Neptune), NVMe and I2C real-time clock support
-- Partition layout editor (PFS3 + FFS), optional per-partition "extra content" folder to pre-load Work / Data volumes (WHDLoad games, backups, ...)
+- Partition layout editor (PFS3, FFS and experimental SFS), optional per-partition "extra content" folder to pre-load Work / Data volumes (WHDLoad games, backups, ...)
 - Build to an **.img** file (sparse by default), write it to an SD card after the build with optional verify, or write straight to the card
 - Build configs as JSON (save / load)
 - Update checks for the app and its signed package list

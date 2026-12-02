@@ -377,12 +377,13 @@ class DownloadManager:
             return
         result.extracted_path = extract_dir
 
-        # locate requested file case-insensitively, with symlink-escape check
+        # locate requested file by case-insensitive path suffix, with symlink-escape check
         if item.extract_file:
             target = item.extract_file.lower()
             extract_root = extract_dir.resolve()
             for f in extract_dir.rglob("*"):
-                if not (f.is_file() and f.name.lower() == target):
+                rel = f.relative_to(extract_dir).as_posix().lower()
+                if not (f.is_file() and (rel == target or rel.endswith("/" + target))):
                     continue
                 if not f.resolve().is_relative_to(extract_root):
                     continue

@@ -128,11 +128,12 @@ class PartitionTable(QTableWidget):
     def _filesystem_combo(self, row: int, partition: AmigaPartition) -> QComboBox:
         combo = QComboBox()
         for filesystem in Filesystem:
-            combo.addItem(filesystem.value)
-        combo.setCurrentText(partition.filesystem.value)
+            label = "SFS (experimental)" if filesystem == Filesystem.SFS else filesystem.value
+            combo.addItem(label, filesystem.value)
+        combo.setCurrentIndex(combo.findData(partition.filesystem.value))
         combo.setEnabled(partition.ags_reservation is None)
-        combo.currentTextChanged.connect(
-            lambda text, current=row: self.filesystem_edited.emit(current, text)
+        combo.currentIndexChanged.connect(
+            lambda index, current=row: self.filesystem_edited.emit(current, combo.itemData(index))
         )
         return combo
 

@@ -22,6 +22,7 @@ from emu68hatcher.config.partition_helpers import (
     validate_partition_layout,
 )
 from emu68hatcher.config.partition_models import (
+    FILESYSTEM_MAX_SIZE,
     AmigaPartition,
     Filesystem,
     MBRPartition,
@@ -184,8 +185,7 @@ class PartitionEditorModel:
             self.minimum_size(row),
         )
         maximum = round_to_cylinder(self.free_space + part.size)
-        if part.filesystem == Filesystem.PFS3:
-            maximum = min(maximum, round_to_cylinder(PFS3_MAX_PARTITION_SIZE))
+        maximum = min(maximum, round_to_cylinder(FILESYSTEM_MAX_SIZE[part.filesystem]))
         if maximum >= self.minimum_size(row):
             part.size = min(new_size, maximum)
 
@@ -217,7 +217,7 @@ class PartitionEditorModel:
             return False
         if left_size < self.minimum_size(left) or left_size % CYLINDER_SIZE:
             return False
-        if left_part.filesystem == Filesystem.PFS3 and left_size > PFS3_MAX_PARTITION_SIZE:
+        if left_size > FILESYSTEM_MAX_SIZE[left_part.filesystem]:
             return False
         if 0 <= right < len(self.partitions):
             right_part = self.partitions[right]
@@ -225,7 +225,7 @@ class PartitionEditorModel:
                 return False
             if right_size < self.minimum_size(right) or right_size % CYLINDER_SIZE:
                 return False
-            if right_part.filesystem == Filesystem.PFS3 and right_size > PFS3_MAX_PARTITION_SIZE:
+            if right_size > FILESYSTEM_MAX_SIZE[right_part.filesystem]:
                 return False
             if left_size + right_size != left_part.size + right_part.size:
                 return False

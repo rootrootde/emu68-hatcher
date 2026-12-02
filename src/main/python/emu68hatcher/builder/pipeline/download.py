@@ -9,8 +9,8 @@ from typing import TYPE_CHECKING
 from emu68hatcher.builder.errors import BuildError
 from emu68hatcher.builder.host.download_catalog import (
     get_emu68_boot_files,
+    get_fs_handler_download,
     get_package_downloads,
-    get_pfs3aio_download,
 )
 from emu68hatcher.builder.host.downloads import DownloadItem, DownloadManager, DownloadResult
 from emu68hatcher.builder.staging.files import prepare_staging_directory
@@ -21,6 +21,7 @@ from emu68hatcher.builder.state import (
     Workspace,
 )
 from emu68hatcher.config.defaults import EMU68_BOOT_PARTITION_NAME
+from emu68hatcher.config.partition_models import Filesystem
 from emu68hatcher.utils.paths import ensure_dir, make_temp_workdir
 
 if TYPE_CHECKING:
@@ -60,29 +61,55 @@ def stage_setup_workspace(workflow: BuildWorkflow, validated: ValidatedInputs) -
     )
 
 
-def _download_pfs3aio_if_needed(
+# filesystem -> (tools.yaml entry, handler path inside the archive, display name)
+_FS_HANDLERS = {
+    Filesystem.PFS3: ("pfs3aio", "pfs3aio", "PFS3AIO"),
+    Filesystem.SFS: ("sfs", "AmigaOS3.x/L/SmartFilesystem", "SmartFilesystem"),
+}
+
+
+def _download_fs_handlers(
     workflow: BuildWorkflow,
     manager: DownloadManager,
     artifacts: DownloadedArtifacts,
-) -> Path | None:
-    if not workflow.config.partitions or not workflow.config.partitions.uses_pfs3:
-        return None
+) -> dict[Filesystem, Path]:
+    handlers: dict[Filesystem, Path] = {}
+    partitions = workflow.config.partitions
+    if not partitions:
+        return handlers
+    used = {part.filesystem for part in partitions.iter_amiga_partitions()}
 
-    workflow._update_state(progress=2.0)
-    workflow._milestone("Downloading PFS3AIO filesystem handler")
-    item = get_pfs3aio_download()
-    if item is None:
-        raise BuildError("PFS3AIO not found in startup files configuration")
+    for filesystem, (tool, extract_file, label) in _FS_HANDLERS.items():
+        if filesystem not in used:
+            continue
+        workflow._update_state(progress=2.0)
+        workflow._milestone(f"Downloading {label} filesystem handler")
+        item = get_fs_handler_download(tool, extract_file)
+        if item is None:
+            raise BuildError(f"{label} not found in startup files configuration")
 
-    artifacts.required_artifacts.add(item.name)
-    result = manager.download(item)
-    if not (result.success and result.extracted_path):
-        workflow._check_cancelled()
-        raise BuildError(f"Failed to download PFS3AIO filesystem handler: {result.error}")
-    artifacts.downloaded_files["pfs3aio"] = result.path
-    artifacts.extracted_paths["pfs3aio"] = result.extracted_path
-    workflow.logger.info(f"PFS3AIO handler ready: {result.extracted_path}")
-    return result.extracted_path
+        artifacts.required_artifacts.add(item.name)
+        result = manager.download(item)
+        if not (result.success and result.extracted_path):
+            workflow._check_cancelled()
+            raise BuildError(f"Failed to download {label} filesystem handler: {result.error}")
+        handler = result.extracted_path
+        # 68k hunk header; also rejects the PPC build shipped in the same archive
+        magic = b""
+        if handler.is_file():
+            with handler.open("rb") as fh:
+                magic = fh.read(4)
+        if magic != b"\x00\x00\x03\xf3":
+            raise BuildError(
+                f"{item.filename} has no 68k {label} handler at {extract_file}. "
+                f"Delete {result.path} so it is downloaded again, "
+                "or pick another filesystem in the Partitions tab."
+            )
+        artifacts.downloaded_files[item.name] = result.path
+        artifacts.extracted_paths[item.name] = handler
+        workflow.logger.info(f"{label} handler ready: {handler}")
+        handlers[filesystem] = handler
+    return handlers
 
 
 def _download_boot_files(
@@ -317,10 +344,10 @@ def stage_download(workflow: BuildWorkflow, workspace: Workspace) -> DownloadedA
     required = _required_selection_packages(workflow, resolution)
     artifacts = DownloadedArtifacts(workspace=workspace, required_packages=set(required))
 
-    pfs3_handler = _download_pfs3aio_if_needed(workflow, manager, artifacts)
+    fs_handlers = _download_fs_handlers(workflow, manager, artifacts)
     _download_boot_files(workflow, manager, artifacts)
     _download_packages(workflow, workspace, manager, artifacts, resolution, required)
 
     workflow._update_state(progress=100.0)
     workflow._milestone(f"Downloaded {len(artifacts.downloaded_files)} items")
-    return replace(artifacts, pfs3_handler_path=pfs3_handler)
+    return replace(artifacts, fs_handler_paths=fs_handlers)

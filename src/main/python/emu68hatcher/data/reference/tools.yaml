@@ -48,26 +48,32 @@ hst-imager:
   type: platform-url
   platforms:
     darwin-arm64:
-      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.719-hatcher.1/hst-imager_v2.0.719-hatcher.1_console_macos_arm64.zip"
-      hash: "e63f7ddd237ac52f0573426ea0e97188"
+      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.730-hatcher.1/hst-imager_v2.0.730-hatcher.1_console_macos_arm64.zip"
+      hash: "0a9945b5b876b17663dcc47b51b6e171"
     darwin-x64:
-      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.719-hatcher.1/hst-imager_v2.0.719-hatcher.1_console_macos_x64.zip"
-      hash: "66c0895cba23b41237f92f5969e1194c"
+      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.730-hatcher.1/hst-imager_v2.0.730-hatcher.1_console_macos_x64.zip"
+      hash: "963fb50ee1449c90108dd544e96037e0"
     linux-x64:
-      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.719-hatcher.1/hst-imager_v2.0.719-hatcher.1_console_linux_x64.zip"
-      hash: "39cd3d20db84bf5d6b371a719c35cf51"
+      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.730-hatcher.1/hst-imager_v2.0.730-hatcher.1_console_linux_x64.zip"
+      hash: "6aee2fb68602f92c06f0237263e5ac22"
     linux-arm64:
-      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.719-hatcher.1/hst-imager_v2.0.719-hatcher.1_console_linux_arm64.zip"
-      hash: "c8e741b2cb83cbc9528e8c4ebae68eb1"
+      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.730-hatcher.1/hst-imager_v2.0.730-hatcher.1_console_linux_arm64.zip"
+      hash: "32df08f987f1a0a99821105560804344"
     windows-x64:
-      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.719-hatcher.1/hst-imager_v2.0.719-hatcher.1_console_windows_x64.zip"
-      hash: "fce3ff69424cf6317eab38723254927a"
+      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.730-hatcher.1/hst-imager_v2.0.730-hatcher.1_console_windows_x64.zip"
+      hash: "cc6f075d1ca00ecb345eaab7732ad378"
     windows-arm64:
-      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.719-hatcher.1/hst-imager_v2.0.719-hatcher.1_console_windows_arm64.zip"
-      hash: "3106db7b36c0f51fd5cf8ac7b018fcf5"
+      url: "https://github.com/rootrootde/hst-imager-hatcher/releases/download/2.0.730-hatcher.1/hst-imager_v2.0.730-hatcher.1_console_windows_arm64.zip"
+      hash: "ef0d46246e2a3495c65bf58d82affdc6"
 
 pfs3aio:
   type: direct-url
   url: "https://aminet.net/disk/misc/pfs3aio.lha"
   filename: "pfs3aio.lha"
   hash: "7AED5D42E9977C1DF3B2B51244D00644"
+
+sfs:
+  type: direct-url
+  url: "https://aminet.net/disk/misc/SFS.lha"
+  filename: "SFS.lha"
+  hash: "34E4F89BAC0A529DBA8BF703EADAFDBA"

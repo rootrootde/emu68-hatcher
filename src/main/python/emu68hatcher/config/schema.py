@@ -313,6 +313,17 @@ class BuildConfig(_ConfigModel):
         return self
 
     @model_validator(mode="after")
+    def _check_sfs_emu68_version(self):
+        versions = list(Emu68Version)
+        if (
+            self.partitions
+            and self.partitions.uses_sfs
+            and versions.index(self.emu68_version) < versions.index(Emu68Version.V1_1_0_BETA_1)
+        ):
+            raise ValueError("SFS requires Emu68 1.1.0-beta.1 or later")
+        return self
+
+    @model_validator(mode="after")
     def _check_ags_reservations(self):
         from emu68hatcher.config.ags_layout import validate_ags_layout
 

@@ -58,6 +58,7 @@ class HSTCommandLine:
 FILESYSTEM_DOSTYPES = {
     Filesystem.PFS3: "PFS3",
     Filesystem.FFS: "DOS3",
+    Filesystem.SFS: "SFS0",
 }
 
 

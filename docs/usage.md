@@ -115,6 +115,13 @@ partitions no longer fit, the shortfall is shown and nothing is shrunk.
 - **Partition layout:** edit capacity, device and volume names, boot flags,
   filesystems and sizes, or add and remove partitions. Imported partitions are
   fixed; change them in **AGS import** above.
+- **Filesystem:** PFS3 is the default and allows partitions up to 101 GB; FFS
+  allows 4 GB. **SFS (experimental)** is Smart File System 1.279, downloaded
+  from Aminet during the build. It needs Emu68 1.1.0-beta.1 or later; older
+  versions hang at boot, so Hatcher refuses that combination. A single file
+  must stay below 4 GB and a partition can be at most 127 GB. Writing SFS from
+  the host is new in hst-imager and has been tested in an emulator, not yet
+  widely on real hardware. AGS partitions always use PFS3.
 - **Extra files:** choose a partition and a folder to copy into it. The size
   of the folder and the usable capacity are shown together. Extra files are
   copied last and overwrite generated files with the same name.

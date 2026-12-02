@@ -82,17 +82,15 @@ def stage_create_image(
         workflow._milestone(f"Creating image file at {image_path}")
         skip_blank = False
 
-    fs_handler_paths: dict[Filesystem, Path] = {}
-    downloaded = extracted.downloaded
-    if partitions.uses_pfs3:
-        if not downloaded.pfs3_handler_path:
-            raise BuildError(
-                "PFS3AIO filesystem handler not available. "
-                "This should have been downloaded during the DOWNLOAD stage."
-            )
-        fs_handler_paths[Filesystem.PFS3] = downloaded.pfs3_handler_path
+    fs_handler_paths: dict[Filesystem, Path] = dict(extracted.downloaded.fs_handler_paths)
     if ffs_handler is not None:
         fs_handler_paths[Filesystem.FFS] = ffs_handler
+    for filesystem in {part.filesystem for part in partitions.iter_amiga_partitions()}:
+        if filesystem not in fs_handler_paths:
+            raise BuildError(
+                f"{filesystem.value} filesystem handler not available. "
+                "This should have been prepared before the CREATE_IMAGE stage."
+            )
 
     script = generate_disk_creation_script(
         workflow.config,
