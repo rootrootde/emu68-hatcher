@@ -1,0 +1,48 @@
+name: asynergyc
+friendly_name: asynergyc
+group: Internet
+description: 'Synergy client: share the keyboard and mouse of a PC or Mac'
+upstream_version: '1.4'
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+default: false
+# MUI is for the Synergy preferences only
+requires:
+- mui
+download:
+  source: aminet
+  path: comm/net/asynergycOS3.lha
+  hash: C867E5E45C4EADB388C782EF79E091CD
+  filename: asynergycOS3.lha
+install:
+- from: asynergycOS3.info
+  to: Programs/
+  rename: asynergyc.info
+- from: asynergycOS3/asynergyc
+  to: Programs/asynergyc/
+- from: asynergycOS3/asynergyc.info
+  to: Programs/asynergyc/
+- from: asynergycOS3/asynergyc.guide
+  to: Programs/asynergyc/
+- from: asynergycOS3/asynergyc.guide.info
+  to: Programs/asynergyc/
+- from: asynergycOS3/Synergy
+  to: Prefs/
+- from: asynergycOS3/Synergy.info
+  to: Prefs/
+  # MUI 5 warns below 32000; the icon ships with 8192
+  stack: 32000
+# a Workbench start without a saved server waits for the preferences; a shell start only prints the usage
+menu_entries:
+- title: Synergy Client
+  path: Programs/asynergyc/asynergyc
+  menu: Apps/Internet
+  wb_launch: true
+- title: Synergy
+  path: Prefs/Synergy
+  menu: System/Prefs
+  wb_launch: true

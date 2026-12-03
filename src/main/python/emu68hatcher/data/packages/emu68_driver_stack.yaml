@@ -21,5 +21,6 @@ download:
   filename: emu68-drivers-2.4.0.lha
   hash: 203EF50E8FC765B5BE6F884501F4E8D3
 # Poseidon 4.x needs xhci-legacy.device; xhci.device is the 6.x driver for Neptune
-# vchiq.device and videocore.audio need an Emu68 newer than 1.1.0-beta.1 with the cma overlay
+# vchiq.device (emu68_vchiq) and videocore.audio need an Emu68 newer than 1.1.0-beta.1 with the cma overlay;
+# videocore.audio is not installed
 # bundled lwIP libraries and commands would overwrite the selected TCP/IP stack

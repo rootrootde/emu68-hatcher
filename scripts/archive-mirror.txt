@@ -20,6 +20,7 @@ amispeedtest
 amissl
 amissl6
 asyncio_library
+asynergyc
 avalanche
 birdie
 birdie_prefs
@@ -61,6 +62,7 @@ identify
 igame
 installer
 janoeditor
+kinora
 lha
 lumiftp
 lupa
