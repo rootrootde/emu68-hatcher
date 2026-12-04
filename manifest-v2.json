@@ -3481,11 +3481,11 @@
             "download": {
               "check_latest_release": true,
               "filename": "AAText.lha",
-              "hash": "0F5B2275A4E00F0D92B3248984D5B917",
+              "hash": "A7F1EB4F74A19B8230E23D7D922FCF43",
               "path": null,
               "repo": "Sdursun/AAText",
               "source": "github",
-              "tag": "v0.49",
+              "tag": "v0.57",
               "url": null
             },
             "emu68_versions": null,
@@ -3568,7 +3568,7 @@
                 "when_user_archive": null
               }
             ],
-            "upstream_version": "0.49",
+            "upstream_version": "0.57",
             "versions": [
               "3.2",
               "3.2.2.1",
@@ -4491,7 +4491,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Amelinium.lha",
-              "hash": "63BEA22DD8D320B399BF6607783954F8",
+              "hash": "7BEA3E56D04AB194F6610FB456FBABC4",
               "path": null,
               "repo": null,
               "source": "web",
@@ -4590,7 +4590,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "AmiFire.lha",
-              "hash": "8F44AA37EFE8F04591EB515134C0EB5B",
+              "hash": "15A7625985A725468E6310558DF8514D",
               "path": "comm/www/AmiFire.lha",
               "repo": null,
               "source": "aminet",
@@ -4628,7 +4628,7 @@
               "amissl"
             ],
             "scripts": [],
-            "upstream_version": "0.9.474",
+            "upstream_version": "0.9.485",
             "versions": [
               "3.1",
               "3.2",
@@ -5001,12 +5001,12 @@
             "description": "TLS/SSL library, v6 on top of v5",
             "download": {
               "check_latest_release": true,
-              "filename": "AmiSSL-6.1-OS3.lha",
-              "hash": "C289503E7547D1A71966F13245C59AFC",
+              "filename": "AmiSSL-6.2-OS3.lha",
+              "hash": "AD9A48D80F5C5171B416E5D2E3B2A629",
               "path": null,
               "repo": "jens-maus/amissl",
               "source": "github",
-              "tag": "6.1",
+              "tag": "6.2",
               "url": null
             },
             "emu68_versions": null,
@@ -5052,7 +5052,7 @@
               "amissl"
             ],
             "scripts": [],
-            "upstream_version": "6.1",
+            "upstream_version": "6.2",
             "versions": [
               "3.1",
               "3.2",
@@ -6645,7 +6645,7 @@
             "default": false,
             "description": "consolidated Pi4/CM4 driver stack - genet ethernet (SANA-II), xhci usb, nvme storage + gic400/bcmpcie libraries",
             "download": {
-              "check_latest_release": true,
+              "check_latest_release": false,
               "filename": "emu68-drivers-2.2.0.lha",
               "hash": "83B581A6197B79E8202CF07D346545F3",
               "path": null,
@@ -7207,12 +7207,12 @@
             "description": "FAT12/16/32 filesystem handler",
             "download": {
               "check_latest_release": true,
-              "filename": "fat95.v20261127.lha",
-              "hash": "511AAFA2C47A880E23CBC3040A7A8F9E",
+              "filename": "fat95.v20261201.lha",
+              "hash": "444734D6F57B214673A751F6FCC80D79",
               "path": null,
               "repo": "pulchart/fat95",
               "source": "github",
-              "tag": "v20261127",
+              "tag": "v20261201",
               "url": null
             },
             "emu68_versions": null,
@@ -16644,8 +16644,8 @@
             ]
           }
         },
-        "revision": 4,
-        "source_commit": "95fc7461ff959f2f4acea82dced4f9f731f68c4d"
+        "revision": 5,
+        "source_commit": "e8e71f3d93edcfe62a9d36b4f84ff6465f993c7e"
       }
     ],
     "hatcher": {
@@ -16690,12 +16690,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.5.0",
       "version": "1.5.0"
     },
-    "revision": 1796035319,
+    "revision": 1796385802,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "Szuk13cbWYggbJIQLqgVQCUUxaYLJEcratya1dO+/quTqkeYtQzwoG2QJBZcARkjN1Ltq93WgQcGZn+rVnfNCQ=="
+    "value": "rmS/ih7X6j4tZlOWeoR/mC+1olSVZXQQ+72QQS8GDawEs11eh1VzHyuPS/1rF+lrecpsmmeA6CHzXVyILAlHCA=="
   }
 }
