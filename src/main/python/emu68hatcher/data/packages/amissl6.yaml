@@ -2,7 +2,7 @@ name: amissl6
 friendly_name: AmiSSL v6
 group: Libraries
 description: 'TLS/SSL library, v6 on top of v5'
-upstream_version: '6.1'
+upstream_version: '6.2'
 versions:
 - '3.1'
 - '3.2'
@@ -16,9 +16,9 @@ requires:
 download:
   source: github
   repo: jens-maus/amissl
-  tag: '6.1'
-  hash: C289503E7547D1A71966F13245C59AFC
-  filename: AmiSSL-6.1-OS3.lha
+  tag: '6.2'
+  hash: AD9A48D80F5C5171B416E5D2E3B2A629
+  filename: AmiSSL-6.2-OS3.lha
 install:
 - from: AmiSSL/Libs/AmigaOS3/amisslmaster.library
   to: Programs/AmiSSL/Libs/
