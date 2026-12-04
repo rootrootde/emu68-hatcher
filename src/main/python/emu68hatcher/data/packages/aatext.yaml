@@ -2,7 +2,7 @@ name: aatext
 friendly_name: AAText
 group: Appearance
 description: 'antialiased TrueType text on RTG screens (editor: Prefs/AATextPrefs)'
-upstream_version: '0.49'
+upstream_version: '0.57'
 default: false
 versions:
 - '3.2'
@@ -17,8 +17,8 @@ requires:
 download:
   source: github
   repo: Sdursun/AAText
-  tag: v0.49
-  hash: 0F5B2275A4E00F0D92B3248984D5B917
+  tag: v0.57
+  hash: A7F1EB4F74A19B8230E23D7D922FCF43
   filename: AAText.lha
 install:
 - from: AAText/AAText
