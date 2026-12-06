@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from emu68hatcher.config.ags_layout import AGS_VOLUMES
+from emu68hatcher.builder.ags_profiles import get_profile
 from emu68hatcher.config.ags_models import AGS_ROLES
 from emu68hatcher.gui.design import page_layout
 from emu68hatcher.gui.widgets.status_row import StatusRow
@@ -100,9 +100,11 @@ class AGSTab(QWidget):
             self.details.setVisible(state.enabled)
             if self.source_edit.text().strip() != state.source:
                 self.source_edit.setText(state.source)
+            volumes = get_profile(state.inventory.profile).volumes if state.inventory else None
             for role, check in self.component_checks.items():
-                check.setChecked(role in state.roles)
-                check.setEnabled(state.enabled and role != "whdload")
+                available = volumes is None or role in volumes
+                check.setChecked(available and role in state.roles)
+                check.setEnabled(state.enabled and role != "whdload" and available)
             self.inspect_btn.setEnabled(
                 state.enabled and bool(state.source) and not state.inspection_pending()
             )
@@ -123,7 +125,7 @@ class AGSTab(QWidget):
                 else {}
             )
             for role, label in self.component_sizes.items():
-                size = sizes.get(AGS_VOLUMES[role].casefold())
+                size = sizes.get(volumes[role].casefold()) if volumes and role in volumes else None
                 label.setText(f"{size / 1024**3:.2f} GiB" if size is not None else "—")
             self.layout_label.setText(state.layout_message)
             self.layout_label.setVisible(bool(state.layout_message) and state.inventory is not None)

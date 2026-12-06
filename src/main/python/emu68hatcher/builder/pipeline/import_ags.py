@@ -9,6 +9,7 @@ from collections import defaultdict
 from dataclasses import replace
 from pathlib import Path
 
+from emu68hatcher.builder.ags_profiles import get_profile
 from emu68hatcher.builder.ags_source import validate_source_identity
 from emu68hatcher.builder.errors import BuildError
 from emu68hatcher.builder.staging.files import resolve_staging_path
@@ -26,6 +27,7 @@ def stage_import_ags(workflow, image):
     from emu68hatcher.builder.ags_scripts import prepare_ags_launcher
 
     started = time.monotonic()
+    profile = get_profile(plan.inventory.profile)
     validate_source_identity(plan.inventory)
     staging = image.workspace.staging_dir
     boot = resolve_staging_path(staging, workflow.config.boot_device)
@@ -38,7 +40,7 @@ def stage_import_ags(workflow, image):
                 continue
             source = (
                 f"{plan.inventory.source_path.as_posix()}/rdb/{plan.inventory.whdload.index}"
-                f"/AGS2/OS/C/{name}"
+                f"/{profile.os_dir}/C/{name}"
             )
             destination.parent.mkdir(parents=True, exist_ok=True)
             run_hst_to_file(
@@ -52,14 +54,21 @@ def stage_import_ags(workflow, image):
     rtg = workflow.config.display.workbench_mode != WorkbenchScreenMode.NATIVE
     workflow._milestone("Configuring AGS for VideoCore RTG" if rtg else "Keeping AGS native modes")
     display_files = prepare_ags_display(plan, staging, rtg=rtg, cancel_check=workflow.is_cancelled)
-    # AGS puts AGS2/OS/C in front of C:, so its own WHDLoad would shadow the one Hatcher
+    # the WHDLoad copies in the AGS OS C dir and in AGS2 would shadow the one Hatcher
     # installs (wrapper or plain); every launcher is meant to end up at C:WHDLoad
     whd = plan.target("whdload")
     launcher = replace(
         launcher,
         verified_files=launcher.verified_files + display_files,
         staged_files=launcher.staged_files + tuple((d, p) for d, p, _ in display_files),
-        removed_files=((whd.device, "AGS2/OS/C/WHDLoad"), (whd.device, "AGS2/OS/C/WHDLoadCD32")),
+        removed_files=tuple(
+            (whd.device, relative)
+            for relative in (
+                f"{profile.os_dir}/C/WHDLoad",
+                f"{profile.os_dir}/C/WHDLoadCD32",
+                "AGS2/WHDLoad",
+            )
+        ),
     )
     validate_source_identity(plan.inventory)
     workflow._update_state(progress=100.0)

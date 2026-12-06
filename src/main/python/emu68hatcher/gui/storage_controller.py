@@ -6,6 +6,7 @@ from time import monotonic
 from PySide6.QtCore import QObject, QThread, QTimer, Signal, Slot
 
 from emu68hatcher.builder.ags_inspection import ags_warnings
+from emu68hatcher.builder.ags_profiles import get_profile
 from emu68hatcher.config.ags_layout import plan_ags_layout
 from emu68hatcher.config.ags_models import AGSComponents
 from emu68hatcher.gui.extra_content_inspector import ExtraContentInspector
@@ -134,6 +135,9 @@ class StorageController(QObject):
             return
         self.inventory = inventory if not error else None
         self.inspection_error = error
+        if self.inventory:
+            volumes = get_profile(self.inventory.profile).volumes
+            self.roles = tuple(role for role in self.roles if role in volumes)
         self.replan()
 
     @Slot()
@@ -174,7 +178,12 @@ class StorageController(QObject):
             self.changed.emit()
             return
         draft = self.model.to_layout_draft()
-        plan = plan_ags_layout(draft, requirements, roles)
+        volumes = (
+            {item.role: item.partition.volume for item in self.inventory.components}
+            if self.inventory
+            else {}
+        )
+        plan = plan_ags_layout(draft, requirements, roles, volumes)
         if plan.layout is None:
             draft.layout[1].amiga_partitions = list(plan.partitions)
         else:
@@ -192,7 +201,7 @@ class StorageController(QObject):
             )
         lines.extend(error for error in plan.errors if "exceeds RDB capacity" not in error)
         if self.enabled:
-            lines.extend(ags_warnings(roles))
+            lines.extend(ags_warnings(roles, self.inventory.profile))
         if self.migration_notice:
             lines.append(self.migration_notice)
         self.layout_message = "\n".join(lines)

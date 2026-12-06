@@ -23,12 +23,6 @@ from emu68hatcher.config.partition_models import AmigaPartition, Filesystem, Par
 if TYPE_CHECKING:
     from emu68hatcher.config.schema import BuildConfig
 
-AGS_VOLUMES: Mapping[AGSRole, str] = {
-    "whdload": "WHDLoad",
-    "games": "Games",
-    "work": "Work",
-    "media": "Media",
-}
 AGS_ASSIGN_NAMES = frozenset(
     {
         "whd_games",
@@ -66,6 +60,7 @@ def plan_ags_layout(
     layout: PartitionConfig,
     requirements: Mapping[AGSRole, int],
     selected_roles: tuple[AGSRole, ...] | list[AGSRole],
+    volumes: Mapping[AGSRole, str],
 ) -> AGSLayoutPlan:
     """Reserve the selected AGS partitions; layout is None when errors remain."""
     selected = tuple(role for role in AGS_ROLES if role in selected_roles)
@@ -103,16 +98,18 @@ def plan_ags_layout(
         if minimum <= 0 or minimum % CYLINDER_SIZE or minimum > PFS3_MAX_PARTITION_SIZE:
             errors.append(f"AGS {role} has an invalid PFS3 minimum: {minimum}")
             continue
+        volume = volumes.get(role)
+        if volume is None:
+            errors.append(f"No source volume for AGS {role}")
+            continue
         current = existing_roles.get(role)
+        if (not current or current.volume != volume) and volume.casefold() in volume_names:
+            errors.append(f"AGS volume {volume} conflicts with an existing partition")
+            continue
         if current:
-            if current.volume != AGS_VOLUMES[role]:
-                errors.append(f"AGS {role} must use volume {AGS_VOLUMES[role]}")
+            current.volume = volume
             current.ags_reservation = AGSPartitionReservation(role=role, minimum_size=minimum)
             current.size = minimum
-            continue
-        volume = AGS_VOLUMES[role]
-        if volume.casefold() in volume_names:
-            errors.append(f"AGS volume {volume} conflicts with an existing partition")
             continue
         device = next_device_name(devices)
         devices.append(device)
@@ -186,8 +183,6 @@ def validate_ags_layout(
         counts[reservation.role] += 1
         if reservation.role not in selected:
             errors.append(f"AGS {reservation.role} is reserved but not selected")
-        if part.volume != AGS_VOLUMES[reservation.role]:
-            errors.append(f"AGS {reservation.role} must use volume {AGS_VOLUMES[reservation.role]}")
         if part.filesystem != Filesystem.PFS3 or part.bootable or part.no_mount:
             errors.append(f"AGS {reservation.role} requires mounted, non-bootable PFS3")
         if part.extra_content_directory is not None:

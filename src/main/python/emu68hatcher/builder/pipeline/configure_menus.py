@@ -156,6 +156,7 @@ def _build_toolsdaemon_menu(
     kickstart_version: str | None = None,
     rgb2rtg: bool = False,
     ags: bool = False,
+    igame: str | None = None,
 ) -> list[str]:
     """Build the complete ToolsDaemon.menu file."""
     package_menus: dict[str, list[_MenuLauncher]] = {}
@@ -169,17 +170,16 @@ def _build_toolsdaemon_menu(
 
     games_first: list[_MenuLauncher] = []
     if ags:
-        # AGS_Drive: comes from S:User-Startup. WBRun opens the AGS project through its
+        # AGS_Drive: comes from S:User-Startup or is the volume name. WBRun opens the AGS project through its
         # IconX icon. iGame is a CLI start on purpose: started from Workbench, the shell
         # it spawns for WHDLoad has no console, and the WHDLoad wrapper chain hangs in it.
         # iGame finds its lists and prefs through PROGDIR:, so no cd is needed. Without
         # Run, ToolsDaemon's CLI start never brings iGame up.
-        games_first = [
-            _MenuLauncher("Apps/Games", "AGS", "C:WBRun AGS_Drive:AGS"),
-            _MenuLauncher(
-                "Apps/Games", "iGame (AGS)", "Run >NIL: AGS_Drive:IGame/iGame", stack=65536
-            ),
-        ]
+        games_first = [_MenuLauncher("Apps/Games", "AGS", "C:WBRun AGS_Drive:AGS")]
+        if igame:
+            games_first.append(
+                _MenuLauncher("Apps/Games", "iGame (AGS)", f"Run >NIL: {igame}", stack=65536)
+            )
     games_last: list[_MenuLauncher] = []
     if "whdloadwrapper" in all_packages:
         games_last = [
@@ -303,6 +303,7 @@ def configure_menus(
     all_packages: list[str],
     extracted_paths: dict[str, Path],
     user_archives: frozenset[str],
+    igame: str | None = None,
 ) -> None:
     """configure custom menus and native Tools entries."""
     if "toolsdaemon" not in all_packages:
@@ -338,6 +339,7 @@ def configure_menus(
         workflow.config.kickstart.version.value,
         workflow.config.rgb2rtg.enabled,
         ags,
+        igame,
     )
     write_amiga_script(resolve_staging_path(s_dir, "ToolsDaemon.menu"), lines)
     native_tools = _configure_native_tools_menu(boot_staging, s_dir, all_packages)

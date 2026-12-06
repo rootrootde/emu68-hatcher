@@ -167,6 +167,7 @@ def check_elevated_source_access(workflow: BuildWorkflow, plan: AGSImportPlan) -
 
 
 def validate_ags_import(workflow: BuildWorkflow) -> AGSImportPlan:
+    from emu68hatcher.builder.ags_profiles import get_profile
     from emu68hatcher.builder.ags_scripts import prepare_ags_script_plan
     from emu68hatcher.builder.ags_source import inspect_ags_source
 
@@ -190,6 +191,20 @@ def validate_ags_import(workflow: BuildWorkflow) -> AGSImportPlan:
     current_errors = validate_ags_layout(workflow.config, requirements)
     if current_errors:
         raise BuildError("AGS layout: " + "; ".join(current_errors))
+    roles = tuple(component.role for component in inventory.components)
+    assign_names = {
+        name.casefold() for role, name, _ in get_profile(inventory.profile).assigns if role in roles
+    }
+    for part in partitions.iter_amiga_partitions():
+        if part.ags_reservation:
+            expected = inventory.component(part.ags_reservation.role).partition.volume
+            if part.volume != expected:
+                raise BuildError(
+                    f"AGS {part.ags_reservation.role} partition must use volume {expected}; "
+                    "reopen the AGS import page so the layout is updated"
+                )
+        elif {part.device.casefold(), part.volume.casefold()} & assign_names:
+            raise BuildError(f"AGS assign conflicts with partition {part.device}: {part.volume}")
     targets = tuple(
         AGSResolvedTarget(
             target.role,
@@ -199,7 +214,7 @@ def validate_ags_import(workflow: BuildWorkflow) -> AGSImportPlan:
         )
         for target in resolve_ags_targets(workflow.config)
     )
-    script_plan = prepare_ags_script_plan(inventory.profile, selected, inventory.source_scripts)
+    script_plan = prepare_ags_script_plan(inventory.profile, roles, inventory.source_scripts)
     plan = AGSImportPlan(inventory, targets, requirements, script_plan)
     extras_bytes = 0
     for part in partitions.iter_amiga_partitions():

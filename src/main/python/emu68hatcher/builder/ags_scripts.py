@@ -56,12 +56,7 @@ def required_script_paths(profile: str | AGSProfile) -> tuple[str, ...]:
 
 def prepare_ags_script_plan(profile, selected_roles, source_scripts: Mapping[str, bytes]):
     profile = get_profile(profile)
-    if "whdload" not in selected_roles or set(selected_roles) - {
-        "whdload",
-        "games",
-        "work",
-        "media",
-    }:
+    if "whdload" not in selected_roles or set(selected_roles) - set(profile.volumes):
         raise BuildError("AGS script selection has invalid roles")
     for path, digest in profile.marker_hashes.items():
         if path not in source_scripts or hashlib.sha256(source_scripts[path]).hexdigest() != digest:
@@ -73,27 +68,16 @@ def prepare_ags_launcher(plan, boot_root: Path, cancel_check=None) -> AGSLaunche
     from .ags_source import _check_cancel
 
     roles = set(plan.script_plan.selected_roles)
+    profile = get_profile(plan.inventory.profile)
     whd = plan.target("whdload")
     verified = [
-        (whd.device, relative, digest)
-        for relative, digest in get_profile(plan.inventory.profile).marker_hashes.items()
+        (whd.device, relative, digest) for relative, digest in profile.marker_hashes.items()
     ]
 
+    devices = {role: plan.target(role).device for role in roles}
     aliases = {
-        "WHD_Games": f"{whd.device}:",
-        "WHD_Demos": f"{whd.device}:",
-        "AGS_Drive": f"{whd.device}:",
-        "AGS": f"{whd.device}:AGS2",
-        "AGSOS": "AGS:OS",
-        "Scripts": "AGS:Scripts",
-        "Admin": "Scripts:Admin",
+        name: target.format(**devices) for role, name, target in profile.assigns if role in roles
     }
-    if "games" in roles:
-        aliases["Premium"] = f"{plan.target('games').device}:Premium"
-    if "work" in roles:
-        aliases["Emulators"] = f"{plan.target('work').device}:Emulators"
-    if "media" in roles:
-        aliases["ST-00"] = f"{plan.target('media').device}:ST-00"
     _check_cancel(cancel_check)
     staged = [("__boot__", "S/User-Startup")]
     scripts = plan.inventory.source_scripts
@@ -102,6 +86,8 @@ def prepare_ags_launcher(plan, boot_root: Path, cancel_check=None) -> AGSLaunche
         ("AGS2/Scripts/Start_AGS", prepare_start_ags),
     )
     for relative, patch in patches:
+        if relative not in scripts:
+            continue
         source = scripts[relative]
         patched = patch(source)
         if patched == source:
@@ -116,11 +102,7 @@ def prepare_ags_launcher(plan, boot_root: Path, cancel_check=None) -> AGSLaunche
         ]
         staged.append((whd.device, relative))
     setup = [f'Assign {name}: "{target}"' for name, target in aliases.items()]
-    setup += [
-        "Path AGSOS:C ADD",
-        "Assign Libs: AGSOS:Libs ADD",
-        "Assign Fonts: AGSOS:Fonts ADD",
-    ]
+    setup += [line.format(**devices) for line in profile.search_lines]
     _check_cancel(cancel_check)
     user_startup = resolve_staging_path(boot_root, "S/User-Startup")
     for name, content in (

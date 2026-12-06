@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from types import MappingProxyType
 
+from emu68hatcher.builder.ags_profiles import AGSProfile
 from emu68hatcher.builder.errors import BuildCancelledError, BuildError
 from emu68hatcher.config.ags_models import AGSRole
 from emu68hatcher.utils.host_tools import find_hst_imager, get_hst_imager_env
@@ -271,11 +272,12 @@ def inspect_ags_component(
     source_path: Path,
     partitions: tuple[AGSPartition, ...],
     role: AGSRole,
+    profile: AGSProfile,
     cancel_check: CancelCheck = None,
 ) -> AGSComponentInventory:
     from .ags_blocks import read_source_blocks
 
-    volume = {"whdload": "WHDLoad", "games": "Games", "work": "Work", "media": "Media"}[role]
+    volume = profile.volumes[role]
     partition = _volume(partitions, volume)
     _check_cancel(cancel_check)
     blocks = read_source_blocks(source_path)
@@ -284,27 +286,26 @@ def inspect_ags_component(
         raise BuildError(f"AGS {volume} filesystem and RDB geometry disagree")
     if block.dos_type not in (b"PDS\x03", b"PFS\x03") or block.flags != 0:
         raise BuildError(f"AGS {volume} requires mounted, non-bootable PDS3/PFS3")
-    required = {
-        "whdload": {"ags2", "game", "demo", "magazine"},
-        "games": {"premium"},
-        "work": {"emulators"},
-        "media": {"st-00"},
-    }[role]
+    by_parent: dict[str, list[str]] = {}
+    for relative in profile.required[role]:
+        by_parent.setdefault(relative.rpartition("/")[0], []).append(relative)
+    missing: list[str] = []
     with tempfile.TemporaryDirectory(prefix="ags-markers-") as temporary:
         listing = Path(temporary) / "markers.json"
-        source = f"{source_path.as_posix()}/rdb/{partition.index}"
-        run_hst_to_file(["fs", "dir", source, "--format", "Json"], listing, cancel_check)
-        names = {entry["name"].casefold() for entry in iter_hst_entries(listing)}
-        if required - names:
-            raise BuildError(f"AGS {volume} is missing: {', '.join(sorted(required - names))}")
-        if role == "whdload":
-            run_hst_to_file(
-                ["fs", "dir", source + "/AGS2", "--format", "Json"], listing, cancel_check
-            )
+        root = f"{source_path.as_posix()}/rdb/{partition.index}"
+        for parent in sorted(by_parent):
+            if parent in missing:
+                continue
+            source = f"{root}/{parent}" if parent else root
+            run_hst_to_file(["fs", "dir", source, "--format", "Json"], listing, cancel_check)
             names = {entry["name"].casefold() for entry in iter_hst_entries(listing)}
-            required_menu = {"ags2", "ags2menu", "ags2.conf", "os", "scripts"}
-            if required_menu - names:
-                raise BuildError("AGS source is missing portable menu files")
+            missing += [
+                relative
+                for relative in by_parent[parent]
+                if relative.rpartition("/")[2].casefold() not in names
+            ]
+    if missing:
+        raise BuildError(f"AGS {volume} is missing: {', '.join(sorted(missing))}")
     return AGSComponentInventory(role, partition)
 
 

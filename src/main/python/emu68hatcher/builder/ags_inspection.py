@@ -10,6 +10,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from types import MappingProxyType
 
+from emu68hatcher.builder.ags_profiles import AGSProfile, get_profile
 from emu68hatcher.builder.ags_source import (
     AGSComponentInventory,
     AGSInventory,
@@ -31,12 +32,19 @@ _source_locks: dict[tuple[int, int], threading.RLock] = {}
 _cache: OrderedDict[tuple, AGSInventory] = OrderedDict()
 
 
-def ags_warnings(roles: tuple[AGSRole, ...]) -> tuple[str, ...]:
-    if "games" not in roles:
-        return ()
-    return (
-        "Some Premium titles need separately supplied commercial game data; see the Premium help.",
-    )
+def ags_warnings(roles: tuple[AGSRole, ...], profile: str | AGSProfile) -> tuple[str, ...]:
+    warnings = []
+    if "games" in roles:
+        warnings.append(
+            "Some Premium titles need separately supplied commercial game data; "
+            "see the Premium help."
+        )
+    if "games" not in get_profile(profile).volumes and "work" not in roles:
+        warnings.append(
+            "Extra Games and ST-00 are on the Work partition; "
+            "without it those menu entries do nothing."
+        )
+    return tuple(warnings)
 
 
 @contextmanager
@@ -117,20 +125,45 @@ def inspect_ags_source(
                     if old_key[0] == str(path):
                         _cache.pop(old_key)
         cached = _lookup(key, selected)
-        if cached and set(selected) == {component.role for component in cached.components}:
-            if _cache_key(path) != key:
-                raise BuildError("AGS source image or inspector changed during inspection")
-            return cached
-        if cached is None:
+        if cached:
+            profile = get_profile(cached.profile)
+            selected = tuple(role for role in selected if role in profile.volumes)
+            if set(selected) == {component.role for component in cached.components}:
+                if _cache_key(path) != key:
+                    raise BuildError("AGS source image or inspector changed during inspection")
+                return cached
+            partitions = cached.partitions
+            marker_hashes = cached.marker_hashes
+            scripts = cached.source_scripts
+            components = {component.role: component for component in cached.components}
+        else:
             partitions = inspect_ags_partitions(path, cancel_check)
-            whdload = _volume(partitions, "WHDLoad")
+            candidates = tuple(
+                profile
+                for profile in AGS_PROFILES.values()
+                if any(
+                    part.volume.casefold() == profile.volumes["whdload"].casefold()
+                    for part in partitions
+                )
+            )
+            if not candidates:
+                names = " or ".join(
+                    dict.fromkeys(profile.volumes["whdload"] for profile in AGS_PROFILES.values())
+                )
+                versions = [profile.version for profile in AGS_PROFILES.values()]
+                raise BuildError(
+                    f"AGS image has no {names} volume; supported are AGS "
+                    f"{', '.join(versions[:-1])} and {versions[-1]}"
+                )
+            whdload = _volume(partitions, candidates[0].volumes["whdload"])
             scripts = read_ags_scripts(
-                path, whdload, tuple(next(iter(AGS_PROFILES.values())).marker_hashes), cancel_check
+                path, whdload, tuple(candidates[0].marker_hashes), cancel_check
             )
             marker_hashes = MappingProxyType(
                 {name: hashlib.sha256(data).hexdigest() for name, data in scripts.items()}
             )
-            profile = match_profile(marker_hashes)
+            profile = match_profile(marker_hashes, candidates)
+            selected = tuple(role for role in selected if role in profile.volumes)
             extra_paths = tuple(
                 name for name in required_script_paths(profile) if name not in scripts
             )
@@ -139,15 +172,11 @@ def inspect_ags_source(
                     dict(scripts) | dict(read_ags_scripts(path, whdload, extra_paths, cancel_check))
                 )
             components: dict[AGSRole, AGSComponentInventory] = {}
-        else:
-            partitions = cached.partitions
-            marker_hashes = cached.marker_hashes
-            scripts = cached.source_scripts
-            profile = match_profile(marker_hashes)
-            components = {component.role: component for component in cached.components}
         for role in selected:
             if role not in components:
-                components[role] = inspect_ags_component(path, partitions, role, cancel_check)
+                components[role] = inspect_ags_component(
+                    path, partitions, role, profile, cancel_check
+                )
         _check_cancel(cancel_check)
         if _cache_key(path) != key:
             raise BuildError("AGS source image or inspector changed during inspection")

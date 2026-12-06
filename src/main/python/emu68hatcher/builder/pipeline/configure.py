@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from emu68hatcher.builder.ags_profiles import get_profile
 from emu68hatcher.builder.pipeline.configure_boot import configure_boot_partition
 from emu68hatcher.builder.pipeline.configure_menus import configure_menus
 from emu68hatcher.builder.pipeline.configure_prefs import (
@@ -46,6 +47,7 @@ def stage_configure(workflow: BuildWorkflow, image: CreatedImage) -> CreatedImag
         image.workspace.validated.user_archives,
     )
     workflow._check_cancelled()
+    ags_plan = image.workspace.validated.ags_plan
     configure_menus(
         workflow,
         boot_staging,
@@ -53,6 +55,7 @@ def stage_configure(workflow: BuildWorkflow, image: CreatedImage) -> CreatedImag
         all_packages,
         image.extracted.extracted_paths,
         image.workspace.validated.user_archives,
+        get_profile(ags_plan.inventory.profile).igame if ags_plan else None,
     )
 
     # relocate stock OS files per enabled packages (e.g. commodity -> WBStartup)
