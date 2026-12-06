@@ -27,4 +27,3 @@ scripts:
       C:SetDST NOASK NOREQ QUIET >NIL:
     EndIf
 default: true
-updater: update_only

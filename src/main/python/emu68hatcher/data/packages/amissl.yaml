@@ -45,4 +45,3 @@ scripts:
     EndIf
     ;END AmiSSL
 default: true
-updater: update_only

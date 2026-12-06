@@ -9,7 +9,6 @@ versions:
 - 3.2.3
 - '3.9'
 default: false
-updater: update_only
 download:
   source: web
   url: https://raw.githubusercontent.com/EmberHeavyIndustries/HID2AMI/faf72c40f998a1fadbb46edbc19f1a4def65b4c7/Firmware/Hid2Ami.lha

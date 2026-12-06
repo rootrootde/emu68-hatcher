@@ -4,7 +4,6 @@ group: Appearance
 description: 'MUI editor for the Birdie settings (editor: Prefs/BirdiePrefs)'
 upstream_version: '1.31'
 default: false
-updater: update_only
 requires:
 - birdie
 - mui

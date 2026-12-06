@@ -4,7 +4,6 @@ group: Appearance
 description: 'shadowed or outlined window titles (editor: Prefs/TitleShadowPrefs)'
 upstream_version: '1.0B'
 default: false
-updater: update_only
 download:
   source: aminet
   path: util/boot/titleshadow.lha

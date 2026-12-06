@@ -6,7 +6,6 @@ description: 'configurable look of window borders, gadgets and frames (editor: P
 # requirement dropped, OS 3.2 intuition changes handled
 upstream_version: '1.5n'
 default: false
-updater: update_only
 requires:
 - visualprefs_files
 download:
