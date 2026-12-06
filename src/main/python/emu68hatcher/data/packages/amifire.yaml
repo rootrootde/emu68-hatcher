@@ -10,6 +10,7 @@ versions:
 - 3.2.3
 - '3.9'
 default: true
+self_update: true
 requires:
 - amissl
 download:

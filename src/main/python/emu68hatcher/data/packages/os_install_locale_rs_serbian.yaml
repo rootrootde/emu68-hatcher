@@ -2,5 +2,6 @@ name: os_install_locale_rs_serbian
 friendly_name: Serbian (RS) Locale Files
 group: Locale
 description: 'serbian language + keymap files'
+updater: unlisted
 versions:
 - 3.2.3

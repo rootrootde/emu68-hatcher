@@ -2,6 +2,7 @@ name: os_install_locale_no_norwegian
 friendly_name: Norwegian (NO) Locale Files
 group: Locale
 description: 'norwegian language + keymap files'
+updater: unlisted
 versions:
 - '3.2'
 - 3.2.2.1

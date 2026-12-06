@@ -4,6 +4,7 @@ group: Appearance
 description: 'edit and lock all 256 Workbench colours (editor: Prefs/FullPalette)'
 upstream_version: '40.22'
 default: false
+updater: update_only
 download:
   source: aminet
   path: util/wb/FullPalette22.lha

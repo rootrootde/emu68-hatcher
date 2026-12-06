@@ -3,6 +3,7 @@ friendly_name: Poseidon USB Stack
 group: Drivers
 description: 'USB support for Pi4/CM4 ports'
 upstream_version: '4.5'
+updater: unlisted
 versions:
 - '3.1'
 - '3.2'

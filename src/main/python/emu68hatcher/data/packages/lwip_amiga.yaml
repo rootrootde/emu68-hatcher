@@ -3,6 +3,7 @@ friendly_name: lwip-amiga
 group: Network
 description: 'fast open TCP/IP stack from the Emu68 driver stack (netdev genet, Roadshow-compatible commands)'
 upstream_version: '1.9'
+updater: held
 versions:
 - '3.2'
 - 3.2.2.1

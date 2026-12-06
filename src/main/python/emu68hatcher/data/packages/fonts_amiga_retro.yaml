@@ -2,6 +2,7 @@ name: fonts_amiga_retro
 friendly_name: Multi Platform Amiga Fonts
 group: Fonts
 description: 'Topaz/TopazPlus, MicroKnight/Plus, P0T-NOoDLE and mOsOul (TrueType)'
+updater: update_only
 bundle: fonts_retro
 requires:
 - ttflib

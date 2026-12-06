@@ -13,6 +13,7 @@ emu68_versions:
 - 1.1.0-alpha.1
 - 1.1.0-beta.1
 mandatory: false
+updater: held
 archive_package: emu68_driver_stack
 requires:
 - emu68_driver_libraries

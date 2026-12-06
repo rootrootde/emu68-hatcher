@@ -11,6 +11,7 @@ versions:
 - 3.2.3
 - '3.9'
 default: true
+updater: unlisted
 requires:
 - genet_config
 - network_config

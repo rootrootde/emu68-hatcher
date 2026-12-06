@@ -3,6 +3,7 @@ friendly_name: Hatcher Look MUI
 group: Appearance
 description: 'MUI 5 settings that go with Hatcher Look'
 default: false
+updater: unlisted
 versions:
 - '3.2'
 - 3.2.2.1

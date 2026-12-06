@@ -33,6 +33,7 @@ install:
   to: Prefs/
   stack: 32000
 default: true
+updater: update_only
 requires:
 - mui
 menu_entries:

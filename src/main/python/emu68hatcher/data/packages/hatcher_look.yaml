@@ -3,6 +3,7 @@ friendly_name: Hatcher Look
 group: Appearance
 description: 'preset Workbench look (window gadgets, palette, fonts, pointer, menus) for VisualPrefs, FullPalette, TitleShadow, Birdie, MagicMenu, MCP and AAText; needs an RTG screen'
 default: false
+updater: unlisted
 versions:
 - '3.2'
 - 3.2.2.1

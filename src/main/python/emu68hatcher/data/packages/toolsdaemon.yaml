@@ -33,3 +33,4 @@ install:
   to: Prefs/
 bundle: toolsdaemon
 default: true
+updater: update_only

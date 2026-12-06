@@ -2,6 +2,7 @@ name: network_config
 friendly_name: Network Settings
 group: System
 description: 'shared network settings and the Network Settings icon'
+updater: unlisted
 versions:
 - '3.1'
 - '3.2'

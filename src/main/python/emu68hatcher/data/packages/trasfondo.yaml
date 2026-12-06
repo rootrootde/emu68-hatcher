@@ -10,6 +10,8 @@ versions:
 - 3.2.3
 - '3.9'
 default: false
+updater: update_only
+self_update: true
 download:
   source: github
   repo: FreeMEM/trasfondo

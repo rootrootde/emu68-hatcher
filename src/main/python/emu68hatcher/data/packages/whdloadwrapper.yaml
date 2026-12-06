@@ -58,6 +58,7 @@ install:
 - from: WHDLoadWrapper/DB-General/*
   to: S/WHDLoad-Wrapper/
 default: true
+updater: update_only
 requires:
 - whdload
 - emu68_control

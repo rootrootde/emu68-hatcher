@@ -10,6 +10,7 @@ versions:
 emu68_versions:
 - 1.1.0-beta.1
 default: false
+updater: update_only
 # Picasso96 is mandatory; films open only with the cma overlay and an Emu68 newer than 1.1.0-beta.1
 requires:
 - emu68_vchiq

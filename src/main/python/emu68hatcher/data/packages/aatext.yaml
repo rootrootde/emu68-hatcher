@@ -4,6 +4,7 @@ group: Appearance
 description: 'antialiased TrueType text on RTG screens (editor: Prefs/AATextPrefs)'
 upstream_version: '0.49'
 default: false
+updater: update_only
 versions:
 - '3.2'
 - 3.2.2.1

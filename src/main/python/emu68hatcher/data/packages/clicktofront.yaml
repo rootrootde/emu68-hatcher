@@ -9,6 +9,7 @@ versions:
 - 3.2.3
 - '3.9'
 default: false
+updater: unlisted
 # ClickToFront ships in the stock Tools/Commodities drawer; move it (and its icon) to WBStartup
 relocate:
 - from: Tools/Commodities/ClickToFront

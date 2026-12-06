@@ -9,6 +9,7 @@ versions:
 - 3.2.3
 - '3.9'
 mandatory: true
+updater: unlisted
 download:
   source: local
 install:

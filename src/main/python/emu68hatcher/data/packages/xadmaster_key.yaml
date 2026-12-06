@@ -9,6 +9,7 @@ versions:
 - 3.2.3
 - '3.9'
 mandatory: false
+updater: unlisted
 download:
   source: aminet
   path: util/arc/xadmaster-key.lha

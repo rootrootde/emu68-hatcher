@@ -2,6 +2,7 @@ name: os_install_locale_pl_polish
 friendly_name: Polish (PL) Locale Files
 group: Locale
 description: 'polish language + keymap files'
+updater: unlisted
 versions:
 - '3.2'
 - 3.2.2.1

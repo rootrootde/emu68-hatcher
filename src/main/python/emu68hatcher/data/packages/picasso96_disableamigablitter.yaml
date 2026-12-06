@@ -10,6 +10,7 @@ versions:
 - '3.9'
 # mandatory: part of the core Picasso96 RTG setup (picasso96 itself is mandatory), not a choice
 mandatory: true
+updater: unlisted
 download:
   source: local
   path: System/Prefs/Env-Archive/Picasso96/DisableAmigaBlitter

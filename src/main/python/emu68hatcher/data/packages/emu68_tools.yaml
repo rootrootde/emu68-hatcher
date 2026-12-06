@@ -10,6 +10,7 @@ versions:
 - 3.2.3
 - '3.9'
 mandatory: false
+updater: held
 download:
   source: github
   repo: michalsc/Emu68-tools

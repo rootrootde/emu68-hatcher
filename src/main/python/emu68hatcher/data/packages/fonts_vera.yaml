@@ -3,6 +3,7 @@ friendly_name: Bitstream Vera
 group: Fonts
 description: 'Vera Sans, Serif and Sans Mono, including supplied styles'
 upstream_version: '1.10'
+updater: update_only
 bundle: fonts_scalable
 requires:
 - ttflib

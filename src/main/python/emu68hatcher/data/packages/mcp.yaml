@@ -6,6 +6,7 @@ description: 'Master Control Program: pointer, window and system patches, most o
 # emulator mouse handling. predates OS 3.2, several patches duplicate 3.2 features
 upstream_version: '1.48'
 default: false
+updater: update_only
 requires:
 - reqtools
 download:

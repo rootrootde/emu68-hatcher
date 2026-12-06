@@ -5,6 +5,7 @@ description: 'os 3.9 boingbag 2 - soft rom update + fixes'
 versions:
 - '3.9'
 mandatory: true
+updater: unlisted
 download:
   source: web
   url: https://os.amigaworld.de/files/os39/BoingBag39-2.lha

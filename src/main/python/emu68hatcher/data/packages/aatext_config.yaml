@@ -2,6 +2,7 @@ name: aatext_config
 friendly_name: AAText Config
 group: System
 description: 'default AAText.prefs: real character widths'
+updater: unlisted
 download:
   source: local
 install:

@@ -13,6 +13,7 @@ emu68_versions:
 - 1.1.0-alpha.1
 - 1.1.0-beta.1
 mandatory: false
+updater: update_only
 requires:
 - ahi6
 download:

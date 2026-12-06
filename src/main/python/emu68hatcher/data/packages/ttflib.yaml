@@ -3,6 +3,7 @@ friendly_name: ttf.library
 group: System
 description: 'TrueType font engine 0.8.5 for 68040+, installed with TrueType fonts'
 upstream_version: '0.8.5'
+updater: unlisted
 download:
   source: aminet
   path: util/libs/ttflib68040.lha

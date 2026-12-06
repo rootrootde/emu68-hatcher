@@ -3,6 +3,7 @@ friendly_name: StackAttack
 group: System
 description: 'boot patch that enforces a minimum stack size for newly started processes'
 upstream_version: '2.9'
+updater: update_only
 versions:
 - '3.1'
 - '3.2'

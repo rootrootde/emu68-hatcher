@@ -10,6 +10,7 @@ versions:
 - 3.2.3
 - '3.9'
 default: true
+updater: update_only
 download:
   source: aminet
   path: util/shell/ViNCEd.lha

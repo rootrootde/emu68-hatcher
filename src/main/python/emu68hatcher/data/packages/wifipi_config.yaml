@@ -2,6 +2,7 @@ name: wifipi_config
 friendly_name: WifiPi Config
 group: System
 description: 'WiFi credentials config (Pi4/CM4)'
+updater: unlisted
 versions:
 - '3.1'
 - '3.2'

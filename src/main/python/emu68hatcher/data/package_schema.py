@@ -1,6 +1,7 @@
 """pydantic models for package YAML defs"""
 
 from enum import Enum
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -138,6 +139,10 @@ class Package(CatalogModel):
     # installation behavior
     mandatory: bool = False  # must be installed
     default: bool = False  # pre-selected in UI (ignored when bundle is set)
+    # hatcher updater (amiga side) only. None: listed, install/update/remove; update_only: listed
+    # when installed, update only; unlisted: no row, pulled in as a requirement; held: never touched
+    updater: Literal["update_only", "unlisted", "held"] | None = None
+    self_update: bool = False  # updates itself; hatcher updater shows a hint instead
 
     # parent Bundle.id (None = standalone); the bundle's GUI checkbox toggles all members
     bundle: str | None = None
