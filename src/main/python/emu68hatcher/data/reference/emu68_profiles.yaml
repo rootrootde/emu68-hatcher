@@ -1,0 +1,258 @@
+# Emu68 boot settings and where each config.txt/cmdline.txt dialect writes them,
+# taken from builder/staging/scripts/generator.py (the card builder does not read
+# this file). emu68_releases.yaml names a profile per release as its dialect;
+# scripts/export-emu68-releases.py --format builds exports both for Emu68 Manager.
+#
+# settings: type bool | enum (values) | int (min, max)
+# profiles: map lists every setting the dialect can express; a missing setting
+#   cannot be written in that dialect. ensure: settings forced on a switch (none yet).
+# map entry:
+#   s         setting id
+#   in        cmdline = token in cmdline.txt, config = key=value line in config.txt,
+#             overlay = parameter of a dtoverlay=<overlay>,... line in config.txt
+#   key       token, line or parameter name
+#   sections  config.txt sections the line is written under (default [all])
+#   values    enum only: text per value, null = nothing written
+#   scale     int only: written value = setting value * scale
+# How a value is written follows from the setting type:
+#   bool  key present = true, absent = false; without key the overlay line itself
+#   int   key=<value * scale>
+#   enum  key=<text>; without key the text is a token or parameter on its own
+#
+# Enum values and values keys are quoted: YAML reads a bare off as false.
+
+settings:
+  - id: sd_unit0
+    group: storage
+    type: enum
+    values: ["off", "ro", "rw"]
+    label: SD card unit 0
+  - id: sd_low_speed
+    group: storage
+    type: bool
+    label: SD card low speed
+  - id: sd_clock_mhz
+    group: storage
+    type: int
+    min: 1
+    max: 100
+    label: SD card clock (MHz)
+    help: Overrides the high-speed SD clock when Low speed is off.
+  - id: emmc_unit0
+    group: storage
+    type: enum
+    values: ["off", "ro", "rw"]
+    label: eMMC unit 0
+  - id: emmc_low_speed
+    group: storage
+    type: bool
+    label: eMMC low speed
+  - id: emmc_clock_mhz
+    group: storage
+    type: int
+    min: 1
+    max: 100
+    label: eMMC clock (MHz)
+    help: Overrides the high-speed eMMC clock when Low speed is off.
+  - id: no_fpu
+    group: cpu
+    type: bool
+    label: Disable FPU
+    help: Disables the Emu68 FPU so FPU opcodes raise an exception.
+  - id: vbr_move
+    group: cpu
+    type: bool
+    label: Move VBR to Fast RAM
+  - id: fast_page_zero
+    group: compat
+    type: bool
+    label: Fast page zero
+  - id: chip_slowdown
+    group: compat
+    type: bool
+    label: CHIP slowdown
+  - id: chip_slowdown_distance
+    group: compat
+    type: int
+    min: 1
+    max: 8
+    label: CHIP slowdown distance
+    help: Applies CHIP slowdown to every nth instruction; lower values are slower.
+  - id: dbf_slowdown
+    group: compat
+    type: bool
+    label: DBF slowdown
+    help: Slows self-branching DBF delay loops used by old games, demos, and replayers.
+  - id: blitwait
+    group: compat
+    type: bool
+    label: Blitter waits
+  - id: z2_ram_size_mb
+    group: memory
+    type: enum
+    values: ["0", "1", "2", "4", "8"]
+    label: Zorro II RAM (MB)
+    help: Sets the Zorro II RAM expansion size.
+  - id: limit_2g
+    group: memory
+    type: bool
+    label: Limit ARM RAM to 2 GB
+  - id: boot_delay
+    group: boot
+    type: int
+    min: 0
+    max: 10
+    label: Boot delay (s)
+    help: Waits this many seconds before loading the Emu68 kernel.
+  - id: framethrower
+    group: video
+    type: bool
+    label: Native-video capture
+    help: Captures native Amiga video through Unicam for VideoCore output.
+  - id: framethrower_start_on_boot
+    group: video
+    type: bool
+    label: Start capture on boot
+  - id: framethrower_scaling
+    group: video
+    type: enum
+    values: ["none", "smooth", "integer"]
+    label: Unicam scaling
+  - id: framethrower_b
+    group: video
+    type: int
+    min: 0
+    max: 1000
+    label: Smooth scaling B
+    help: Sets the B filter coefficient used by smooth scaling.
+  - id: framethrower_c
+    group: video
+    type: int
+    min: 0
+    max: 1000
+    label: Smooth scaling C
+    help: Sets the C filter coefficient used by smooth scaling.
+  - id: unicam_device
+    group: video
+    type: enum
+    values: ["ft", "c790"]
+    label: Capture device
+    help: Selects the connected capture board.
+  - id: bus_test
+    group: diagnostics
+    type: bool
+    label: PiStorm bus test
+    help: Runs the PiStorm bus memory test on the next boot.
+  - id: bus_test_size_kb
+    group: diagnostics
+    type: int
+    min: 1
+    max: 2048
+    label: Bus test size (KB)
+    help: Sets how much CHIP memory the bus test writes and reads.
+  - id: bus_test_iterations
+    group: diagnostics
+    type: int
+    min: 1
+    max: 9
+    label: Bus test iterations
+    help: Sets the number of randomized data patterns used by the bus test.
+
+profiles:
+  - id: legacy-1.0
+    map:
+      - {s: sd_unit0, in: cmdline, key: sd.unit0}
+      - {s: emmc_unit0, in: cmdline, key: emmc.unit0}
+      - {s: sd_low_speed, in: cmdline, key: sd.low_speed}
+      - {s: sd_clock_mhz, in: cmdline, key: sd.clock}
+      - {s: emmc_low_speed, in: cmdline, key: emmc.low_speed}
+      - {s: emmc_clock_mhz, in: cmdline, key: emmc.clock}
+      - {s: vbr_move, in: cmdline, key: vbr_move}
+      - {s: fast_page_zero, in: cmdline, key: fast_page_zero}
+      - {s: chip_slowdown, in: cmdline, key: chip_slowdown}
+      - {s: chip_slowdown_distance, in: cmdline, key: cs_dist}
+      - {s: dbf_slowdown, in: cmdline, key: dbf_slowdown}
+      - {s: blitwait, in: cmdline, key: blitwait}
+      - {s: framethrower_start_on_boot, in: cmdline, key: unicam.boot}
+      - s: framethrower_scaling
+        in: cmdline
+        values: {"none": null, "smooth": unicam.smooth, "integer": unicam.integer}
+      - {s: framethrower_b, in: cmdline, key: unicam.b}
+      - {s: framethrower_c, in: cmdline, key: unicam.c}
+      - {s: no_fpu, in: cmdline, key: nofpu}
+      - {s: limit_2g, in: cmdline, key: limit_2g}
+      - {s: z2_ram_size_mb, in: cmdline, key: z2_ram_size}
+      # buptest=<kb> is the switch and the size at once; there is no separate flag
+      - {s: bus_test_size_kb, in: cmdline, key: buptest}
+      - {s: bus_test_iterations, in: cmdline, key: bupiter}
+      - {s: boot_delay, in: config, key: boot_delay}
+
+  - id: 1.1-alpha
+    map:
+      - {s: sd_unit0, in: cmdline, key: sd.unit0}
+      - {s: emmc_unit0, in: cmdline, key: emmc.unit0}
+      - {s: sd_low_speed, in: cmdline, key: sd.low_speed}
+      - {s: sd_clock_mhz, in: cmdline, key: sd.clock}
+      - {s: emmc_low_speed, in: cmdline, key: emmc.low_speed}
+      - {s: emmc_clock_mhz, in: cmdline, key: emmc.clock}
+      - {s: vbr_move, in: cmdline, key: vbr_move}
+      - {s: no_fpu, in: cmdline, key: nofpu}
+      - {s: limit_2g, in: cmdline, key: limit_2g}
+      - {s: z2_ram_size_mb, in: cmdline, key: z2_ram_size}
+      - {s: boot_delay, in: config, key: boot_delay}
+      - {s: fast_page_zero, in: overlay, overlay: emu68, key: FP0}
+      - {s: chip_slowdown, in: overlay, overlay: emu68, key: SC}
+      - {s: chip_slowdown_distance, in: overlay, overlay: emu68, key: SCS}
+      - {s: dbf_slowdown, in: overlay, overlay: emu68, key: DBF}
+      - {s: blitwait, in: overlay, overlay: emu68, key: BW}
+      - {s: bus_test, in: overlay, overlay: diagnostic, key: buptest}
+      - {s: bus_test_size_kb, in: overlay, overlay: diagnostic, key: bupsize, scale: 1024}
+      - {s: bus_test_iterations, in: overlay, overlay: diagnostic, key: bupiter}
+      - {s: framethrower, in: overlay, overlay: unicam}
+      - {s: framethrower_start_on_boot, in: overlay, overlay: unicam, key: boot}
+      - s: framethrower_scaling
+        in: overlay
+        overlay: unicam
+        values: {"none": null, "smooth": smooth, "integer": integer}
+      - {s: framethrower_b, in: overlay, overlay: unicam, key: b}
+      - {s: framethrower_c, in: overlay, overlay: unicam, key: c}
+      - s: unicam_device
+        in: overlay
+        overlay: unicam
+        key: type
+        values: {"ft": null, "c790": c790}
+
+  - id: 1.1-beta
+    map:
+      - {s: limit_2g, in: cmdline, key: limit_2g}
+      - {s: boot_delay, in: config, key: boot_delay}
+      - {s: sd_unit0, in: overlay, overlay: sdhc, key: unit0, sections: [pi3, pi02]}
+      - {s: sd_low_speed, in: overlay, overlay: sdhc, key: low_speed, sections: [pi3, pi02]}
+      - {s: sd_clock_mhz, in: overlay, overlay: sdhc, key: clock, sections: [pi3, pi02]}
+      - {s: emmc_unit0, in: overlay, overlay: emmc, key: unit0, sections: [pi4]}
+      - {s: emmc_low_speed, in: overlay, overlay: emmc, key: low_speed, sections: [pi4]}
+      - {s: emmc_clock_mhz, in: overlay, overlay: emmc, key: clock, sections: [pi4]}
+      - {s: no_fpu, in: overlay, overlay: emu68, key: no_fpu}
+      - {s: vbr_move, in: overlay, overlay: emu68, key: vbr_move}
+      - {s: fast_page_zero, in: overlay, overlay: emu68, key: FP0}
+      - {s: chip_slowdown, in: overlay, overlay: emu68, key: SC}
+      - {s: chip_slowdown_distance, in: overlay, overlay: emu68, key: SCS}
+      - {s: dbf_slowdown, in: overlay, overlay: emu68, key: DBF}
+      - {s: blitwait, in: overlay, overlay: emu68, key: BW}
+      - {s: z2_ram_size_mb, in: overlay, overlay: z2ram, key: size}
+      - {s: bus_test, in: overlay, overlay: diagnostic, key: buptest}
+      - {s: bus_test_size_kb, in: overlay, overlay: diagnostic, key: bupsize, scale: 1024}
+      - {s: bus_test_iterations, in: overlay, overlay: diagnostic, key: bupiter}
+      - {s: framethrower, in: overlay, overlay: unicam}
+      - {s: framethrower_start_on_boot, in: overlay, overlay: unicam, key: boot}
+      - s: framethrower_scaling
+        in: overlay
+        overlay: unicam
+        values: {"none": null, "smooth": smooth, "integer": int}
+      - {s: framethrower_b, in: overlay, overlay: unicam, key: b}
+      - {s: framethrower_c, in: overlay, overlay: unicam, key: c}
+      - s: unicam_device
+        in: overlay
+        overlay: unicam
+        key: type
+        values: {"ft": null, "c790": c790}

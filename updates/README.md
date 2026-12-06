@@ -111,6 +111,9 @@ each package's files and MD5 **hash**, and **local** for packages from the user'
 package files, which it does not update. The publish workflow also writes
 **emu68-releases-v1.json**, the signed export of **data/reference/emu68_releases.yaml**,
 next to the manifests with the same revision.
+**scripts/export-emu68-releases.py --format builds** writes the unsigned
+**emu68-builds-v1** payload: the same releases plus the boot settings of
+**data/reference/emu68_profiles.yaml**. The workflow does not publish it.
 
 Add a release to **emu68_releases.yaml** only after the Emu68 driver packages name it
 in **emu68_versions**. Emu68 Manager can switch a card to any release in that list,
