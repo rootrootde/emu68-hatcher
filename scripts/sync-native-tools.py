@@ -20,13 +20,14 @@ from emu68hatcher.utils.paths import get_cache_dir  # noqa: E402
 DATA = ROOT / "src/main/python/emu68hatcher/data"
 LOCK = DATA / "local_packages/native-tools.json"
 
-# (repo, package YAML name, archive file under BUILD_DIR)
+# (repo, package YAML name, archive file under BUILD_DIR, folder holding BUILD_DIR and lib)
 TOOLS = (
-    ("hatcher-prefs", "hatcher_prefs", "Hatcher-Prefs.lha"),
-    ("hatcher-updater", "hatcher_updater", "Hatcher-Updater.lha"),
+    ("hatcher-prefs", "hatcher_prefs", "Hatcher-Prefs.lha", ""),
+    ("hatcher-updater", "hatcher_updater", "Hatcher-Updater.lha", ""),
+    ("emu68-manager", "emu68_manager", "Emu68-Manager.lha", "amiga"),
 )
 SUBMODULES = ("lib",)  # git archive skips gitlinks, so these are exported separately
-BUILD_DIR = ".build"  # relative to the repo root
+BUILD_DIR = ".build"  # relative to the tool's folder
 SEED = ("deps",)  # dependency paths under BUILD_DIR copied into a clean export
 COMMAND = ("make", "dist")  # its Makefile calls docker
 UPLOAD = "gh release upload archives {} -R rootrootde/emu68-hatcher-archives"
@@ -59,8 +60,9 @@ def _copy_file(src: Path, dst: Path) -> None:
     tmp.replace(dst)
 
 
-def _clean_build(repo: Path, commit: str, archive: str, work: Path) -> Path:
+def _clean_build(repo: Path, commit: str, archive: str, folder: str, work: Path) -> Path:
     name = repo.name
+    build_dir = Path(folder, BUILD_DIR).as_posix()
     export = work / name
     export.mkdir()
     tree = subprocess.run(
@@ -69,7 +71,7 @@ def _clean_build(repo: Path, commit: str, archive: str, work: Path) -> Path:
         capture_output=True,
     ).stdout
     subprocess.run(["tar", "-x", "-C", str(export)], input=tree, check=True)
-    for rel in SUBMODULES:
+    for rel in (Path(folder, s).as_posix() for s in SUBMODULES):
         sub = repo / rel
         if not (sub / ".git").exists():
             raise SystemExit(
@@ -85,18 +87,18 @@ def _clean_build(repo: Path, commit: str, archive: str, work: Path) -> Path:
         (export / rel).mkdir(exist_ok=True)
         subprocess.run(["tar", "-x", "-C", str(export / rel)], input=tree, check=True)
     for rel in SEED:
-        src = repo / BUILD_DIR / rel
+        src = repo / build_dir / rel
         if not src.exists():
             raise SystemExit(f"{name}: missing dependency {src}; run its deps target first")
-        _copy_tree(src, export / BUILD_DIR / rel)
+        _copy_tree(src, export / build_dir / rel)
     print(f"{name}: building {commit[:12]} in {export}", flush=True)
     result = subprocess.run(list(COMMAND), cwd=export, capture_output=True, text=True)
     if result.returncode:
         sys.stderr.write(result.stdout[-4000:] + result.stderr[-4000:])
         raise SystemExit(f"{name}: build failed ({result.returncode})")
-    built = export / BUILD_DIR / archive
+    built = export / build_dir / archive
     if not built.is_file():
-        raise SystemExit(f"{name}: build produced no {BUILD_DIR}/{archive}")
+        raise SystemExit(f"{name}: build produced no {build_dir}/{archive}")
     return built
 
 
@@ -109,7 +111,9 @@ def _update_package(path: Path, url: str, md5: str, filename: str) -> None:
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
-def sync(name: str, package: str, archive: str, siblings: Path, build: bool, lock: dict) -> None:
+def sync(
+    name: str, package: str, archive: str, folder: str, siblings: Path, build: bool, lock: dict
+) -> None:
     yaml_path = DATA / "packages" / f"{package}.yaml"
     if not yaml_path.is_file():
         print(f"{name}: no {yaml_path.name} yet, skipped")
@@ -122,24 +126,25 @@ def sync(name: str, package: str, archive: str, siblings: Path, build: bool, loc
     if not build and _git(repo, "status", "--porcelain", "--untracked-files=no"):
         raise SystemExit(f"{name}: {repo} has uncommitted changes; commit them or pass --build")
 
+    build_dir = Path(folder, BUILD_DIR).as_posix()
     entry = lock.get(name, {})
-    pinned = repo / BUILD_DIR / archive_asset_name(entry.get("md5", ""), archive)
+    pinned = repo / build_dir / archive_asset_name(entry.get("md5", ""), archive)
     with tempfile.TemporaryDirectory(prefix="native-tools-") as tmp:
         # a rebuild of the same commit gets new lha timestamps, so keep the pinned archive
         if entry.get("commit") == commit and pinned.is_file():
             source, build = pinned, entry["built_clean"]
             print(f"{name}: {commit[:12]} already pinned, keeping {pinned.name}")
         elif build:
-            source = _clean_build(repo, commit, archive, Path(tmp))
+            source = _clean_build(repo, commit, archive, folder, Path(tmp))
         else:
-            source = repo / BUILD_DIR / archive
+            source = repo / build_dir / archive
             if not source.is_file():
                 raise SystemExit(f"{name}: {source} missing; build it or pass --build")
             committed = int(_git(repo, "log", "-1", "--format=%ct"))
             if source.stat().st_mtime < committed:
                 raise SystemExit(f"{name}: {source} is older than {commit[:12]}; pass --build")
         md5 = _digest(source, "md5")
-        named = repo / BUILD_DIR / archive_asset_name(md5, archive)
+        named = repo / build_dir / archive_asset_name(md5, archive)
         if source != named:
             _copy_file(source, named)
 
@@ -149,7 +154,7 @@ def sync(name: str, package: str, archive: str, siblings: Path, build: bool, loc
     lock[name] = {
         "repository": name,
         "commit": commit,
-        "archive": f"{BUILD_DIR}/{archive}",
+        "archive": f"{build_dir}/{archive}",
         "built_clean": build,
         "file": archive,
         "size": named.stat().st_size,
@@ -164,11 +169,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--siblings", type=Path, default=ROOT.parent)
     parser.add_argument("--build", action="store_true", help="rebuild from a clean export")
+    parser.add_argument(
+        "tools", nargs="*", metavar="tool", help="repo names to sync (default: all)"
+    )
     args = parser.parse_args()
+    unknown = set(args.tools) - {tool[0] for tool in TOOLS}
+    if unknown:
+        parser.error(f"unknown tool: {', '.join(sorted(unknown))}")
 
     lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
-    for name, package, archive in TOOLS:
-        sync(name, package, archive, args.siblings.resolve(), args.build, lock)
+    for name, package, archive, folder in TOOLS:
+        if args.tools and name not in args.tools:
+            continue
+        sync(name, package, archive, folder, args.siblings.resolve(), args.build, lock)
         # written per tool so a later failure keeps the record of what was pinned
         LOCK.write_text(
             json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
