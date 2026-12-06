@@ -10,7 +10,7 @@ versions:
 - '3.9'
 mandatory: false
 default: true
-updater: held
+updater: update_only
 archive_package: emu68_tools
 install:
 - from: I2C/i2c.library

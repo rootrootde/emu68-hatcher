@@ -10,7 +10,7 @@ versions:
 - '3.9'
 mandatory: true
 default: false
-updater: held
+updater: update_only
 archive_package: emu68_tools
 install:
 - from: Emu68Info/Emu68Info
