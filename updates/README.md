@@ -112,12 +112,16 @@ package files, which it does not update. The publish workflow also writes
 **emu68-releases-v1.json**, the signed export of **data/reference/emu68_releases.yaml**,
 next to the manifests with the same revision.
 
-Hatcher Prefs and Hatcher Updater are packages like any other, pinned by MD5 to an
-archive on the archive mirror. A new build reaches cards and running Amigas like this:
+Hatcher Prefs, Hatcher Updater and Emu68 Manager are packages like any other, pinned
+by MD5 to an archive on the archive mirror. A new build reaches cards and running
+Amigas like this:
 
-1. Commit the change in the tool's repo (**hatcher-prefs** or **hatcher-updater**).
-2. Run **scripts/sync-native-tools.py --build**. It builds the committed tree in a
-   clean export, writes **.build/\<md5\>-\<name\>.lha** in the tool's repo, copies it
+1. Commit the change in the tool's repo (**hatcher-prefs**, **hatcher-updater** or
+   **emu68-manager**).
+2. Run **scripts/sync-native-tools.py --build**, followed by repo names such as
+   **emu68-manager** to pin only those tools. It builds the committed tree in a
+   clean export, writes **.build/\<md5\>-\<name\>.lha** in the tool's repo
+   (**amiga/.build/** for emu68-manager), copies it
    into the download cache, and updates the package YAML and
    **data/local_packages/native-tools.json**. A tool whose commit is already pinned
    keeps its archive from **.build/**, because lha builds are not reproducible.

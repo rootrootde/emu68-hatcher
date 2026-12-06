@@ -85,6 +85,14 @@ file you changed yourself is kept as it is. System parts such as drivers and the
 network stack can be updated but not removed. Packages the card got from your own
 package files are not updated from the list.
 
+**Emu68 Manager**, also in **System Tools**, puts a newer Emu68 release on the
+boot card. Open it from **System → Emu68 Manager**. It shows the running Emu68,
+the one on the card and the published releases, checks the downloaded release
+against the signed release list and keeps the replaced files, so **Undo last
+change** puts them back. A release that needs another config.txt is marked as
+needing a new card build. A new release runs only after switching the Amiga and
+the Pi off and on again.
+
 The **Fonts** group has four optional packs: Workbench (Apparent, Dina,
 Terminus), MagicWB (XEN, XHelvetica, XCourier), Retro, and Scalable (Bitstream
 Vera, DejaVu, Roboto). Installing a pack does not change the active font.

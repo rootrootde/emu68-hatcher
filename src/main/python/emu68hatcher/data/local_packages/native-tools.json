@@ -1,4 +1,14 @@
 {
+  "emu68-manager": {
+    "archive": "amiga/.build/Emu68-Manager.lha",
+    "built_clean": true,
+    "commit": "b14c5ee70cf953784150abd2fb7519ff02a2c6dc",
+    "file": "Emu68-Manager.lha",
+    "md5": "cd8fedc9a90d9d99101ffe65908d8511",
+    "repository": "emu68-manager",
+    "sha256": "7054a120b96e4049f8830ea28ee45664c8367a4cdbfa85c7b13d50071450f229",
+    "size": 306996
+  },
   "hatcher-prefs": {
     "archive": ".build/Hatcher-Prefs.lha",
     "built_clean": true,
