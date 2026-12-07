@@ -148,6 +148,8 @@ class _TableRelease(BaseModel):
     dialect: str = Field(pattern=_DIALECT.pattern)
     assets: list[_TableAsset]
     kernels: dict[str, str]
+    # driver packages Emu68 Manager installs with this build, locked in emu68_components.json
+    components: list[Annotated[str, Field(pattern=_SETTING_ID)]] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _consistent(self):
@@ -155,6 +157,8 @@ class _TableRelease(BaseModel):
             raise ValueError(f"tag does not match {self.version}")
         if set(self.kernels) != set(_KERNEL_KEYS):
             raise ValueError(f"{self.version} needs kernels {_KERNEL_KEYS}")
+        if len(set(self.components)) != len(self.components):
+            raise ValueError(f"{self.version}: duplicate component")
         self.id = self.id or self.version
         self.compat = self.compat or self.version
         return self

@@ -18,6 +18,7 @@ SOURCES = (
 )
 sys.path.insert(0, str(ROOT / "src/main/python"))
 
+from emu68hatcher.data.emu68_components import check_components_lock  # noqa: E402
 from emu68hatcher.data.emu68_releases import builds_index_payload  # noqa: E402
 from emu68hatcher.data.manifest_signing import canonical_payload  # noqa: E402
 
@@ -37,6 +38,10 @@ def main() -> int:
     args = parser.parse_args()
     if not 1 <= args.revision <= _INT32_MAX:
         parser.error("revision must be 1..2147483647")
+    try:
+        check_components_lock()
+    except ValueError as error:
+        parser.error(str(error))
 
     # the commit label must describe the bytes actually exported
     if subprocess.run(

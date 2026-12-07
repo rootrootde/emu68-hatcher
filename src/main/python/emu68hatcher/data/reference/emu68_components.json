@@ -1,0 +1,280 @@
+{
+  "1.0.7": [
+    {
+      "archive": {
+        "filename": "Emu68-tools.zip",
+        "kind": "zip",
+        "md5": "505c72151d67988e415b330aa6e19a8c",
+        "sha256": "d8386650d9f6094a0b858fc62619c58188acf2037b98a55452a5331d29f6ec1a",
+        "size": 1753452,
+        "url": "https://github.com/michalsc/Emu68-tools/releases/download/v1.1/Emu68-tools.zip"
+      },
+      "files": [
+        {
+          "member": "Emu68Info/Emu68Info",
+          "sha256": "c7bf22c697de44a9d2054ed61b157552bf15d1bd6ef22322d5b65d5add7d561c",
+          "size": 60156,
+          "to": "C/EMU68INFO"
+        },
+        {
+          "member": "VideoCore/VideoCore.card",
+          "sha256": "c0c2b22cb929778f0c195b18e2450fc66d271a0f127450fe3b2c6a9d4a819231",
+          "size": 25400,
+          "to": "Libs/Picasso96/VideoCore.card"
+        }
+      ],
+      "id": "emu68_core",
+      "requires": [],
+      "upstream_version": null
+    },
+    {
+      "archive": {
+        "filename": "genet.device",
+        "kind": "raw",
+        "md5": "263f49b359c8e8d65a7ef59c14a2e943",
+        "sha256": "7995c60ad70c639c49b2767e328f05183db22b6dec7bc690daf6e5a831fc5ee7",
+        "size": 44508,
+        "url": "https://github.com/rondoval/emu68-genet-driver/releases/download/v1.3/genet.device"
+      },
+      "files": [
+        {
+          "member": "genet.device",
+          "sha256": "7995c60ad70c639c49b2767e328f05183db22b6dec7bc690daf6e5a831fc5ee7",
+          "size": 44508,
+          "to": "Devs/Networks/genet.device"
+        }
+      ],
+      "id": "genet_device_legacy",
+      "requires": [],
+      "upstream_version": "1.3"
+    }
+  ],
+  "1.1.0-beta.1": [
+    {
+      "archive": {
+        "filename": "Emu68-tools.zip",
+        "kind": "zip",
+        "md5": "505c72151d67988e415b330aa6e19a8c",
+        "sha256": "d8386650d9f6094a0b858fc62619c58188acf2037b98a55452a5331d29f6ec1a",
+        "size": 1753452,
+        "url": "https://github.com/michalsc/Emu68-tools/releases/download/v1.1/Emu68-tools.zip"
+      },
+      "files": [
+        {
+          "member": "Emu68Info/Emu68Info",
+          "sha256": "c7bf22c697de44a9d2054ed61b157552bf15d1bd6ef22322d5b65d5add7d561c",
+          "size": 60156,
+          "to": "C/EMU68INFO"
+        }
+      ],
+      "id": "emu68_core",
+      "requires": [],
+      "upstream_version": null
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.0.lha",
+        "kind": "lha",
+        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
+        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
+        "size": 817992,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+      },
+      "files": [
+        {
+          "member": "LIBS/gic400.library",
+          "sha256": "70936bcf36f182954f618fd7673100f73f7ccc982ee1d77449df89fb36ae47ab",
+          "size": 5296,
+          "to": "Libs/gic400.library"
+        },
+        {
+          "member": "LIBS/bcmpcie.library",
+          "sha256": "8a0ea17632651a9a997791c6e803c8a3ccfb7308deebf6a31cdcb9969d331853",
+          "size": 39804,
+          "to": "Libs/bcmpcie.library"
+        }
+      ],
+      "id": "emu68_driver_libraries",
+      "requires": [],
+      "upstream_version": null
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.0.lha",
+        "kind": "lha",
+        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
+        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
+        "size": 817992,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+      },
+      "files": [
+        {
+          "member": "DEVS/Networks/genet.device",
+          "sha256": "6a1a1faafeb9897f0098c7b53ca7e10ae02b25a1db271762ce777e71e8d7bc3f",
+          "size": 49568,
+          "to": "Devs/Networks/genet.device"
+        },
+        {
+          "member": "C/genet-stats",
+          "sha256": "0ccd9df4b5248e784baa92ae92a3811d4268cb1da316e1fffcd43a63440148e5",
+          "size": 13584,
+          "to": "C/genet-stats"
+        },
+        {
+          "member": "C/netdev-stats",
+          "sha256": "2258f831dd2ae6f3fd41d0011aaae909545027406632a7899dc0a0256aea9c24",
+          "size": 13040,
+          "to": "C/netdev-stats"
+        }
+      ],
+      "id": "emu68_ethernet",
+      "requires": [
+        "emu68_driver_libraries"
+      ],
+      "upstream_version": "5.1"
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.0.lha",
+        "kind": "lha",
+        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
+        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
+        "size": 817992,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+      },
+      "files": [
+        {
+          "member": "DEVS/USBHardware/xhci-legacy.device",
+          "sha256": "144d3d02f4d89d931d437554fa6093df7d3f9e75a8a718927bdcbb040fa6466e",
+          "size": 72752,
+          "to": "Devs/USBHardware/xhci-legacy.device"
+        }
+      ],
+      "id": "emu68_usb",
+      "requires": [
+        "emu68_driver_libraries"
+      ],
+      "upstream_version": "5.8"
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.0.lha",
+        "kind": "lha",
+        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
+        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
+        "size": 817992,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+      },
+      "files": [
+        {
+          "member": "DEVS/USBHardware/xhci.device",
+          "sha256": "6a603954231dd328c5d05c1ebd1fa5ee515a36910daf32dae1ad9bbb37f27f13",
+          "size": 78716,
+          "to": "Devs/USBHardware/xhci.device"
+        }
+      ],
+      "id": "emu68_usb_neptune",
+      "requires": [
+        "emu68_driver_libraries"
+      ],
+      "upstream_version": "6.6"
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.0.lha",
+        "kind": "lha",
+        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
+        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
+        "size": 817992,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+      },
+      "files": [
+        {
+          "member": "DEVS/nvme.device",
+          "sha256": "44be5256a67b1f13b7f7546cf3692a633df619aadb80240603f1b6d3e44c3cad",
+          "size": 92000,
+          "to": "Devs/nvme.device"
+        },
+        {
+          "member": "C/nvmeinfo",
+          "sha256": "61ab46c39d9e9a61e67fe4caa7778fd7ec57d04a46f12fd577c3f073b7f6652f",
+          "size": 7296,
+          "to": "C/nvmeinfo"
+        },
+        {
+          "member": "C/nvmeadm",
+          "sha256": "cf644949eab815510c51f8850732698559907b21c8147d75d7f6aeb7f2f20876",
+          "size": 39456,
+          "to": "C/nvmeadm"
+        }
+      ],
+      "id": "emu68_nvme",
+      "requires": [
+        "emu68_driver_libraries"
+      ],
+      "upstream_version": "1.9"
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.0.lha",
+        "kind": "lha",
+        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
+        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
+        "size": 817992,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+      },
+      "files": [
+        {
+          "member": "LIBS/openpci.library",
+          "sha256": "c6b3a402ef58b3c05254d560bb91e6553f9126d91425c5f997c892fec69fb04f",
+          "size": 1048,
+          "to": "Libs/openpci.library"
+        },
+        {
+          "member": "C/lspci",
+          "sha256": "80400fad747e01aa8eeb2475224b49847a92e784d504294957715870e0611791",
+          "size": 9940,
+          "to": "C/lspci"
+        },
+        {
+          "member": "C/emu68check",
+          "sha256": "bd64d42b5b759ebc9dab4f02faee0bd7880f4e367ccd15fb23ee948d79505068",
+          "size": 3388,
+          "to": "C/emu68check"
+        }
+      ],
+      "id": "emu68_pci_tools",
+      "requires": [
+        "emu68_driver_libraries"
+      ],
+      "upstream_version": null
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.0.lha",
+        "kind": "lha",
+        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
+        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
+        "size": 817992,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+      },
+      "files": [
+        {
+          "member": "DEVS/vchiq.device",
+          "sha256": "982989d97feaccb2131786880964456f61747f141b5adc65fb1880f3c113b89b",
+          "size": 24860,
+          "to": "Devs/vchiq.device"
+        },
+        {
+          "member": "C/VCHIQInfo",
+          "sha256": "b13621fcd7914093f066f6c537d31e989aa26010aaa34ebe46c68f890128d170",
+          "size": 11720,
+          "to": "C/VCHIQInfo"
+        }
+      ],
+      "id": "emu68_vchiq",
+      "requires": [],
+      "upstream_version": "0.8"
+    }
+  ]
+}

@@ -18,6 +18,7 @@
 # kernels: file names config.txt boots per board family. modern = PiStorm32-lite
 #   and PiStorm16 builds, classic = original PiStorm. The pistorm16 mapping is
 #   inherited from the builder and is not hardware-verified.
+# components: driver packages Emu68 Manager installs, locked in emu68_components.json
 #
 # The bare Raspberry Pi archive (Emu68-raspi.zip) is not listed on purpose: it
 # does not boot an Amiga.
@@ -47,6 +48,9 @@ releases:
       modern: Emu68-pistorm32lite
       classic: Emu68-pistorm
       pistorm16: Emu68-pistorm
+    components:
+      - emu68_core
+      - genet_device_legacy
 
   - version: "1.1.0-beta.1"
     tag: v1.1.0-beta.1
@@ -76,3 +80,12 @@ releases:
       modern: Emu68-pistorm.gz
       classic: Emu68-pistorm-classic.gz
       pistorm16: Emu68-pistorm.gz
+    components:
+      - emu68_core
+      - emu68_driver_libraries
+      - emu68_ethernet
+      - emu68_usb
+      - emu68_usb_neptune
+      - emu68_nvme
+      - emu68_pci_tools
+      - emu68_vchiq
