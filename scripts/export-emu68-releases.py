@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (
     "src/main/python/emu68hatcher/data/reference/emu68_releases.yaml",
     "src/main/python/emu68hatcher/data/reference/emu68_profiles.yaml",
+    "src/main/python/emu68hatcher/data/reference/emu68_components.json",
+    "src/main/python/emu68hatcher/data/packages",
 )
 sys.path.insert(0, str(ROOT / "src/main/python"))
 
@@ -44,9 +46,8 @@ def main() -> int:
         parser.error(str(error))
 
     # the commit label must describe the bytes actually exported
-    if subprocess.run(
-        ["git", "-C", str(ROOT), "diff", "--quiet", "HEAD", "--", *SOURCES]
-    ).returncode:
+    # status, not diff: a new untracked package YAML changes the payload too
+    if _git("status", "--porcelain", "--", *SOURCES):
         parser.error(f"{' or '.join(SOURCES)} has uncommitted changes")
     commit = _git("rev-parse", "HEAD")
 

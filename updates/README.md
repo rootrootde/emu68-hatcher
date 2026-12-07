@@ -128,6 +128,10 @@ those packages or to the archive it installs from (**emu68_driver_stack**,
 **scripts/lock-emu68-components.py** run and the lock committed with it; otherwise
 **export-emu68-releases.py** stops, and **--check** names the stale package.
 
+Each build in **emu68-builds-v1.json** carries its locked **components** as they are in
+the lock, and **unsuited**: id and name of every package whose **emu68_versions**
+leaves the build's **compat** version out, component packages excepted.
+
 Hatcher Prefs, Hatcher Updater and Emu68 Manager are packages like any other, pinned
 by MD5 to an archive on the archive mirror. A new build reaches cards and running
 Amigas like this:

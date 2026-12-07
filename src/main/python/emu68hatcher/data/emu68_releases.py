@@ -1,11 +1,13 @@
 """Emu68 release and boot settings tables from reference/emu68_releases.yaml and emu68_profiles.yaml"""
 
+import json
 import re
 from functools import cache
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from emu68hatcher.data.catalog import load_catalog_source
 from emu68hatcher.data.data_manager import load_yaml_data
 
 _KERNEL_KEYS = ("modern", "classic", "pistorm16")
@@ -14,6 +16,8 @@ _DIALECT = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
 _REPOSITORY = r"^[\w][\w.-]*/[\w][\w.-]*$"
 _SETTING_ID = r"^[a-z][a-z0-9_]*$"
 _INT32_MAX = 2147483647
+_COMPONENT_KINDS = ("lha", "zip", "raw")
+_COMPONENT_ROOTS = ("C/", "Libs/", "Devs/")
 
 
 class Emu68Setting(BaseModel):
@@ -282,6 +286,80 @@ class Emu68ReleaseIndex(BaseModel):
         return self
 
 
+class Emu68ComponentArchive(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    url: str
+    filename: str = Field(min_length=1)
+    kind: str
+    size: int
+    sha256: str
+    md5: str
+
+
+class Emu68ComponentFile(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    member: str = Field(min_length=1)
+    to: str
+    size: int
+    sha256: str
+
+
+class Emu68Component(BaseModel):
+    """one entry of emu68_components.json; values are checked per build to name both in errors"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    upstream_version: str | None
+    requires: list[str]
+    archive: Emu68ComponentArchive
+    files: list[Emu68ComponentFile]
+
+
+class Emu68Unsuited(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(pattern=_SETTING_ID)
+    name: str = Field(min_length=1)
+
+
+def _pinned(size: int, sha256: str) -> bool:
+    return 0 < size <= _INT32_MAX and re.fullmatch(r"[0-9a-f]{64}", sha256) is not None
+
+
+def _check_components(build: str, components: list[Emu68Component]) -> None:
+    ids = [component.id for component in components]
+    for component in components:
+        where = f"{build}: component {component.id}"
+        if not re.fullmatch(_SETTING_ID, component.id):
+            raise ValueError(f"{where}: id is not a package name")
+        if ids.count(component.id) > 1:
+            raise ValueError(f"{where} is listed twice")
+        missing = [r for r in component.requires if r not in ids]
+        if missing:
+            raise ValueError(f"{where} requires {', '.join(missing)}, not a component of the build")
+        archive = component.archive
+        if not re.fullmatch(r"https://\S+", archive.url):
+            raise ValueError(f"{where}: archive url is not https")
+        if archive.kind not in _COMPONENT_KINDS:
+            raise ValueError(f"{where}: archive kind {archive.kind} is not lha, zip or raw")
+        if not _pinned(archive.size, archive.sha256):
+            raise ValueError(f"{where}: archive size or sha256 is invalid")
+        for entry in component.files:
+            to = entry.to
+            if (
+                not to.startswith(_COMPONENT_ROOTS)
+                or ":" in to
+                or "//" in to
+                or ".." in to.split("/")
+            ):
+                raise ValueError(f"{where}: {to} is not a plain path below C/, Libs/ or Devs/")
+            if not _pinned(entry.size, entry.sha256):
+                raise ValueError(f"{where}: size or sha256 of {to} is invalid")
+
+
 class Emu68Build(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -295,6 +373,9 @@ class Emu68Build(BaseModel):
     profile: str = Field(pattern=_DIALECT.pattern)
     assets: list[Emu68Asset] = Field(min_length=1)
     kernels: dict[str, str]
+    # driver files Emu68 Manager installs with the build, and packages that do not fit it
+    components: list[Emu68Component]
+    unsuited: list[Emu68Unsuited]
 
     @model_validator(mode="after")
     def _consistent(self):
@@ -304,6 +385,7 @@ class Emu68Build(BaseModel):
             raise ValueError(f"{self.id}: prerelease flag contradicts the channel")
         if set(self.kernels) != set(_KERNEL_KEYS):
             raise ValueError(f"{self.id} needs kernels {_KERNEL_KEYS}")
+        _check_components(self.id, self.components)
         return self
 
 
@@ -370,7 +452,12 @@ def release_index_payload(revision: int, commit: str) -> dict:
 
 def builds_index_payload(revision: int, commit: str) -> dict:
     """the emu68-builds-v1 payload for both tables as they are, validated as the Manager reads it"""
+    from emu68hatcher.data.emu68_components import LOCK_PATH  # that module imports this one
+
     profiles = load_emu68_profiles()
+    lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+    locked = {component["id"] for components in lock.values() for component in components}
+    packages = sorted(load_catalog_source().packages.values(), key=lambda p: p.name)
     payload = {
         "format": "emu68-builds-v1",
         "schema_version": 1,
@@ -390,6 +477,12 @@ def builds_index_payload(revision: int, commit: str) -> dict:
                 "profile": release.dialect,
                 "assets": [_asset_payload(release, a) for a in release.assets],
                 "kernels": dict(release.kernels),
+                "components": lock.get(release.id, []),
+                "unsuited": [
+                    {"id": package.name, "name": package.friendly_name}
+                    for package in packages
+                    if package.name not in locked and not package.matches_emu68(release.compat)
+                ],
             }
             for release in load_emu68_releases().releases
         ],
