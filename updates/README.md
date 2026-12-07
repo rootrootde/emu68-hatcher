@@ -109,11 +109,11 @@ packages from its catalog. The build receipts in
 **Emu68-Hatcher/Packages/build-receipts.json** tell it what the card build installed:
 each package's files and MD5 **hash**, and **local** for packages from the user's own
 package files, which it does not update. The publish workflow also writes
-**emu68-releases-v1.json**, the signed export of **data/reference/emu68_releases.yaml**,
-next to the manifests with the same revision.
-**scripts/export-emu68-releases.py --format builds** writes the unsigned
-**emu68-builds-v1** payload: the same releases plus the boot settings of
-**data/reference/emu68_profiles.yaml**. The workflow does not publish it.
+**emu68-builds-v1.json** next to the manifests with the same revision: the signed
+export of the releases in **data/reference/emu68_releases.yaml** and the boot
+settings of **data/reference/emu68_profiles.yaml**, which Emu68 Manager reads. It
+removes the older **emu68-releases-v1.json** from the updates branch.
+**scripts/export-emu68-releases.py --format builds** writes the same payload unsigned.
 
 Add a release to **emu68_releases.yaml** only after the Emu68 driver packages name it
 in **emu68_versions**. Emu68 Manager can switch a card to any release in that list,

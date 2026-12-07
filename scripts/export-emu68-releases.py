@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Export data/reference/emu68_releases.yaml as an unsigned emu68-releases-v1.json payload.
+"""Export emu68_releases.yaml and emu68_profiles.yaml as an unsigned emu68-builds-v1 payload.
 
 The output is the canonical payload (sorted keys, compact, UTF-8) plus a newline.
-Signing is a separate publisher step: sign-update-manifest.py --format releases.
---format builds writes the emu68-builds-v1 payload instead (releases plus
-emu68_profiles.yaml); Emu68 Manager also reads that file unsigned as a local definition.
+Signing is a separate publisher step: sign-update-manifest.py --format builds.
+Emu68 Manager also reads the unsigned file as a local definition.
 """
 
 import argparse
@@ -19,14 +18,11 @@ SOURCES = (
 )
 sys.path.insert(0, str(ROOT / "src/main/python"))
 
-from emu68hatcher.data.emu68_releases import (  # noqa: E402
-    builds_index_payload,
-    release_index_payload,
-)
+from emu68hatcher.data.emu68_releases import builds_index_payload  # noqa: E402
 from emu68hatcher.data.manifest_signing import canonical_payload  # noqa: E402
 
 _INT32_MAX = 2147483647
-_PAYLOADS = {"releases": release_index_payload, "builds": builds_index_payload}
+_PAYLOADS = {"builds": builds_index_payload}
 
 
 def _git(*args: str) -> str:
@@ -37,7 +33,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("output", type=Path)
     parser.add_argument("--revision", type=int, required=True)
-    parser.add_argument("--format", choices=sorted(_PAYLOADS), default="releases")
+    parser.add_argument("--format", choices=sorted(_PAYLOADS), default="builds")
     args = parser.parse_args()
     if not 1 <= args.revision <= _INT32_MAX:
         parser.error("revision must be 1..2147483647")

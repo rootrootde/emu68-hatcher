@@ -1,7 +1,7 @@
 # Emu68 releases the builder knows about. Single source for the desktop download
 # table (builder/host/download_catalog.py) and the kernel names written into
 # config.txt (builder/staging/scripts/generator.py); scripts/export-emu68-releases.py
-# turns it into emu68-releases-v1.json for the native tools.
+# turns it into emu68-builds-v1.json for the native tools.
 #
 # assets:
 #   role      download state key, also the cache subdirectory name

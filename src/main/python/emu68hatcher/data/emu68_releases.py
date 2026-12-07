@@ -259,7 +259,7 @@ class Emu68Release(BaseModel):
 
 
 class Emu68ReleaseIndex(BaseModel):
-    """the signed emu68-releases-v1.json payload Emu68 Manager reads"""
+    """the emu68-releases-v1 payload; no longer published, the Manager tests still read it"""
 
     model_config = ConfigDict(extra="forbid")
 
