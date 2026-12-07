@@ -5,7 +5,8 @@
 #
 # settings: type bool | enum (values) | int (min, max)
 # profiles: map lists every setting the dialect can express; a missing setting
-#   cannot be written in that dialect. ensure: settings forced on a switch (none yet).
+#   cannot be written in that dialect. ensure: values a switch to the dialect
+#   writes when the card has none for that setting.
 # map entry:
 #   s         setting id
 #   in        cmdline = token in cmdline.txt, config = key=value line in config.txt,
@@ -97,6 +98,19 @@ settings:
     group: memory
     type: bool
     label: Limit ARM RAM to 2 GB
+  - id: memory_limit_mb
+    group: memory
+    type: int
+    min: 256
+    max: 8192
+    label: ARM memory limit (MB)
+    help: Limits the ARM memory visible to the firmware.
+  - id: gpu_memory_mb
+    group: memory
+    type: int
+    min: 16
+    max: 512
+    label: GPU memory (MB)
   - id: boot_delay
     group: boot
     type: int
@@ -186,6 +200,10 @@ profiles:
       - {s: bus_test_size_kb, in: cmdline, key: buptest}
       - {s: bus_test_iterations, in: cmdline, key: bupiter}
       - {s: boot_delay, in: config, key: boot_delay}
+      - {s: memory_limit_mb, in: config, key: total_mem}
+      - {s: gpu_memory_mb, in: config, key: gpu_mem}
+    # the Imager and Hatcher write both on every 1.0.7 card; 1.1 needs neither
+    ensure: {memory_limit_mb: 2048, gpu_memory_mb: 32}
 
   - id: 1.1-alpha
     map:
