@@ -11,7 +11,6 @@ versions:
 - 3.2.3
 - '3.9'
 emu68_versions:
-- 1.1.0-alpha.1
 - 1.1.0-beta.1
 # neptune.library spawns its subtasks with 32k stacks, so no stackattack
 requires:

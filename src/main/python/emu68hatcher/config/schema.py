@@ -80,7 +80,7 @@ __all__ = [
     "WorkbenchScreenMode",
 ]
 
-CURRENT_CONFIG_VERSION = "1.3.0"
+CURRENT_CONFIG_VERSION = "1.4.0"
 
 
 class _ConfigModel(BaseModel):
@@ -115,7 +115,6 @@ class Emu68Version(str, Enum):
     """upstream Emu68 release to bundle on boot"""
 
     V1_0_7 = "1.0.7"
-    V1_1_0_ALPHA_1 = "1.1.0-alpha.1"
     V1_1_0_BETA_1 = "1.1.0-beta.1"
 
 
@@ -228,7 +227,7 @@ class OutputConfig(_ConfigModel):
 class BuildConfig(_ConfigModel):
     """full build config - JSON-serializable; drives the pipeline"""
 
-    version: Literal["1.3.0"] = Field(
+    version: Literal["1.4.0"] = Field(
         default=CURRENT_CONFIG_VERSION,
         description="Config schema version",
     )

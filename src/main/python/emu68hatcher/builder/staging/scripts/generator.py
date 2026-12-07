@@ -37,10 +37,6 @@ def _is_emu68_11(emu68_version: str) -> bool:
     return emu68_version.startswith("1.1")
 
 
-def _uses_beta_overlays(emu68_version: str) -> bool:
-    return emu68_version == "1.1.0-beta.1"
-
-
 def _bus_test_enabled(settings: CmdlineTxtSettings, emu68_version: str) -> bool:
     if settings.bus_test == BusTestMode.FIRST_BOOT:
         return True
@@ -49,11 +45,11 @@ def _bus_test_enabled(settings: CmdlineTxtSettings, emu68_version: str) -> bool:
     return not _is_emu68_11(emu68_version)
 
 
-def _emu68_overlay(settings: CmdlineTxtSettings, beta_overlays: bool) -> str | None:
+def _emu68_overlay(settings: CmdlineTxtSettings) -> str | None:
     params = []
-    if beta_overlays and settings.no_fpu:
+    if settings.no_fpu:
         params.append("no_fpu")
-    if beta_overlays and settings.vbr_move:
+    if settings.vbr_move:
         params.append("vbr_move")
     if settings.fast_page_zero:
         params.append("FP0")
@@ -85,7 +81,7 @@ def _storage_overlay(
 
 
 def _storage_overlays(settings: CmdlineTxtSettings, emu68_version: str) -> dict[str, str]:
-    if not _uses_beta_overlays(emu68_version):
+    if not _is_emu68_11(emu68_version):
         return {}
     return {
         "sdhc": _storage_overlay(
@@ -117,15 +113,13 @@ def _config_overlays(
         return []
 
     cmdline = settings.cmdline_txt
-    beta_overlays = _uses_beta_overlays(emu68_version)
     overlays = []
-    emu68 = _emu68_overlay(cmdline, beta_overlays)
+    emu68 = _emu68_overlay(cmdline)
     if emu68:
         overlays.append(emu68)
 
-    if beta_overlays:
-        if cmdline.z2_ram_size_mb is not None:
-            overlays.append(f"dtoverlay=z2ram,size={cmdline.z2_ram_size_mb}")
+    if cmdline.z2_ram_size_mb is not None:
+        overlays.append(f"dtoverlay=z2ram,size={cmdline.z2_ram_size_mb}")
 
     if include_diagnostics and _bus_test_enabled(cmdline, emu68_version):
         size = cmdline.bus_test_size_kb * 1024
@@ -140,8 +134,7 @@ def _config_overlays(
         if config.framethrower_scaling == FramethrowerScaling.SMOOTH:
             params.extend(("smooth", f"b={config.framethrower_b}", f"c={config.framethrower_c}"))
         elif config.framethrower_scaling == FramethrowerScaling.INTEGER:
-            # beta.1's unicam.dtbo renamed the override to "int"; alpha.1 still uses "integer"
-            params.append("int" if beta_overlays else "integer")
+            params.append("int")
         if config.unicam_device == UnicamDevice.C790:
             params.append("type=c790")
         suffix = "," + ",".join(params) if params else ""
@@ -153,14 +146,8 @@ def _config_overlays(
 def _config_values(settings: Emu68BootSettings, emu68_version: str) -> dict:
     config = settings.config_txt
     is_11 = _is_emu68_11(emu68_version)
-    is_alpha = emu68_version == "1.1.0-alpha.1"
-    turbo = config.cpu_turbo == ReleaseToggle.ENABLED or (
-        config.cpu_turbo == ReleaseToggle.DEFAULT and is_alpha
-    )
-
-    antenna = config.antenna
-    if antenna == AntennaMode.DEFAULT:
-        antenna = AntennaMode.EXTERNAL if is_alpha else None
+    turbo = config.cpu_turbo == ReleaseToggle.ENABLED
+    antenna = None if config.antenna == AntennaMode.DEFAULT else config.antenna
 
     return {
         "boot_delay": config.boot_delay,
@@ -191,9 +178,9 @@ def _cmdline_tokens(
     include_bus_test: bool,
 ) -> list[str]:
     cmdline = settings.cmdline_txt
-    beta_overlays = _uses_beta_overlays(emu68_version)
+    is_11 = _is_emu68_11(emu68_version)
     tokens = []
-    if not beta_overlays:
+    if not is_11:
         tokens.extend(
             (
                 f"sd.unit0={cmdline.sd_unit0.value}",
@@ -209,9 +196,9 @@ def _cmdline_tokens(
         elif cmdline.emmc_clock_mhz:
             tokens.append(f"emmc.clock={cmdline.emmc_clock_mhz}")
 
-    if cmdline.vbr_move and not beta_overlays:
+    if cmdline.vbr_move and not is_11:
         tokens.append("vbr_move")
-    if not _is_emu68_11(emu68_version):
+    if not is_11:
         if cmdline.fast_page_zero:
             tokens.append("fast_page_zero")
         if cmdline.chip_slowdown:
@@ -236,19 +223,19 @@ def _cmdline_tokens(
                 )
             elif config.framethrower_scaling == FramethrowerScaling.INTEGER:
                 tokens.append("unicam.integer")
-    if cmdline.no_fpu and not beta_overlays:
+    if cmdline.no_fpu and not is_11:
         tokens.append("nofpu")
     if cmdline.limit_2g:
         tokens.append("limit_2g")
     if cmdline.disable_zorro3:
         tokens.append("z3_disable")
-    if cmdline.z2_ram_size_mb is not None and not beta_overlays:
+    if cmdline.z2_ram_size_mb is not None and not is_11:
         tokens.append(f"z2_ram_size={cmdline.z2_ram_size_mb}")
     if cmdline.vc4_memory_mb is not None:
         tokens.append(f"vc4.mem={cmdline.vc4_memory_mb}")
     if cmdline.swap_df0 != FloppySwap.NONE:
         tokens.append(f"swap_df0_with_{cmdline.swap_df0.value}")
-    if include_bus_test and not _is_emu68_11(emu68_version):
+    if include_bus_test and not is_11:
         tokens.extend(
             (
                 f"buptest={cmdline.bus_test_size_kb}",

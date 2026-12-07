@@ -124,20 +124,16 @@ class Emu68Tab(QWidget):
         self.release_button_group = QButtonGroup(self)
         self.release_radio_stable = QRadioButton("1.0.7 (stable)")
         self.release_radio_beta = QRadioButton("1.1.0-beta.1 (beta)")
-        self.release_radio_alpha = QRadioButton("1.1.0-alpha.1 (legacy)")
         self.release_radio_stable.setChecked(True)
         self.release_button_group.addButton(self.release_radio_stable)
         self.release_button_group.addButton(self.release_radio_beta)
-        self.release_button_group.addButton(self.release_radio_alpha)
         self.release_button_group.buttonClicked.connect(self._select_emu68_version)
         layout.addWidget(self.release_radio_stable)
         layout.addWidget(self.release_radio_beta)
-        layout.addWidget(self.release_radio_alpha)
         return release_group
 
     def _rgb2rtg_toggled(self, enabled):
         self.release_radio_stable.setEnabled(not enabled)
-        self.release_radio_alpha.setEnabled(not enabled)
         if enabled:
             self.set_emu68_version(Emu68Version.V1_1_0_BETA_1)
 
@@ -183,14 +179,10 @@ class Emu68Tab(QWidget):
         self.emu68_version = version if isinstance(version, Emu68Version) else Emu68Version(version)
         if self.emu68_version == Emu68Version.V1_1_0_BETA_1:
             self.release_radio_beta.setChecked(True)
-        elif self.emu68_version == Emu68Version.V1_1_0_ALPHA_1:
-            self.release_radio_alpha.setChecked(True)
         else:
             self.release_radio_stable.setChecked(True)
 
-        if self.emu68_version == Emu68Version.V1_1_0_ALPHA_1:
-            defaults = (2, 0, 0, "enabled", "external", "disabled")
-        elif self.emu68_version == Emu68Version.V1_1_0_BETA_1:
+        if self.emu68_version == Emu68Version.V1_1_0_BETA_1:
             defaults = (2, 0, 0, "disabled", "internal", "disabled")
         else:
             defaults = (1, 2048, 32, "disabled", "internal", "first_boot")
@@ -206,8 +198,6 @@ class Emu68Tab(QWidget):
     def get_emu68_version(self) -> Emu68Version:
         if self.release_radio_beta.isChecked():
             return Emu68Version.V1_1_0_BETA_1
-        if self.release_radio_alpha.isChecked():
-            return Emu68Version.V1_1_0_ALPHA_1
         return Emu68Version.V1_0_7
 
     def _select_emu68_version(self, _button=None):

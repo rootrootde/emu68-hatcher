@@ -568,9 +568,7 @@ class AdvancedBootSettings:
     def update_custom_fields(self, _value=None):
         self.memory_limit_spin.setEnabled(self.memory_limit_combo.currentData() == "custom")
         self.gpu_memory_spin.setEnabled(self.gpu_memory_combo.currentData() == "custom")
-        is_alpha = self.emu68_version == Emu68Version.V1_1_0_ALPHA_1
-        turbo = self.cpu_turbo_combo.currentData()
-        cpu_custom = turbo == "enabled" or (is_alpha and turbo == "default")
+        cpu_custom = self.cpu_turbo_combo.currentData() == "enabled"
         self.arm_freq_spin.setEnabled(cpu_custom)
         self.over_voltage_spin.setEnabled(cpu_custom)
         self.sd_clock_spin.setEnabled(not self.sd_low_speed_check.isChecked())

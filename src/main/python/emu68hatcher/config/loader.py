@@ -94,6 +94,15 @@ def _migrate_1_2(data: dict[str, Any]) -> dict[str, Any]:
     for mbr in (migrated.get("partitions") or {}).get("layout", []):
         for part in mbr.get("amiga_partitions") or []:
             part.pop("ags_reservation", None)
+    migrated["version"] = "1.3.0"
+    return migrated
+
+
+def _migrate_1_3(data: dict[str, Any]) -> dict[str, Any]:
+    migrated = deepcopy(data)
+    # 1.1.0-alpha.1 was dropped; beta is the 1.1 release left
+    if migrated.get("emu68_version") == "1.1.0-alpha.1":
+        migrated["emu68_version"] = "1.1.0-beta.1"
     migrated["version"] = CURRENT_CONFIG_VERSION
     return migrated
 
@@ -108,11 +117,13 @@ def migrate_config_data(raw: Any) -> dict[str, Any]:
     if version == CURRENT_CONFIG_VERSION:
         return deepcopy(raw)
     if version == "1.0.0":
-        return _migrate_1_2(_migrate_1_1(_migrate_1_0(raw)))
+        return _migrate_1_3(_migrate_1_2(_migrate_1_1(_migrate_1_0(raw))))
     if version == "1.1.0":
-        return _migrate_1_2(_migrate_1_1(raw))
+        return _migrate_1_3(_migrate_1_2(_migrate_1_1(raw)))
     if version == "1.2.0":
-        return _migrate_1_2(raw)
+        return _migrate_1_3(_migrate_1_2(raw))
+    if version == "1.3.0":
+        return _migrate_1_3(raw)
     raise ConfigurationError(
         f"Unsupported configuration version {version!r}; expected {CURRENT_CONFIG_VERSION}"
     )

@@ -205,41 +205,6 @@ profiles:
     # the Imager and Hatcher write both on every 1.0.7 card; 1.1 needs neither
     ensure: {memory_limit_mb: 2048, gpu_memory_mb: 32}
 
-  - id: 1.1-alpha
-    map:
-      - {s: sd_unit0, in: cmdline, key: sd.unit0}
-      - {s: emmc_unit0, in: cmdline, key: emmc.unit0}
-      - {s: sd_low_speed, in: cmdline, key: sd.low_speed}
-      - {s: sd_clock_mhz, in: cmdline, key: sd.clock}
-      - {s: emmc_low_speed, in: cmdline, key: emmc.low_speed}
-      - {s: emmc_clock_mhz, in: cmdline, key: emmc.clock}
-      - {s: vbr_move, in: cmdline, key: vbr_move}
-      - {s: no_fpu, in: cmdline, key: nofpu}
-      - {s: limit_2g, in: cmdline, key: limit_2g}
-      - {s: z2_ram_size_mb, in: cmdline, key: z2_ram_size}
-      - {s: boot_delay, in: config, key: boot_delay}
-      - {s: fast_page_zero, in: overlay, overlay: emu68, key: FP0}
-      - {s: chip_slowdown, in: overlay, overlay: emu68, key: SC}
-      - {s: chip_slowdown_distance, in: overlay, overlay: emu68, key: SCS}
-      - {s: dbf_slowdown, in: overlay, overlay: emu68, key: DBF}
-      - {s: blitwait, in: overlay, overlay: emu68, key: BW}
-      - {s: bus_test, in: overlay, overlay: diagnostic, key: buptest}
-      - {s: bus_test_size_kb, in: overlay, overlay: diagnostic, key: bupsize, scale: 1024}
-      - {s: bus_test_iterations, in: overlay, overlay: diagnostic, key: bupiter}
-      - {s: framethrower, in: overlay, overlay: unicam}
-      - {s: framethrower_start_on_boot, in: overlay, overlay: unicam, key: boot}
-      - s: framethrower_scaling
-        in: overlay
-        overlay: unicam
-        values: {"none": null, "smooth": smooth, "integer": integer}
-      - {s: framethrower_b, in: overlay, overlay: unicam, key: b}
-      - {s: framethrower_c, in: overlay, overlay: unicam, key: c}
-      - s: unicam_device
-        in: overlay
-        overlay: unicam
-        key: type
-        values: {"ft": null, "c790": c790}
-
   - id: 1.1-beta
     map:
       - {s: limit_2g, in: cmdline, key: limit_2g}
