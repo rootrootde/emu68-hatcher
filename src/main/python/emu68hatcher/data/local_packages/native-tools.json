@@ -2,12 +2,12 @@
   "emu68-manager": {
     "archive": "amiga/.build/Emu68-Manager.lha",
     "built_clean": true,
-    "commit": "92312e1fc369b4e60b723f6d8ce6cb238f2cc8a9",
+    "commit": "aac9421bd4caac56d7f8f7041b56ce3091fef22f",
     "file": "Emu68-Manager.lha",
-    "md5": "fef007527d6a4c8865642121144ffc8d",
+    "md5": "d772becd92eb524f7b7080a07624f4b1",
     "repository": "emu68-manager",
-    "sha256": "d8b4a8cf650156edd8ee73d3495a8daa757e282e83bbdff43016e840d821002c",
-    "size": 333716
+    "sha256": "97324eeaba5d010c12b493a9c58e02dbd8f2fec739fcb7e6fcecac5455647f71",
+    "size": 351394
   },
   "hatcher-prefs": {
     "archive": ".build/Hatcher-Prefs.lha",
@@ -22,11 +22,11 @@
   "hatcher-updater": {
     "archive": ".build/Hatcher-Updater.lha",
     "built_clean": true,
-    "commit": "a17137696016e4fbeb842a22f9113edcad9b6e1e",
+    "commit": "f58bcb7abd72b9a0be81206bfee69676135e6608",
     "file": "Hatcher-Updater.lha",
-    "md5": "0dc60b2845a029fdc37c41d95d9b27f3",
+    "md5": "5def5f1e7734938d4214cdf33731f499",
     "repository": "hatcher-updater",
-    "sha256": "b08436beb9017f4b3fe2e3b3049dc6b2b11684e577ec1787376d7a521dd26453",
-    "size": 350513
+    "sha256": "b5ac4eec12e4b764ffeb1c2511e360a9fdf15d7dea6bee898240f8383da8c0cf",
+    "size": 352465
   }
 }
