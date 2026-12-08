@@ -27,4 +27,4 @@ provides:
 conflicts:
 - ethernet_driver
 default: true
-updater: update_only
+updater: held
