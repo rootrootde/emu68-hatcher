@@ -4491,7 +4491,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Amelinium.lha",
-              "hash": "91EA1C6222F8898B8F67F43DE1E10692",
+              "hash": "8F3A3718C0A97CDA06F18051242DB5E5",
               "path": null,
               "repo": null,
               "source": "web",
@@ -4711,7 +4711,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "AmiMAIL.lha",
-              "hash": "1660c97dd01f3f4ee080af18a29ef5d9",
+              "hash": "843631FCF87195CF07A89AC45A95E4A7",
               "path": "comm/mail/AmiMAIL.lha",
               "repo": null,
               "source": "aminet",
@@ -4812,7 +4812,7 @@
               "amissl"
             ],
             "scripts": [],
-            "upstream_version": "2.3.1",
+            "upstream_version": "2.4.0",
             "versions": [
               "3.2",
               "3.2.2.1",
@@ -16644,8 +16644,8 @@
             ]
           }
         },
-        "revision": 6,
-        "source_commit": "4e8bd0065d49d295657f503ffe2c8a4ccdb24cbf"
+        "revision": 7,
+        "source_commit": "ab4cee31dc84cf2ea3436d6bef9e3611638f6175"
       }
     ],
     "hatcher": {
@@ -16690,12 +16690,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.5.0",
       "version": "1.5.0"
     },
-    "revision": 1796493117,
+    "revision": 1796733785,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "gi+Y41Huux6i8/PKrGi9reK8vyncKWFwrQ9qUv0pfE2bbSonbmcZddE2MS/AL1Rcsc44alTYCjwJ+m/kcfGCDQ=="
+    "value": "WflUahPBKdzFftHqZddKZzvL8/Wcymx7i952RBE4OBdelCzibTdtw8dJY2RZKiqmZXyqvYyMHz2fCp1rNPYCBg=="
   }
 }
