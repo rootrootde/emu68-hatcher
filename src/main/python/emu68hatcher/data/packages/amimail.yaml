@@ -2,7 +2,7 @@ name: amimail
 friendly_name: AmiMAIL
 group: Internet
 description: 'email client'
-upstream_version: '2.3.1'
+upstream_version: '2.4.0'
 # ReAction app; the readme names OS 3.2+, 3.9 is not supported
 versions:
 - '3.2'
@@ -14,7 +14,7 @@ requires:
 download:
   source: aminet
   path: comm/mail/AmiMAIL.lha
-  hash: 1660c97dd01f3f4ee080af18a29ef5d9
+  hash: 843631FCF87195CF07A89AC45A95E4A7
   filename: AmiMAIL.lha
 install:
 - from: 'AmiMAIL Free/Setup/AmiMAIL'
