@@ -12,9 +12,9 @@ versions:
 mandatory: false
 download:
   source: aminet
-  path: util/dtype/webpdt.m68k-amigaos.lha
-  hash: ecf67f64764084886899e0898a8b8692
-  filename: webpdt.m68k-amigaos.lha
+  path: util/dtype/webpdt.lha
+  hash: f9a5a63cdab5bf31e0176d3a8f190aff
+  filename: webpdt.lha
 install:
 - from: webpdt/Classes/DataTypes/webp.datatype
   to: Classes/DataTypes/
