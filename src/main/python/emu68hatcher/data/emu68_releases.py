@@ -133,6 +133,17 @@ def load_emu68_profiles() -> _ProfileTable:
     return _ProfileTable.model_validate(load_yaml_data("emu68_profiles"))
 
 
+class Emu68Rgb2rtg(BaseModel):
+    """an RGB2RTG release built on the Emu68 build: kernel sha256 by Pi family"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    version: str = Field(min_length=1, max_length=15)
+    kernels: dict[str, Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]] = Field(
+        min_length=1, max_length=4
+    )
+
+
 class _TableAsset(BaseModel):
     role: str = Field(min_length=1)
     kind: Literal["zip", "raw"]
@@ -151,6 +162,7 @@ class _TableRelease(BaseModel):
     compat: str | None = Field(default=None, min_length=1)
     dialect: str = Field(pattern=_DIALECT.pattern)
     sfs: bool  # mounts SFS partitions
+    rgb2rtg: Emu68Rgb2rtg | None = None
     assets: list[_TableAsset]
     kernels: dict[str, str]
     # driver packages Emu68 Manager installs with this build, locked in emu68_components.json
@@ -375,6 +387,8 @@ class Emu68Build(BaseModel):
     profile: str = Field(pattern=_DIALECT.pattern)
     # absent: the build is taken not to mount SFS, so the Manager refuses it on an SFS card
     sfs: bool = False
+    # absent: the Manager keeps RGB2RTG on no card with this build
+    rgb2rtg: Emu68Rgb2rtg | None = None
     assets: list[Emu68Asset] = Field(min_length=1)
     kernels: dict[str, str]
     # driver files Emu68 Manager installs with the build, and packages that do not fit it
@@ -481,6 +495,7 @@ def builds_index_payload(revision: int, commit: str) -> dict:
                 "compat": release.compat,
                 "profile": release.dialect,
                 "sfs": release.sfs,
+                "rgb2rtg": release.rgb2rtg,
                 "assets": [_asset_payload(release, a) for a in release.assets],
                 "kernels": dict(release.kernels),
                 "components": lock.get(release.id, []),
@@ -493,4 +508,8 @@ def builds_index_payload(revision: int, commit: str) -> dict:
             for release in load_emu68_releases().releases
         ],
     }
-    return Emu68BuildIndex.model_validate(payload).model_dump(mode="json", by_alias=True)
+    index = Emu68BuildIndex.model_validate(payload).model_dump(mode="json", by_alias=True)
+    for build in index["builds"]:
+        if build["rgb2rtg"] is None:
+            del build["rgb2rtg"]  # the Manager refuses a null rgb2rtg
+    return index
