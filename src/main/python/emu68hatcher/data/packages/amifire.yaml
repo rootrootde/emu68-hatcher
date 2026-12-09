@@ -16,7 +16,7 @@ requires:
 download:
   source: aminet
   path: comm/www/AmiFire.lha
-  hash: 15A7625985A725468E6310558DF8514D
+  hash: 105E6FFAF134B1344BD5AC0D2BB7C57C
   filename: AmiFire.lha
 install:
 # checks for updates at start; can be turned off in the program
