@@ -150,6 +150,7 @@ class _TableRelease(BaseModel):
     channel: Literal["stable", "alpha", "beta"]
     compat: str | None = Field(default=None, min_length=1)
     dialect: str = Field(pattern=_DIALECT.pattern)
+    sfs: bool  # mounts SFS partitions
     assets: list[_TableAsset]
     kernels: dict[str, str]
     # driver packages Emu68 Manager installs with this build, locked in emu68_components.json
@@ -252,6 +253,7 @@ class Emu68Release(BaseModel):
     channel: Literal["stable", "alpha", "beta"]
     prerelease: bool
     dialect: str = Field(pattern=_DIALECT.pattern)
+    sfs: bool = False
     assets: list[Emu68Asset] = Field(min_length=1)
     kernels: dict[str, str]
 
@@ -371,6 +373,8 @@ class Emu68Build(BaseModel):
     prerelease: bool
     compat: str = Field(min_length=1)
     profile: str = Field(pattern=_DIALECT.pattern)
+    # absent: the build is taken not to mount SFS, so the Manager refuses it on an SFS card
+    sfs: bool = False
     assets: list[Emu68Asset] = Field(min_length=1)
     kernels: dict[str, str]
     # driver files Emu68 Manager installs with the build, and packages that do not fit it
@@ -441,6 +445,7 @@ def release_index_payload(revision: int, commit: str) -> dict:
                 "channel": release.channel,
                 "prerelease": release.channel != "stable",
                 "dialect": release.dialect,
+                "sfs": release.sfs,
                 "assets": [_asset_payload(release, a) for a in release.assets],
                 "kernels": dict(release.kernels),
             }
@@ -475,6 +480,7 @@ def builds_index_payload(revision: int, commit: str) -> dict:
                 "prerelease": release.channel != "stable",
                 "compat": release.compat,
                 "profile": release.dialect,
+                "sfs": release.sfs,
                 "assets": [_asset_payload(release, a) for a in release.assets],
                 "kernels": dict(release.kernels),
                 "components": lock.get(release.id, []),

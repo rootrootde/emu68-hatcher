@@ -19,6 +19,8 @@
 #   and PiStorm16 builds, classic = original PiStorm. The pistorm16 mapping is
 #   inherited from the builder and is not hardware-verified.
 # components: driver packages Emu68 Manager installs, locked in emu68_components.json
+# sfs: this Emu68 mounts SFS partitions (older ones hang after the splash, Emu68 issue 219);
+#   Emu68 Manager refuses one without it on an SFS card. The card build's own rule: config/schema.py.
 #
 # The bare Raspberry Pi archive (Emu68-raspi.zip) is not listed on purpose: it
 # does not boot an Amiga.
@@ -31,6 +33,7 @@ releases:
     tag: v1.0.7
     channel: stable
     dialect: legacy-1.0
+    sfs: false
     assets:
       - role: emu68_boot
         kind: zip
@@ -56,6 +59,7 @@ releases:
     tag: v1.1.0-beta.1
     channel: beta
     dialect: 1.1-beta
+    sfs: true
     assets:
       - role: emu68_boot
         kind: zip

@@ -130,7 +130,9 @@ those packages or to the archive it installs from (**emu68_driver_stack**,
 
 Each build in **emu68-builds-v1.json** carries its locked **components** as they are in
 the lock, and **unsuited**: id and name of every package whose **emu68_versions**
-leaves the build's **compat** version out, component packages excepted.
+leaves the build's **compat** version out, component packages excepted. **sfs** is
+true when the build mounts SFS partitions; Emu68 Manager refuses a build without it on
+a card with SFS partitions, since older Emu68 hang there after the splash screen.
 
 Hatcher Prefs, Hatcher Updater and Emu68 Manager are packages like any other, pinned
 by MD5 to an archive on the archive mirror. A new build reaches cards and running
