@@ -14,7 +14,7 @@ self_update: true
 download:
   source: web
   url: http://juen.in/latest/amelinium/Amelinium.lha
-  hash: 8F3A3718C0A97CDA06F18051242DB5E5
+  hash: EB85CE332075EDC3C681CEDED4875D3D
   filename: Amelinium.lha
 install:
 - from: Amelinium_040
