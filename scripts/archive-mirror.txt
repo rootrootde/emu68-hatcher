@@ -62,7 +62,6 @@ identify
 igame
 installer
 janoeditor
-kinora
 lha
 lumiftp
 lupa
