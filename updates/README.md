@@ -134,8 +134,8 @@ leaves the build's **compat** version out, component packages excepted. **sfs** 
 true when the build mounts SFS partitions; Emu68 Manager refuses a build without it on
 a card with SFS partitions, since older Emu68 hang there after the splash screen.
 **rgb2rtg**, when present, names the RGB2RTG release built on the build and the sha256
-of each of its kernels; Emu68 Manager keeps RGB2RTG on a card only for a build that
-lists the card's kernel, and a build without the key lists none.
+of each of its kernels; Emu68 Manager keeps RGB2RTG on a reinstall or a build that lists
+the card's kernel, else off until one is installed; a build without the key lists none.
 
 Hatcher Prefs, Hatcher Updater and Emu68 Manager are packages like any other, pinned
 by MD5 to an archive on the archive mirror. A new build reaches cards and running

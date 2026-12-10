@@ -23,8 +23,8 @@
 #   Emu68 Manager refuses one without it on an SFS card. The card build's own rule: config/schema.py.
 # rgb2rtg: the RGB2RTG release whose kernels are this Emu68 with RGB2RTG added, by sha256
 #   of Files/Kernel/Pi3|Pi4/Emu68-rgb2rtg.gz in its archive; Emu68 Manager keeps RGB2RTG
-#   on a card only for a build that lists the card's kernel. The card build's own rule and
-#   MD5 pins: builder/pipeline/_selection.py and builder/rgb2rtg.py.
+#   on a reinstall or a build listing the card's kernel, else off until one is installed.
+#   The card build's own rule and MD5 pins: builder/pipeline/_selection.py and builder/rgb2rtg.py.
 #
 # The bare Raspberry Pi archive (Emu68-raspi.zip) is not listed on purpose: it
 # does not boot an Amiga.

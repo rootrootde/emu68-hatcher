@@ -387,7 +387,7 @@ class Emu68Build(BaseModel):
     profile: str = Field(pattern=_DIALECT.pattern)
     # absent: the build is taken not to mount SFS, so the Manager refuses it on an SFS card
     sfs: bool = False
-    # absent: the Manager keeps RGB2RTG on no card with this build
+    # absent: no RGB2RTG kernel is built on this build
     rgb2rtg: Emu68Rgb2rtg | None = None
     assets: list[Emu68Asset] = Field(min_length=1)
     kernels: dict[str, str]
