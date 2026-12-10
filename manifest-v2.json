@@ -4491,7 +4491,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Amelinium.lha",
-              "hash": "8F3A3718C0A97CDA06F18051242DB5E5",
+              "hash": "EB85CE332075EDC3C681CEDED4875D3D",
               "path": null,
               "repo": null,
               "source": "web",
@@ -4590,7 +4590,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "AmiFire.lha",
-              "hash": "105E6FFAF134B1344BD5AC0D2BB7C57C",
+              "hash": "26E576DA93A10108DAF60E1B1486E3B8",
               "path": "comm/www/AmiFire.lha",
               "repo": null,
               "source": "aminet",
@@ -16644,8 +16644,8 @@
             ]
           }
         },
-        "revision": 8,
-        "source_commit": "a0ac9ebd715c7dab442f95e34220a5af4d75c8ab"
+        "revision": 9,
+        "source_commit": "82d2a07db30ca0f9269349199f1971add1559f34"
       }
     ],
     "hatcher": {
@@ -16690,12 +16690,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.5.0",
       "version": "1.5.0"
     },
-    "revision": 1796823658,
+    "revision": 1796903638,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "ED0wP1woZJw1zVjGIlVeqa0Nfy9OV5ERuY8anAoaYCYAqQGUthZ78+4g1+PqubtbP3muWzKeXx3GCaop8BQmDw=="
+    "value": "SOE3ehBjd6pCZr8gojqPW5m4LmSwn+7vkGJVwLyGnuc9XiiiUgKbZ/mf453KzVOI8h6TQOzC2xTwrI57vfGLCA=="
   }
 }
