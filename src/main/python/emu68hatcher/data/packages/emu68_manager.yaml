@@ -11,8 +11,8 @@ versions:
 # built from the emu68-manager repo and pinned by scripts/sync-native-tools.py
 download:
   source: web
-  url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/8c7d6cc5fde3ed49daa177c6c71289e3-Emu68-Manager.lha
-  hash: 8c7d6cc5fde3ed49daa177c6c71289e3
+  url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/c4c34414fd2cdb31317a9374bb073d7a-Emu68-Manager.lha
+  hash: c4c34414fd2cdb31317a9374bb073d7a
   filename: Emu68-Manager.lha
 install:
 - from: Emu68-Manager
