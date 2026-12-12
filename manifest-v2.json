@@ -4491,7 +4491,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Amelinium.lha",
-              "hash": "EB85CE332075EDC3C681CEDED4875D3D",
+              "hash": "0AFC815E3DA7C1D333F8CC75EEFA585B",
               "path": null,
               "repo": null,
               "source": "web",
@@ -16644,8 +16644,8 @@
             ]
           }
         },
-        "revision": 9,
-        "source_commit": "82d2a07db30ca0f9269349199f1971add1559f34"
+        "revision": 10,
+        "source_commit": "5ecae8610527d370b63ade28265505538f3eed04"
       }
     ],
     "hatcher": {
@@ -16690,12 +16690,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.5.0",
       "version": "1.5.0"
     },
-    "revision": 1796903638,
+    "revision": 1797079181,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "SOE3ehBjd6pCZr8gojqPW5m4LmSwn+7vkGJVwLyGnuc9XiiiUgKbZ/mf453KzVOI8h6TQOzC2xTwrI57vfGLCA=="
+    "value": "c9fkgJp7L0GjlIm5cPNbOLGsMeYWKo9l7ZAJCKtsxSy1pppFsvpqq9KInHVBl42kpvP8IdrNg7GCcn+BXBSxAw=="
   }
 }
