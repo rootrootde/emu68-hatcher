@@ -4711,7 +4711,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "AmiMAIL.lha",
-              "hash": "843631FCF87195CF07A89AC45A95E4A7",
+              "hash": "9F99EC48451A5A737FCAF85BA8981CC5",
               "path": "comm/mail/AmiMAIL.lha",
               "repo": null,
               "source": "aminet",
@@ -4723,7 +4723,7 @@
             "group": "Internet",
             "install": [
               {
-                "from": "AmiMAIL Free/Setup/AmiMAIL",
+                "from": "AmiMAIL Free/Setup/AmiMAIL-Free",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -4735,7 +4735,7 @@
                 "from": "AmiMAIL Free/Setup/AmiMAIL_Mason.info",
                 "patch": [],
                 "recursive": false,
-                "rename": "AmiMAIL.info",
+                "rename": "AmiMAIL-Free.info",
                 "stack": null,
                 "to": "Programs/AmiMAIL/",
                 "xor": null
@@ -4799,7 +4799,7 @@
             "menu_entries": [],
             "menu_entry": {
               "menu": "Apps/Internet",
-              "path": "Programs/AmiMAIL/AmiMAIL",
+              "path": "Programs/AmiMAIL/AmiMAIL-Free",
               "selected_icons": false,
               "title": "AmiMAIL",
               "wb_launch": true
@@ -4812,7 +4812,7 @@
               "amissl"
             ],
             "scripts": [],
-            "upstream_version": "2.4.0",
+            "upstream_version": "2.5.0",
             "versions": [
               "3.2",
               "3.2.2.1",
@@ -16644,8 +16644,8 @@
             ]
           }
         },
-        "revision": 12,
-        "source_commit": "69172f08985a92d6592d65dba8b00da771919453"
+        "revision": 13,
+        "source_commit": "1e67890214646d2b41d5e2351e668024ba380675"
       }
     ],
     "hatcher": {
@@ -16690,12 +16690,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.5.0",
       "version": "1.5.0"
     },
-    "revision": 1797188054,
+    "revision": 1797249509,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "NL2TN2y6kRs8jIUNbM3eLbN+ZTv84BK7aPNdO5xBhZwjl601oBAuS9uncQZvKoUsz6ZDCrv9MCYLexfPLxT/Cw=="
+    "value": "ujx+oBR7TKOyceY5MVFhtAG/5Z2H2HjgP/8pFnIj4Mf3L+1AEFfheziAJgIQJa6IX6Curw9ggGDe0el4OZ9ZCw=="
   }
 }
