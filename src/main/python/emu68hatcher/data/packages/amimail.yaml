@@ -2,7 +2,7 @@ name: amimail
 friendly_name: AmiMAIL
 group: Internet
 description: 'email client'
-upstream_version: '2.4.0'
+upstream_version: '2.5.0'
 # ReAction app; the readme names OS 3.2+, 3.9 is not supported
 versions:
 - '3.2'
@@ -14,15 +14,15 @@ requires:
 download:
   source: aminet
   path: comm/mail/AmiMAIL.lha
-  hash: 843631FCF87195CF07A89AC45A95E4A7
+  hash: 9F99EC48451A5A737FCAF85BA8981CC5
   filename: AmiMAIL.lha
 install:
-- from: 'AmiMAIL Free/Setup/AmiMAIL'
+- from: 'AmiMAIL Free/Setup/AmiMAIL-Free'
   to: Programs/AmiMAIL/
 # the installer's default icon choice
 - from: 'AmiMAIL Free/Setup/AmiMAIL_Mason.info'
   to: Programs/AmiMAIL/
-  rename: AmiMAIL.info
+  rename: AmiMAIL-Free.info
 - from: 'AmiMAIL Free/AmiMAIL_EN.guide'
   to: Programs/AmiMAIL/
 - from: 'AmiMAIL Free/AmiMAIL_EN.guide.info'
@@ -38,6 +38,6 @@ install:
   to: Prefs/Presets/Notifications/
 menu_entry:
   title: AmiMAIL
-  path: Programs/AmiMAIL/AmiMAIL
+  path: Programs/AmiMAIL/AmiMAIL-Free
   menu: Apps/Internet
   wb_launch: true
