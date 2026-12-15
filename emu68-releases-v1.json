@@ -110,13 +110,13 @@
       }
     ],
     "repository": "michalsc/Emu68",
-    "revision": 1797249509,
+    "revision": 1797345830,
     "schema_version": 1,
-    "source_commit": "1e67890214646d2b41d5e2351e668024ba380675"
+    "source_commit": "5c413dc25991f6693ee6961aa5094ab6748f9c23"
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "LmMP3WVrZBNEhc59m3+USMl1LkMC7gpDkGTNInKvc1PukCDjz7jSDNKVUH9dRB/xa1blcLhMDMWpPlW6NdboAA=="
+    "value": "t5d7J+GtouKdG7oyaRmLnNUA8X7ylA49B7JEvh4SO6Dziojac68cHBPfaTORggV4DMhVV/3AlnSp9AO1nl5+Bg=="
   }
 }
