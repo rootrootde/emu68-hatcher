@@ -22,6 +22,17 @@
 # sfs: this Emu68 mounts SFS partitions (older ones hang after the splash, Emu68 issue 219);
 #   Emu68 Manager refuses one without it on an SFS card. The card build's own rule: config/schema.py.
 #
+# variants: forks of Emu68 that only Emu68 Manager installs; the card build never reads them.
+#   The export makes each one a complete build from its base release (tag, kernels, profile,
+#   sfs, compat, assets, locked components) plus its own keys:
+#   for       Pi models it boots on and the text the Manager shows for them
+#   config    config.txt part: kernel, the WAS: prefix of replaced kernel lines, begin/end
+#             marker pairs, the text to insert and a remove_hint for a card that has it but
+#             no record of it; or own: true for a config.txt and cmdline.txt from its zip
+#   assets    added after the base's; the same role replaces the base asset
+#   components  its own files, stated in full (on the archive mirror, not package YAMLs)
+#   commands  Shell commands after an install and before another build family replaces it
+#
 # The bare Raspberry Pi archive (Emu68-raspi.zip) is not listed on purpose: it
 # does not boot an Amiga.
 
@@ -93,3 +104,101 @@ releases:
       - emu68_nvme
       - emu68_pci_tools
       - emu68_vchiq
+
+variants:
+  - id: rgb2rtg-0.81
+    name: RGB2RTG
+    version: "0.81"
+    channel: fork
+    base: "1.1.0-beta.1"
+    for:
+      pi: ["4"]
+      text: A1200 with PiStorm32-lite and a Raspberry Pi 4 or CM4
+    config:
+      kernel: kernel/Emu68-rgb2rtg.gz
+      was: "#RGB2RTG-WAS:"
+      blocks:
+        - ["# RGB2RTG begin", "# RGB2RTG end"]
+        - ["# RGB2RTG last begin", "# RGB2RTG last end"]
+      text: |
+        [gpio4=0]
+        # RGB2RTG: the A1200's own picture on HDMI. Uninstalling it restores the #RGB2RTG-WAS: line.
+        kernel=kernel/Emu68-rgb2rtg.gz
+        #RGB2RTG-WAS: kernel=Emu68-pistorm.gz
+        [all]
+        [gpio24=0]
+        # RGB2RTG: the A1200's own picture on HDMI. Uninstalling it restores the #RGB2RTG-WAS: line.
+        kernel=kernel/Emu68-rgb2rtg.gz
+        #RGB2RTG-WAS: kernel=Emu68-pistorm.gz
+        [all]
+        # RGB2RTG begin
+        dtoverlay=unicam,boot
+        hdmi_group=1
+        hdmi_mode=31
+        hdmi_force_mode=1
+        hdmi_pixel_encoding=2
+        dtoverlay=pal
+        [pi3]
+        temp_soft_limit=70
+        [all]
+        force_turbo=1
+        # RGB2RTG end
+        # RGB2RTG last begin
+        # A PiStorm32-lite in stealth mode boots the RGB2RTG kernel whatever GPIO 17 reads.
+        [all]
+        [gpio4=0]
+        kernel=kernel/Emu68-rgb2rtg.gz
+        initramfs ps32lite-stealth-firmware.gz
+        [all]
+        # RGB2RTG last end
+      remove_hint: Execute SYS:Emu68-Hatcher/RGB2RTG/Recover
+    assets:
+      - role: variant_boot
+        kind: zip
+        filename: rgb2rtg-0.81-boot.zip
+        url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/caffb52da516b95b1395602ed5624c59-rgb2rtg-0.81-boot.zip
+        size: 1107143
+        sha256: cd1d73b2cfb096ca8b3b123996e4c5c7a53539f9124304d36aed7dd20f69a847
+      - role: emu68_videocore
+        kind: raw
+        filename: rgb2rtg-0.81-VideoCore.card
+        url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/9ff413de7a5c8c8a7a48ac7d6f779d32-rgb2rtg-0.81-VideoCore.card
+        size: 39212
+        sha256: 2de16dd6ba5d045c6965da537dfab342dfef3abddedd278120f3c98eb13a0419
+    components:
+      - id: rgb2rtg
+        always: true
+        upstream_version: "0.81"
+        requires: []
+        archive:
+          filename: rgb2rtg-0.81-sys.zip
+          url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/7c1744f73c8cd6eb9db3f902c99ecc4d-rgb2rtg-0.81-sys.zip
+          kind: zip
+          size: 206942
+          md5: 7c1744f73c8cd6eb9db3f902c99ecc4d
+          sha256: db2b7bae3841167a4b3553e80657a77bd81353c570951994de1ce4e450e058ae
+        files:
+          - member: C/rgb2rtg
+            to: C/rgb2rtg
+            size: 408340
+            sha256: 4a23e285e02c581c32c742460ca2233f19e6c72f11100460b334af2a6943f453
+          - member: Devs/AHI/rgb2rtg-hdmi.audio
+            to: Devs/AHI/rgb2rtg-hdmi.audio
+            size: 6164
+            sha256: c7290b23ed156023e6ba66a8fa1df5274c88f72fca9413fb67f9320fa10f8926
+          - member: Devs/AudioModes/RGB2RTG-HDMI
+            to: Devs/AudioModes/RGB2RTG-HDMI
+            size: 458
+            sha256: bc407634e3517f114be3aed75000a7dd596fb28278b4239810146caf80cd2280
+          - member: Utilities/RGB2RTG-SoundMonitor
+            to: Utilities/RGB2RTG-SoundMonitor
+            size: 3572
+            sha256: 4ceefb853a67f0a9f8ec2bb86e132693a08f62fbee73763aa5be9e9da2b98168
+    commands:
+      installed:
+        - "C:rgb2rtg MENU"
+        - "C:rgb2rtg INSTALL MONITOR"
+      removing:
+        - "C:rgb2rtg UNMENU"
+        - "C:rgb2rtg UNINSTALL MONITOR"
+        - "C:rgb2rtg UNINSTALL AHI"
