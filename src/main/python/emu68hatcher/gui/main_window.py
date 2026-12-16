@@ -209,8 +209,6 @@ class MainWindow(QMainWindow):
         )
         self.output_tab.target_size_cleared.connect(self.controller.invalidate)
         self.storage_controller.changed.connect(self.controller.refresh_context)
-        self.emu68_tab.rgb2rtg_check.toggled.connect(self._sync_rgb2rtg_display)
-        self.emu68_tab.rgb2rtg_video.currentIndexChanged.connect(self._sync_rgb2rtg_display)
         self.packages_tab.selection_changed.connect(self.controller.invalidate)
         self.kickstart_tab.settings_changed.connect(self.controller.invalidate)
         self.kickstart_tab.asset_panel.state_changed.connect(self.controller.invalidate)
@@ -448,7 +446,6 @@ class MainWindow(QMainWindow):
                     )
                 }
             ).to_cvt_string()
-        rgb = self.emu68_tab.get_rgb2rtg()
         return render_boot_partition_files(
             screen_mode=screen_mode,
             custom_cvt=custom_cvt,
@@ -456,15 +453,7 @@ class MainWindow(QMainWindow):
             emu68_version=self.emu68_tab.get_emu68_version().value,
             usb_otg=bool(USB_STACKS & set(self.packages_tab.resolution.selected)),
             boot_settings=self._collect_emu68_boot_settings(),
-            rgb2rtg_video=rgb.video if rgb.enabled else None,
         )
-
-    def _sync_rgb2rtg_display(self, _value=None):
-        if self._loading_config:
-            return
-        settings = self.emu68_tab.get_rgb2rtg()
-        self.display_tab.set_rgb2rtg_video(settings.video if settings.enabled else None)
-        self.controller.refresh_context()
 
     def _collect_emu68_boot_settings(self):
         settings = self.emu68_tab.get_settings()

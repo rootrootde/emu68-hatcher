@@ -154,7 +154,6 @@ def _build_toolsdaemon_menu(
     all_packages: list[str],
     p96_modern: bool = False,
     kickstart_version: str | None = None,
-    rgb2rtg: bool = False,
     ags: bool = False,
     igame: str | None = None,
 ) -> list[str]:
@@ -203,19 +202,6 @@ def _build_toolsdaemon_menu(
     system_apps = [entry for entry in system_apps if entry.menu != "System/Prefs"]
     _append_menu(lines, system_apps)
     if system_apps:
-        lines.append(f"{_MENU_INDENT}ITEMBAR")
-
-    if rgb2rtg:
-        lines.append(f"{_MENU_INDENT}ITEM RGB2RTG")
-        for title, command in (
-            ("Init...", "ASK"),
-            ("Settings...", "IMAGE"),
-            ("Sound...", "HDMISOUND=ASK"),
-            ("About...", "ABOUT"),
-        ):
-            _append_launcher(
-                lines, _MenuLauncher("System", title, f"C:rgb2rtg {command}"), keyword="SUB"
-            )
         lines.append(f"{_MENU_INDENT}ITEMBAR")
 
     lines.append(f"{_MENU_INDENT}ITEM Prefs")
@@ -337,7 +323,6 @@ def configure_menus(
         all_packages,
         p96_modern,
         workflow.config.kickstart.version.value,
-        workflow.config.rgb2rtg.enabled,
         ags,
         igame,
     )

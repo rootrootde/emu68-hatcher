@@ -16,12 +16,10 @@ from PySide6.QtWidgets import (
 )
 
 from emu68hatcher.config.boot_models import Emu68BootSettings
-from emu68hatcher.config.rgb2rtg_models import RGB2RTGConfig
 from emu68hatcher.config.schema import Emu68Version
 from emu68hatcher.gui.design import page_layout
 from emu68hatcher.gui.forms import add_form_row, form_layout
 from emu68hatcher.gui.tabs.emu68_advanced import AdvancedBootSettings
-from emu68hatcher.gui.tabs.rgb2rtg_panel import RGB2RTGPanel
 from emu68hatcher.gui.widgets import select_combo_by_data, set_release_default
 from emu68hatcher.gui.work_areas import scroll_page
 
@@ -74,12 +72,6 @@ class Emu68Tab(QWidget):
 
         self.hardware_group = self._create_hardware_group()
         self.content_layout.addWidget(self.hardware_group)
-        self.rgb2rtg_panel = RGB2RTGPanel()
-        self.rgb2rtg_check = self.rgb2rtg_panel.rgb2rtg_check
-        self.rgb2rtg_archive = self.rgb2rtg_panel.rgb2rtg_archive
-        self.rgb2rtg_video = self.rgb2rtg_panel.rgb2rtg_video
-        self.rgb2rtg_check.toggled.connect(self._rgb2rtg_toggled)
-        self.content_layout.addWidget(self.rgb2rtg_panel)
         self.content_layout.addLayout(settings_header)
         self.content_layout.addWidget(self.settings_warning)
 
@@ -131,18 +123,6 @@ class Emu68Tab(QWidget):
         layout.addWidget(self.release_radio_stable)
         layout.addWidget(self.release_radio_beta)
         return release_group
-
-    def _rgb2rtg_toggled(self, enabled):
-        self.release_radio_stable.setEnabled(not enabled)
-        if enabled:
-            self.set_emu68_version(Emu68Version.V1_1_0_BETA_1)
-
-    def get_rgb2rtg(self) -> RGB2RTGConfig:
-        return self.rgb2rtg_panel.get_config()
-
-    def set_rgb2rtg(self, settings: RGB2RTGConfig):
-        self.rgb2rtg_panel.set_config(settings)
-        self._rgb2rtg_toggled(settings.enabled)
 
     def _create_hardware_group(self) -> QGroupBox:
         hardware_group = QGroupBox("Hardware")

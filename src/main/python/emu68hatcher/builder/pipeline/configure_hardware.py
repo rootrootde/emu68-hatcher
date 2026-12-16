@@ -101,7 +101,6 @@ def _override_videocore_card(
 
 def _configure_videocore_tooltypes(workflow: BuildWorkflow, boot_staging: Path) -> None:
     from emu68hatcher.builder.staging.files import (
-        read_info_tooltypes,
         resolve_source_path,
         write_info_tooltypes,
     )
@@ -124,17 +123,6 @@ def _configure_videocore_tooltypes(workflow: BuildWorkflow, boot_staging: Path) 
             workflow.logger.debug(f"{name} not found, skipping tooltype configuration")
             continue
         try:
-            if workflow.config.rgb2rtg.enabled and name == "Videocore.info":
-                required = {"boardtype", "settingsfile", "vc4_legacy_id"}
-                existing = [
-                    entry
-                    for entry in read_info_tooltypes(info)
-                    if entry.strip(" ()").split("=", 1)[0].lower() not in required
-                ]
-                keys = {entry.split("=", 1)[0].lower() for entry in existing}
-                tooltypes = existing + [
-                    entry for entry in tooltypes if entry.split("=", 1)[0].lower() not in keys
-                ]
             write_info_tooltypes(info, tooltypes)
             workflow.logger.info(f"Configured {name} tooltypes (BOARDTYPE set)")
         except (OSError, ValueError):

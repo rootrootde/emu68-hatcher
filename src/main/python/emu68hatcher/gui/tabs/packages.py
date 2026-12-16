@@ -43,7 +43,6 @@ class PackagesTab(QWidget):
         self.emu68_version = emu68_version
         self.network_stack = None
         self.ags_enabled = False
-        self.rgb2rtg_enabled = False
         self._requests = software_defaults()
         self.dropped_packages: list[str] = []
         self._updating = False
@@ -106,7 +105,6 @@ class PackagesTab(QWidget):
             self.emu68_version,
             self.network_stack,
             ags_enabled=self.ags_enabled,
-            rgb2rtg_enabled=self.rgb2rtg_enabled,
         )
         selected = self.resolution.selected
         groups = {}
@@ -230,11 +228,11 @@ class PackagesTab(QWidget):
         self.refresh_packages()
         self.selection_changed.emit()
 
-    def set_context(self, network_stack, *, ags_enabled=False, rgb2rtg_enabled=False):
-        context = (network_stack, ags_enabled, rgb2rtg_enabled)
-        if context == (self.network_stack, self.ags_enabled, self.rgb2rtg_enabled):
+    def set_context(self, network_stack, *, ags_enabled=False):
+        context = (network_stack, ags_enabled)
+        if context == (self.network_stack, self.ags_enabled):
             return
-        self.network_stack, self.ags_enabled, self.rgb2rtg_enabled = context
+        self.network_stack, self.ags_enabled = context
         self.refresh_packages()
 
     def set_kickstart_version(self, version):

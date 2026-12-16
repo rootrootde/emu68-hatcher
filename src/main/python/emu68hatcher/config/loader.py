@@ -21,6 +21,7 @@ _RETIRED_KEYS: tuple[tuple[str, ...], ...] = (
     ("ags_import", "legacy_content_device"),
     ("kickstart", "rom_directory"),
     ("install_media",),
+    ("rgb2rtg",),
 )
 
 

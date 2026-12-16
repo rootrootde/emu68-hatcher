@@ -22,7 +22,6 @@ def resolve_choices(
     network_stack: NetworkStack | None = None,
     *,
     ags_enabled: bool = False,
-    rgb2rtg_enabled: bool = False,
 ) -> Resolution:
     states = software_defaults() | choices
     for name, other in (("mui5", "mui38"), ("ahi6", "ahi")):
@@ -31,8 +30,6 @@ def resolve_choices(
     reasons = {}
     if ags_enabled:
         reasons["whdload"] = "AGS"
-    if rgb2rtg_enabled:
-        reasons.update(toolsdaemon="RGB2RTG", picasso96="RGB2RTG")
     states.update(dict.fromkeys(reasons, True))
     stacks = {stack.value.lower() for stack in NetworkStack}
     requested = {name for name, enabled in states.items() if enabled and name not in stacks}

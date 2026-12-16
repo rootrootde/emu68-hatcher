@@ -98,10 +98,6 @@ def configure_preferences(
     workflow._update_state(progress=85.0)
     workflow._milestone("Configuring hardware")
     configure_hardware(workflow, image, boot_staging)
-    if workflow.config.rgb2rtg.enabled:
-        from emu68hatcher.builder.rgb2rtg import configure_rgb2rtg
-
-        configure_rgb2rtg(workflow, image, boot_staging)
 
     if "avalanche" in get_resolution(workflow).selected:
         _set_archive_default_tool(workflow, env_archive)

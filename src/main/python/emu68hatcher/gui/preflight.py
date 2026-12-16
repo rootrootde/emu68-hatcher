@@ -4,7 +4,6 @@ from dataclasses import dataclass
 
 from pydantic import ValidationError
 
-from emu68hatcher.builder.pipeline._selection import rgb2rtg_problems
 from emu68hatcher.config.ags_layout import validate_ags_layout
 from emu68hatcher.config.schema import BuildConfig, OutputType
 from emu68hatcher.data.icon_sets import get_icon_set_extra_adf
@@ -35,7 +34,6 @@ def validation_message(error):
 def run_preflight(controller) -> tuple[BuildConfig | None, list[ConfigurationIssue]]:
     window = controller.window
     storage = window.storage_controller
-    rgb2rtg = window.emu68_tab.get_rgb2rtg()
     resolution = controller.resolution()
     issues = []
 
@@ -123,13 +121,6 @@ def run_preflight(controller) -> tuple[BuildConfig | None, list[ConfigurationIss
                 "amiga",
                 "dir_list",
             )
-        elif rgb2rtg.enabled and boot_roms[0][3] != "A1200":
-            add(
-                "RGB2RTG requires an A1200 ROM and A1200/PiStorm32-lite hardware.",
-                "system",
-                "amiga",
-                "dir_list",
-            )
         version = window.kickstart_tab.get_selected_version()
         icon_set = window.kickstart_tab.get_icon_set()
         found = {row[1] for row in panel.results["media"] if row[0] == "found"}
@@ -199,25 +190,6 @@ def run_preflight(controller) -> tuple[BuildConfig | None, list[ConfigurationIss
     ):
         if path is not None and not path.exists():
             add(f"{label} was not found: {path}", page, section, field)
-    if rgb2rtg.enabled:
-        rgb2rtg_fields = {
-            "emu68_version": ("system", "hardware", ""),
-            "workbench_mode": ("appearance", "display", "workbench_mode_combo"),
-            "framethrower": ("appearance", "display", "framethrower_check"),
-            "emmc_unit0": ("system", "hardware", "emmc_unit_combo"),
-            "extra_lines": ("system", "hardware", "extra_config_edit"),
-            "archive": ("system", "hardware", "rgb2rtg_archive"),
-        }
-        boot = window.emu68_tab.get_settings()
-        for key, message in rgb2rtg_problems(
-            window.emu68_tab.get_emu68_version().value,
-            window.display_tab.workbench_mode_combo.currentData(),
-            window.display_tab.framethrower_check.isChecked(),
-            boot["cmdline_txt"]["emmc_unit0"],
-            [line.strip() for line in boot["config_txt"]["extra_lines"] if line.strip()],
-            rgb2rtg.archive,
-        ):
-            add(message, *rgb2rtg_fields[key])
     for token, names in resolution.unsatisfiable.items():
         add(f"{token}: required by {', '.join(names)}", "software")
     if window.packages_tab.dropped_packages:

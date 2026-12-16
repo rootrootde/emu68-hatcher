@@ -46,7 +46,6 @@ class ConfigurationController(QObject):
         window.packages_tab.set_context(
             window.network_tab.get_network_stack(),
             ags_enabled=window.storage_controller.enabled,
-            rgb2rtg_enabled=window.emu68_tab.get_rgb2rtg().enabled,
         )
 
     def resolution(self):
@@ -63,7 +62,6 @@ class ConfigurationController(QObject):
             window.emu68_tab.get_emu68_version().value,
             window.network_tab.get_network_stack(),
             ags_enabled=window.storage_controller.enabled,
-            rgb2rtg_enabled=window.emu68_tab.get_rgb2rtg().enabled,
         )
 
     def load(self, config):
@@ -82,7 +80,6 @@ class ConfigurationController(QObject):
             window.storage_controller.layout_changed.emit()
             window.storage_controller.changed.emit()
             self.refresh_context()
-            window._sync_rgb2rtg_display()
         self.invalidate()
 
     def _apply_config(self, config):
@@ -95,7 +92,6 @@ class ConfigurationController(QObject):
         window.display_tab.set_picasso96_archive(config.display.picasso96_archive)
         window.emu68_tab.set_emu68_version(config.emu68_version)
         window.emu68_tab.set_settings(config.emu68_boot)
-        window.emu68_tab.set_rgb2rtg(config.rgb2rtg)
         window.display_tab.set_emu68_boot_settings(config.emu68_boot)
         window.packages_tab.set_kickstart_version(config.kickstart.version.value)
         window.kickstart_tab.set_icon_set(config.icon_set)
@@ -160,7 +156,6 @@ class ConfigurationController(QObject):
             "miamidx_key_directory": window.network_tab.get_miamidx_key_directory(),
             "wifi": wifi.model_dump(mode="python") if wifi else None,
             "network": network.model_dump(mode="python"),
-            "rgb2rtg": window.emu68_tab.get_rgb2rtg().model_dump(mode="python"),
             "emu68_version": window.emu68_tab.get_emu68_version(),
             "emu68_boot": window._collect_emu68_boot_settings().model_dump(mode="python"),
         }
