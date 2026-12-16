@@ -4540,7 +4540,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Amelinium.lha",
-              "hash": "3B946F76F3DB377FBC468DAD6535AC54",
+              "hash": "5DC73A24D0DC84E691D8F678966CAA71",
               "path": null,
               "repo": null,
               "source": "web",
@@ -4623,7 +4623,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "2.0.1",
+            "upstream_version": "2.0.2",
             "versions": [
               "3.1",
               "3.2",
@@ -4766,7 +4766,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "AmiMAIL.lha",
-              "hash": "843631FCF87195CF07A89AC45A95E4A7",
+              "hash": "9F99EC48451A5A737FCAF85BA8981CC5",
               "path": "comm/mail/AmiMAIL.lha",
               "repo": null,
               "source": "aminet",
@@ -4778,7 +4778,7 @@
             "group": "Internet",
             "install": [
               {
-                "from": "AmiMAIL Free/Setup/AmiMAIL",
+                "from": "AmiMAIL Free/Setup/AmiMAIL-Free",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -4790,7 +4790,7 @@
                 "from": "AmiMAIL Free/Setup/AmiMAIL_Mason.info",
                 "patch": [],
                 "recursive": false,
-                "rename": "AmiMAIL.info",
+                "rename": "AmiMAIL-Free.info",
                 "stack": null,
                 "to": "Programs/AmiMAIL/",
                 "xor": null
@@ -4854,7 +4854,7 @@
             "menu_entries": [],
             "menu_entry": {
               "menu": "Apps/Internet",
-              "path": "Programs/AmiMAIL/AmiMAIL",
+              "path": "Programs/AmiMAIL/AmiMAIL-Free",
               "selected_icons": false,
               "title": "AmiMAIL",
               "wb_launch": true
@@ -4869,7 +4869,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "2.4.0",
+            "upstream_version": "2.5.0",
             "versions": [
               "3.2",
               "3.2.2.1",
@@ -17521,8 +17521,8 @@
             ]
           }
         },
-        "revision": 1,
-        "source_commit": "fdc2c9e3881defacb4d468a0021a82d6203d5473"
+        "revision": 2,
+        "source_commit": "eec9441e024bef7ef3f1f0849d5a4dd8d193b3cd"
       }
     ],
     "hatcher": {
@@ -17567,12 +17567,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
       "version": "1.6.0"
     },
-    "revision": 1797459387,
+    "revision": 1797459995,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "hejqcAmS37oR3C3Z9fDAfmzCAk2s8O6Yd5Olp1gVM1EZ+ZjjNsKsQu9KPv03UQSRNBdIb5lRB4sUiyUYqQQ1BA=="
+    "value": "eem2AGVH/DzrCaAcgDU+8hdTjGgRrAqDvDq3qoPbAB4nQhhhkiYdZLMnae/gvPOsAyN3Z9zZkjqloB2xKmTuBA=="
   }
 }
