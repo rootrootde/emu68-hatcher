@@ -13,7 +13,7 @@ Runs on macOS, Linux and Windows.
 - Workbench languages, Standard or GlowIcons icon set, HDMI output mode, Workbench screen mode and Framethrower / C790 native-video capture
 - [AGS import](https://rootrootde.github.io/emu68hatcher/ags/): copies the games, Work and Media partitions of an AGS image onto the card and starts AGS from Hatcher's own Workbench
 - Customizable [package set](https://rootrootde.github.io/emu68hatcher/packages/), filtered for the chosen OS and Emu68 version: MUI, WHDLoad+WHDLoadWrapper, IBrowse, HippoPlayer, ViNCEd, font packs, ... plus your own package files
-- RTG via Picasso96, with optional full **Picasso96.lha**; experimental [RGB2RTG](https://rootrootde.github.io/emu68hatcher/usage/#rgb2rtg) for the A1200 with PiStorm32-lite
+- RTG via Picasso96, with optional full **Picasso96.lha**
 - Roadshow, MiamiDX or lwip-amiga networking with WiFi and Ethernet drivers, plus a Network Settings window on the Amiga; full Roadshow archive supported
 - USB (Poseidon or Neptune), NVMe and I2C real-time clock support
 - Partition layout editor (PFS3, FFS and experimental SFS), optional per-partition "extra content" folder to pre-load Work / Data volumes (WHDLoad games, backups, ...)

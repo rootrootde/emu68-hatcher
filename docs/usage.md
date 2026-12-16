@@ -156,44 +156,11 @@ updates. A file that does not load is reported in the log and skipped.
 
 ## RGB2RTG
 
-RGB2RTG v0.81 is an optional experimental installation for an A1200 with
-PiStorm32-lite and a Raspberry Pi 4 or CM4. Pi 3 is not tested. Enable it in
-**System → Hardware & Emu68** and browse to your local
-**RGB2RTG_A1200_v0.81.7z** release from
-[the author](https://astair86.itch.io/rgb2rtg-amiga1200). The archive is not
-included or downloaded automatically.
+Hatcher no longer installs RGB2RTG. Install it on the Amiga with Emu68 Manager.
 
-Choose PAL (1080p50) or NTSC (1080p60); this sets the HDMI mode while RGB2RTG is
-enabled. Use a VideoCore Workbench screen mode and leave native-video capture
-off. Enabling RGB2RTG switches the build to Emu68 1.1.0-beta.1.
-
-The desktop menu is **System → RGB2RTG**, with **Init...**, **Settings...**,
-**Sound...** and **About...**. New installations start with the picture off: the
-RTG desktop shows, but native Amiga screens stay black on HDMI. Turn the picture
-on through **Init...** or with **C:rgb2rtg ON**; the choice is saved for later
-boots. The sound monitor from **Sound...** is also
-**SYS:Utilities/RGB2RTG-SoundMonitor**. The upstream installer's optional
-RGB2RTG-Native launcher is not installed.
-
-Power cycle the Amiga after installation and after changing the video standard
-or HDMI rate.
-
-With the AHI package installed, the RGB2RTG HDMI driver for AHI is placed in
-**DEVS:AHI**. Switch AHI programs to it under **Sound...** (HiFi) or with
-**C:rgb2rtg AHI=ON**. A game's own picture settings (**Settings for**) need
-WHDLoad's **S:WHDLoad-Startup**, which Hatcher does not create.
-
-The WHDLoad wrapper disturbs the RGB2RTG picture, so RGB2RTG builds start with
-the plain WHDLoad in **C:**. **Games → WHDLoad wrapper on/off** swaps the two at
-any time; the same switch is **Execute S:WHDLoadWrapper-Switch** in a Shell.
-
-To return to the standard kernel and driver, run this from an Amiga Shell and
-power cycle afterwards:
+On a card built with Hatcher 1.6.0 or older that has RGB2RTG, run this in an
+Amiga Shell, power cycle, then install RGB2RTG in Emu68 Manager:
 
 ```text
 Execute SYS:Emu68-Hatcher/RGB2RTG/Recover
 ```
-
-If recovery reports a failure, follow the restore step it names before power
-cycling. Extra files that replace the kernel, driver, monitor icon or startup
-files can break RGB2RTG and its recovery.
