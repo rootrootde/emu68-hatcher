@@ -5,7 +5,7 @@ import re
 from functools import cache
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 from emu68hatcher.data.catalog import load_catalog_source
 from emu68hatcher.data.data_manager import load_yaml_data
@@ -17,7 +17,20 @@ _REPOSITORY = r"^[\w][\w.-]*/[\w][\w.-]*$"
 _SETTING_ID = r"^[a-z][a-z0-9_]*$"
 _INT32_MAX = 2147483647
 _COMPONENT_KINDS = ("lha", "zip", "raw")
-_COMPONENT_ROOTS = ("C/", "Libs/", "Devs/")
+_COMPONENT_ROOTS = ("C/", "Libs/", "Devs/", "Utilities/")
+_ASSETS_MAX = 8
+_FILENAME = r"^[A-Za-z0-9][A-Za-z0-9._-]*$"
+
+
+def _text(size: int):
+    """a string the Manager copies into a buffer of size bytes: 1 to size - 1 UTF-8 bytes"""
+
+    def check(value: str) -> str:
+        if not 0 < len(value.encode("utf-8")) < size or "\0" in value:
+            raise ValueError(f"must be 1 to {size - 1} bytes without NUL")
+        return value
+
+    return Annotated[str, AfterValidator(check)]
 
 
 class Emu68Setting(BaseModel):
@@ -133,6 +146,102 @@ def load_emu68_profiles() -> _ProfileTable:
     return _ProfileTable.model_validate(load_yaml_data("emu68_profiles"))
 
 
+class Emu68Asset(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    role: str = Field(pattern=r"^[a-z][a-z0-9_]*$", max_length=31)
+    kind: Literal["zip", "raw"]
+    filename: str = Field(pattern=_FILENAME, max_length=63)
+    url: str | None = Field(default=None, pattern=r"^https://github\.com/[^\s]+$")
+    size: int | None = Field(default=None, gt=0, le=_INT32_MAX)
+    sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+    @model_validator(mode="after")
+    def _zip_is_pinned(self):
+        # the Manager verifies every zip it installs; a raw file may stay unpinned
+        if self.kind == "zip" and not (self.url and self.size and self.sha256):
+            raise ValueError(f"zip asset {self.filename} needs url, size and sha256")
+        return self
+
+
+class Emu68ComponentArchive(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    url: str
+    filename: str = Field(min_length=1)
+    kind: str
+    size: int
+    sha256: str
+    md5: str
+
+
+class Emu68ComponentFile(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    member: str = Field(min_length=1)
+    to: str
+    size: int
+    sha256: str
+
+
+class Emu68Component(BaseModel):
+    """one entry of emu68_components.json; values are checked per build to name both in errors"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    # installed even when SYS: has none of its files yet
+    always: bool = False
+    upstream_version: str | None
+    requires: list[str]
+    archive: Emu68ComponentArchive
+    files: list[Emu68ComponentFile]
+
+
+class Emu68For(BaseModel):
+    """the Pi models a variant boots on; Emu68 Manager warns on another one, never refuses"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    pi: list[_text(8)] = Field(min_length=1, max_length=4)
+    text: _text(128)
+
+
+class Emu68BlockConfig(BaseModel):
+    """config.txt lines a variant owns: text goes in, its marker blocks come out on removal"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    kernel: _text(64)
+    was: _text(32)
+    blocks: list[tuple[_text(48), _text(48)]] = Field(min_length=1, max_length=2)
+    text: _text(4097)
+    remove_hint: _text(128)
+
+
+class Emu68OwnConfig(BaseModel):
+    """config.txt and cmdline.txt come unchanged from the variant's boot zip"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    own: Literal[True]
+
+
+class Emu68Commands(BaseModel):
+    """Shell commands run after the variant is installed and before another family replaces it"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    installed: list[_text(128)] = Field(min_length=1, max_length=8)
+    removing: list[_text(128)] = Field(min_length=1, max_length=8)
+
+
+class _VariantAsset(Emu68Asset):
+    url: str = Field(pattern=r"^https://github\.com/[^\s]+$")
+    size: int = Field(gt=0, le=_INT32_MAX)
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
 class _TableAsset(BaseModel):
     role: str = Field(min_length=1)
     kind: Literal["zip", "raw"]
@@ -169,12 +278,33 @@ class _TableRelease(BaseModel):
         return self
 
 
+class _TableVariant(BaseModel):
+    """a fork of Emu68 built on a release; the export turns it into a complete build"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(pattern=_DIALECT.pattern)
+    name: _text(32)
+    version: str = Field(min_length=1, max_length=47)
+    channel: Literal["fork"]
+    base: str  # version of the release it is built on
+    for_: Emu68For = Field(alias="for")
+    config: Emu68BlockConfig | Emu68OwnConfig
+    # after the base's assets; one with a base asset's role replaces that one
+    assets: list[_VariantAsset] = Field(default_factory=list)
+    # after the base's locked components, stated in full here
+    components: list[Emu68Component] = Field(default_factory=list)
+    commands: Emu68Commands | None = None
+
+
 class _Emu68Table(BaseModel):
     """emu68_releases.yaml as written; url, size and sha256 may still be unpinned"""
 
     schema_version: Literal[1]
     repository: str
     releases: list[_TableRelease] = Field(min_length=1)
+    # never part of the card build: download_table and kernel_table read releases only
+    variants: list[_TableVariant] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _unique_versions(self):
@@ -184,8 +314,26 @@ class _Emu68Table(BaseModel):
             raise ValueError("duplicate release version")
         for release in self.releases:
             release.repository = release.repository or self.repository
-        if len({release.id for release in self.releases}) != len(self.releases):
-            raise ValueError("duplicate release id")
+        ids = [release.id for release in self.releases] + [v.id for v in self.variants]
+        twice = sorted({i for i in ids if ids.count(i) > 1})
+        if twice:
+            raise ValueError(f"release or variant id {', '.join(twice)} is listed twice")
+        bases = {release.version: release for release in self.releases}
+        seen = set()
+        for variant in self.variants:
+            if (variant.name, variant.version) in seen:
+                raise ValueError(f"variant {variant.name} {variant.version} is listed twice")
+            seen.add((variant.name, variant.version))
+            base = bases.get(variant.base)
+            if base is None:
+                raise ValueError(f"{variant.id}: base {variant.base} is not a release version")
+            roles = [asset.role for asset in variant.assets]
+            if len(roles) != len(set(roles)):
+                raise ValueError(f"{variant.id}: an asset role is listed twice")
+            kept = [asset for asset in base.assets if asset.role not in roles]
+            if len(kept) + len(roles) > _ASSETS_MAX:
+                raise ValueError(f"{variant.id}: more than {_ASSETS_MAX} assets with the base's")
+            _check_components(variant.id, variant.components, base.components)
         return self
 
 
@@ -227,56 +375,6 @@ def kernel_table() -> dict[str, dict[str, str]]:
     }
 
 
-class Emu68Asset(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    role: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
-    kind: Literal["zip", "raw"]
-    filename: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
-    url: str | None = Field(default=None, pattern=r"^https://github\.com/[^\s]+$")
-    size: int | None = Field(default=None, gt=0, le=_INT32_MAX)
-    sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
-
-    @model_validator(mode="after")
-    def _zip_is_pinned(self):
-        # the Manager verifies every zip it installs; a raw file may stay unpinned
-        if self.kind == "zip" and not (self.url and self.size and self.sha256):
-            raise ValueError(f"zip asset {self.filename} needs url, size and sha256")
-        return self
-
-
-class Emu68ComponentArchive(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    url: str
-    filename: str = Field(min_length=1)
-    kind: str
-    size: int
-    sha256: str
-    md5: str
-
-
-class Emu68ComponentFile(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    member: str = Field(min_length=1)
-    to: str
-    size: int
-    sha256: str
-
-
-class Emu68Component(BaseModel):
-    """one entry of emu68_components.json; values are checked per build to name both in errors"""
-
-    model_config = ConfigDict(extra="forbid")
-
-    id: str
-    upstream_version: str | None
-    requires: list[str]
-    archive: Emu68ComponentArchive
-    files: list[Emu68ComponentFile]
-
-
 class Emu68Unsuited(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -288,8 +386,11 @@ def _pinned(size: int, sha256: str) -> bool:
     return 0 < size <= _INT32_MAX and re.fullmatch(r"[0-9a-f]{64}", sha256) is not None
 
 
-def _check_components(build: str, components: list[Emu68Component]) -> None:
-    ids = [component.id for component in components]
+def _check_components(
+    build: str, components: list[Emu68Component], base: list[str] | tuple = ()
+) -> None:
+    """base: ids of the components a variant's own ones come after"""
+    ids = [*base, *(component.id for component in components)]
     for component in components:
         where = f"{build}: component {component.id}"
         if not re.fullmatch(_SETTING_ID, component.id):
@@ -302,6 +403,10 @@ def _check_components(build: str, components: list[Emu68Component]) -> None:
         archive = component.archive
         if not re.fullmatch(r"https://\S+", archive.url):
             raise ValueError(f"{where}: archive url is not https")
+        if len(archive.filename) > 63 or not re.fullmatch(_FILENAME, archive.filename):
+            raise ValueError(f"{where}: archive filename {archive.filename} is not a plain name")
+        if not re.fullmatch(r"[0-9a-f]{32}", archive.md5):
+            raise ValueError(f"{where}: archive md5 is invalid")
         if archive.kind not in _COMPONENT_KINDS:
             raise ValueError(f"{where}: archive kind {archive.kind} is not lha, zip or raw")
         if not _pinned(archive.size, archive.sha256):
@@ -312,9 +417,13 @@ def _check_components(build: str, components: list[Emu68Component]) -> None:
                 not to.startswith(_COMPONENT_ROOTS)
                 or ":" in to
                 or "//" in to
+                or "\\" in to
+                or to.endswith("/")
                 or ".." in to.split("/")
             ):
-                raise ValueError(f"{where}: {to} is not a plain path below C/, Libs/ or Devs/")
+                raise ValueError(
+                    f"{where}: {to} is not a plain path below C/, Libs/, Devs/ or Utilities/"
+                )
             if not _pinned(entry.size, entry.sha256):
                 raise ValueError(f"{where}: size or sha256 of {to} is invalid")
 
@@ -326,12 +435,17 @@ class Emu68Build(BaseModel):
     repository: str = Field(pattern=_REPOSITORY)
     version: str = Field(min_length=1)
     tag: str = Field(min_length=2)
-    channel: Literal["stable", "alpha", "beta"]
+    channel: Literal["stable", "alpha", "beta", "fork"]
     prerelease: bool
     compat: str = Field(min_length=1)
     profile: str = Field(pattern=_DIALECT.pattern)
     # absent: the build is taken not to mount SFS, so the Manager refuses it on an SFS card
     sfs: bool = False
+    # a variant only: its family name, the Pi models it is for, its config.txt part and commands
+    name: _text(32) | None = None
+    for_: Emu68For | None = Field(default=None, alias="for")
+    config: Emu68BlockConfig | Emu68OwnConfig | None = None
+    commands: Emu68Commands | None = None
     assets: list[Emu68Asset] = Field(min_length=1)
     kernels: dict[str, str]
     # driver files Emu68 Manager installs with the build, and packages that do not fit it
@@ -340,8 +454,13 @@ class Emu68Build(BaseModel):
 
     @model_validator(mode="after")
     def _consistent(self):
-        if self.tag != f"v{self.version}":
+        variant = self.name is not None
+        if not variant and self.tag != f"v{self.version}":
             raise ValueError(f"tag does not match {self.version}")
+        if not variant and (self.channel == "fork" or self.for_ or self.config or self.commands):
+            raise ValueError(f"{self.id}: fork, for, config and commands need a variant name")
+        if len(self.assets) > _ASSETS_MAX:
+            raise ValueError(f"{self.id}: more than {_ASSETS_MAX} assets")
         if self.prerelease != (self.channel != "stable"):
             raise ValueError(f"{self.id}: prerelease flag contradicts the channel")
         if set(self.kernels) != set(_KERNEL_KEYS):
@@ -391,9 +510,53 @@ def builds_index_payload(revision: int, commit: str) -> dict:
     from emu68hatcher.data.emu68_components import LOCK_PATH  # that module imports this one
 
     profiles = load_emu68_profiles()
+    table = load_emu68_releases()
     lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
     locked = {component["id"] for components in lock.values() for component in components}
     packages = sorted(load_catalog_source().packages.values(), key=lambda p: p.name)
+
+    def build(release: _TableRelease) -> dict:
+        return {
+            "id": release.id,
+            "repository": release.repository,
+            "version": release.version,
+            "tag": release.tag,
+            "channel": release.channel,
+            "prerelease": release.channel != "stable",
+            "compat": release.compat,
+            "profile": release.dialect,
+            "sfs": release.sfs,
+            "assets": [_asset_payload(release, a) for a in release.assets],
+            "kernels": dict(release.kernels),
+            "components": lock.get(release.id, []),
+            "unsuited": [
+                {"id": package.name, "name": package.friendly_name}
+                for package in packages
+                if package.name not in locked and not package.matches_emu68(release.compat)
+            ],
+        }
+
+    builds = [build(release) for release in table.releases]
+    bases = {release.version: release for release in table.releases}
+    for variant in table.variants:
+        base = bases[variant.base]
+        own = {asset.role for asset in variant.assets}
+        builds.append(
+            build(base)
+            | {
+                "id": variant.id,
+                "name": variant.name,
+                "version": variant.version,
+                "channel": variant.channel,
+                "prerelease": True,
+                "for": variant.for_,
+                "assets": [_asset_payload(base, a) for a in base.assets if a.role not in own]
+                + [asset.model_dump() for asset in variant.assets],
+                "config": variant.config,
+                "components": lock.get(variant.id, []),
+                "commands": variant.commands,
+            }
+        )
     payload = {
         "format": "emu68-builds-v1",
         "schema_version": 1,
@@ -401,27 +564,15 @@ def builds_index_payload(revision: int, commit: str) -> dict:
         "source_commit": commit,
         "settings": profiles.settings,
         "profiles": profiles.profiles,
-        "builds": [
-            {
-                "id": release.id,
-                "repository": release.repository,
-                "version": release.version,
-                "tag": release.tag,
-                "channel": release.channel,
-                "prerelease": release.channel != "stable",
-                "compat": release.compat,
-                "profile": release.dialect,
-                "sfs": release.sfs,
-                "assets": [_asset_payload(release, a) for a in release.assets],
-                "kernels": dict(release.kernels),
-                "components": lock.get(release.id, []),
-                "unsuited": [
-                    {"id": package.name, "name": package.friendly_name}
-                    for package in packages
-                    if package.name not in locked and not package.matches_emu68(release.compat)
-                ],
-            }
-            for release in load_emu68_releases().releases
-        ],
+        "builds": builds,
     }
-    return Emu68BuildIndex.model_validate(payload).model_dump(mode="json", by_alias=True)
+    index = Emu68BuildIndex.model_validate(payload).model_dump(mode="json", by_alias=True)
+    # the Manager refuses a null where it reads an object or a text, so absent keys stay absent
+    for entry in index["builds"]:
+        for key in ("name", "for", "config", "commands"):
+            if entry[key] is None:
+                del entry[key]
+        for component in entry["components"]:
+            if not component["always"]:
+                del component["always"]
+    return index

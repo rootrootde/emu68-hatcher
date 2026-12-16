@@ -25,7 +25,9 @@ _ASSET_TARGETS = {"emu68_videocore": ("Libs/Picasso96/VideoCore.card", "emu68_co
 _LOG = logging.getLogger("emu68hatcher.components")
 _LOG.setLevel(logging.WARNING)
 
-Planned = list[tuple[dict, DownloadItem]]
+_YAML = "emu68_releases.yaml"
+# a variant's own components come complete from the YAML, without a download
+Planned = list[tuple[dict, DownloadItem | None]]
 
 
 def _kind(filename: str) -> str:
@@ -58,16 +60,23 @@ def _archive(package: Package, packages: dict[str, Package]) -> tuple[dict, Down
     return archive, item
 
 
-def _plan_build(release, packages: dict[str, Package], known: set[str]) -> Planned:
-    assets = {}
-    for asset in release.assets:
-        if asset.role in _ASSET_TARGETS:
-            target, replaces = _ASSET_TARGETS[asset.role]
-            assets[target.casefold()] = (asset.role, replaces)
+def _asset_targets(roles: set[str]) -> dict[str, tuple[str, str]]:
+    return {
+        _ASSET_TARGETS[role][0].casefold(): (role, _ASSET_TARGETS[role][1])
+        for role in roles
+        if role in _ASSET_TARGETS
+    }
+
+
+def _plan_build(
+    build: str, release, roles: set[str], packages: dict[str, Package], known: set[str]
+) -> Planned:
+    """release's components for build, whose assets have these roles"""
+    assets = _asset_targets(roles)
     owners: dict[str, str] = {}
     planned = []
     for name in release.components:
-        where = f"{release.id}: component {name}"
+        where = f"{build}: component {name}"
         package = packages.get(name)
         if package is None:
             raise ValueError(f"{where} is not a package")
@@ -121,12 +130,42 @@ def _plan_build(release, packages: dict[str, Package], known: set[str]) -> Plann
     return planned
 
 
+def _plan_variant(variant, base, packages: dict[str, Package], known: set[str]) -> Planned:
+    roles = {asset.role for asset in base.assets} | {asset.role for asset in variant.assets}
+    planned: Planned = _plan_build(variant.id, base, roles, packages, known)
+    taken = {target: f"the {role} asset" for target, (role, _) in _asset_targets(roles).items()}
+    for component, _ in planned:
+        taken.update({entry["to"].casefold(): component["id"] for entry in component["files"]})
+    for component in variant.components:
+        for entry in component.files:
+            if entry.to.casefold() in taken:
+                raise ValueError(
+                    f"{variant.id}: component {component.id}: {entry.to} is also installed by "
+                    f"{taken[entry.to.casefold()]}"
+                )
+            taken[entry.to.casefold()] = component.id
+        own = component.model_dump()
+        if not own["always"]:
+            del own["always"]
+        planned.append((own, None))
+    return planned
+
+
 def plan_components() -> dict[str, Planned]:
     """build id -> components as the package YAMLs describe them; no archive, cache or network"""
     packages = load_catalog_source().packages
-    releases = load_emu68_releases().releases
-    known = {name for release in releases for name in release.components}
-    return {release.id: _plan_build(release, packages, known) for release in releases}
+    table = load_emu68_releases()
+    known = {name for release in table.releases for name in release.components}
+    plans = {
+        release.id: _plan_build(
+            release.id, release, {asset.role for asset in release.assets}, packages, known
+        )
+        for release in table.releases
+    }
+    bases = {release.version: release for release in table.releases}
+    for variant in table.variants:
+        plans[variant.id] = _plan_variant(variant, bases[variant.base], packages, known)
+    return plans
 
 
 def _stored_names(path: Path, kind: str) -> set[str]:
@@ -173,6 +212,9 @@ def lock_components() -> dict:
         for build, planned in plan_components().items():
             lock[build] = []
             for component, item in planned:
+                if item is None:
+                    lock[build].append(component)
+                    continue
                 archive = component["archive"]
                 if item.url not in fetched:
                     fetched[item.url] = _fetch(manager, item, archive["kind"])
@@ -204,27 +246,36 @@ def _comparable(component: dict) -> dict:
 
 
 def check_components_lock(path: Path = LOCK_PATH) -> None:
-    """raise ValueError when the lock no longer matches the YAMLs; sizes and hashes are trusted"""
+    """raise ValueError when the lock no longer matches the YAMLs.
+
+    Sizes and hashes of package components are trusted; a variant's own ones must match in full.
+    """
     planned = plan_components()
     try:
         lock = json.loads(path.read_text(encoding="utf-8"))
-        locked = {build: [_comparable(c) for c in lock[build]] for build in lock}
+        locked = {build: [(_comparable(c), c) for c in lock[build]] for build in lock}
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise ValueError(f"{path.name} is unreadable ({error}); run {LOCK_COMMAND}") from error
     problems = []
     for build in sorted(planned.keys() | locked.keys()):
-        want = [(_comparable(c), item.name) for c, item in planned.get(build, [])]
-        have = {c["id"]: c for c in locked.get(build, [])}
-        ids, old_ids = [c["id"] for c, _ in want], list(have)
+        want = [
+            (_comparable(c), f"archive from {item.name}", False)
+            if item
+            else (c, f"stated in {_YAML}", True)
+            for c, item in planned.get(build, [])
+        ]
+        have = {pair[1]["id"]: pair for pair in locked.get(build, [])}
+        ids, old_ids = [c["id"] for c, _, _ in want], list(have)
         if ids != old_ids:
             changed = sorted(set(ids) ^ set(old_ids)) or ids
             problems.append(f"{build}: component list changed ({', '.join(changed)})")
-        for component, owner in want:
-            old = have.get(component["id"])
+        for component, owner, full in want:
+            pair = have.get(component["id"])
+            old = None if pair is None else pair[1] if full else pair[0]
             if old is not None and old != component:
-                fields = sorted(k for k in component if component[k] != old[k])
-                problems.append(
-                    f"{build}: {component['id']} {', '.join(fields)} changed (archive from {owner})"
+                fields = sorted(
+                    k for k in component.keys() | old.keys() if component.get(k) != old.get(k)
                 )
+                problems.append(f"{build}: {component['id']} {', '.join(fields)} changed ({owner})")
     if problems:
         raise ValueError(f"{path.name} is stale: {'; '.join(problems)}. Run {LOCK_COMMAND}")
