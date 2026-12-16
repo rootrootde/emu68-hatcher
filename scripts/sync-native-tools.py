@@ -20,11 +20,12 @@ from emu68hatcher.utils.paths import get_cache_dir  # noqa: E402
 DATA = ROOT / "src/main/python/emu68hatcher/data"
 LOCK = DATA / "local_packages/native-tools.json"
 
-# (repo, package YAML name, archive file under BUILD_DIR, folder holding BUILD_DIR and lib)
+# (repo, package YAML name, archive file under BUILD_DIR, folder holding BUILD_DIR and lib,
+#  header with the version define, empty for none)
 TOOLS = (
-    ("hatcher-prefs", "hatcher_prefs", "Hatcher-Prefs.lha", ""),
-    ("hatcher-updater", "hatcher_updater", "Hatcher-Updater.lha", ""),
-    ("emu68-manager", "emu68_manager", "Emu68-Manager.lha", "amiga"),
+    ("hatcher-prefs", "hatcher_prefs", "Hatcher-Prefs.lha", "", "prefs/prefs.h"),
+    ("hatcher-updater", "hatcher_updater", "Hatcher-Updater.lha", "", "packages/install.h"),
+    ("emu68-manager", "emu68_manager", "Emu68-Manager.lha", "amiga", ""),
 )
 SUBMODULES = ("lib",)  # git archive skips gitlinks, so these are exported separately
 BUILD_DIR = ".build"  # relative to the tool's folder
@@ -102,17 +103,31 @@ def _clean_build(repo: Path, commit: str, archive: str, folder: str, work: Path)
     return built
 
 
-def _update_package(path: Path, url: str, md5: str, filename: str) -> None:
+def _update_package(path: Path, url: str, md5: str, filename: str, version: str) -> None:
     text = path.read_text(encoding="utf-8")
     for key, value in (("url", url), ("hash", md5), ("filename", filename)):
         text, count = re.subn(rf"(?m)^  {key}:.*$", f"  {key}: {value}", text)
         if count != 1:
             raise SystemExit(f"{path}: expected exactly one download {key} line")
+    if version:
+        line = f"upstream_version: '{version}'"  # quoted so 1.10 stays a string
+        text, count = re.subn(r"(?m)^upstream_version:.*$", line, text)
+        if count == 0:
+            text, count = re.subn(r"(?m)^description:.*$", rf"\g<0>\n{line}", text)
+        if count != 1:
+            raise SystemExit(f"{path}: expected one upstream_version or description line")
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def sync(
-    name: str, package: str, archive: str, folder: str, siblings: Path, build: bool, lock: dict
+    name: str,
+    package: str,
+    archive: str,
+    folder: str,
+    header: str,
+    siblings: Path,
+    build: bool,
+    lock: dict,
 ) -> None:
     yaml_path = DATA / "packages" / f"{package}.yaml"
     if not yaml_path.is_file():
@@ -122,6 +137,14 @@ def sync(
     if not (repo / ".git").exists():
         raise SystemExit(f"{name}: no git checkout at {repo}")
     commit = _git(repo, "rev-parse", "HEAD")
+    version = ""
+    if header:
+        found = re.search(
+            r'(?m)^#define \w*VERSION "([^"]+)"', _git(repo, "show", f"{commit}:{header}")
+        )
+        if not found:
+            raise SystemExit(f"{name}: no VERSION define in {header}")
+        version = found.group(1)
     # a prebuilt archive may contain uncommitted work; --build exports the commit itself
     if not build and _git(repo, "status", "--porcelain", "--untracked-files=no"):
         raise SystemExit(f"{name}: {repo} has uncommitted changes; commit them or pass --build")
@@ -150,7 +173,7 @@ def sync(
 
     # pinned by md5, so the cache takes the file without a .url sidecar
     _copy_file(named, get_cache_dir() / "downloads" / package / archive)
-    _update_package(yaml_path, archive_mirror_url(md5, archive), md5, archive)
+    _update_package(yaml_path, archive_mirror_url(md5, archive), md5, archive, version)
     lock[name] = {
         "repository": name,
         "commit": commit,
@@ -178,10 +201,10 @@ def main() -> int:
         parser.error(f"unknown tool: {', '.join(sorted(unknown))}")
 
     lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
-    for name, package, archive, folder in TOOLS:
+    for name, package, archive, folder, header in TOOLS:
         if args.tools and name not in args.tools:
             continue
-        sync(name, package, archive, folder, args.siblings.resolve(), args.build, lock)
+        sync(name, package, archive, folder, header, args.siblings.resolve(), args.build, lock)
         # written per tool so a later failure keeps the record of what was pinned
         LOCK.write_text(
             json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
