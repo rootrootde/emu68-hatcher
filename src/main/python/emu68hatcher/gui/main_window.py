@@ -31,7 +31,7 @@ from emu68hatcher.builder.staging.scripts.generator import render_boot_partition
 from emu68hatcher.config.boot_models import Emu68BootSettings
 from emu68hatcher.config.constants import USB_STACKS
 from emu68hatcher.config.display_models import CustomScreenMode
-from emu68hatcher.config.loader import load_config, save_config
+from emu68hatcher.config.loader import read_config, save_config
 from emu68hatcher.config.schema import OutputType
 from emu68hatcher.data.rom_detection import identify_kickstart
 from emu68hatcher.gui.app_icon import find_app_icon
@@ -338,8 +338,14 @@ class MainWindow(QMainWindow):
 
     def _load_config_file(self, path) -> bool:
         try:
-            self.controller.load(load_config(Path(path)))
-            self.statusBar().showMessage(f"Loaded: {path}")
+            config, notices = read_config(Path(path))
+            self.controller.load(config)
+            self.statusBar().showMessage("; ".join([f"Loaded: {path}", *notices]))
+            if notices:
+                self.packages_tab.catalog_notice.setText(
+                    "\n".join(filter(None, [self.packages_tab.catalog_notice.text(), *notices]))
+                )
+                self.packages_tab.catalog_notice.show()
             return True
         except Exception as error:
             QMessageBox.critical(

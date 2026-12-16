@@ -1,11 +1,16 @@
 """JSON config file load/save"""
 
 import json
+import logging
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
 from emu68hatcher.config.schema import CURRENT_CONFIG_VERSION, BuildConfig
+
+logger = logging.getLogger(__name__)
+
+RGB2RTG_NOTICE = "RGB2RTG is now installed on the Amiga with Emu68 Manager."
 
 
 class ConfigurationError(Exception):
@@ -132,6 +137,11 @@ def migrate_config_data(raw: Any) -> dict[str, Any]:
 
 def load_config(path: str | Path) -> BuildConfig:
     """load a build configuration from a JSON file"""
+    return read_config(path)[0]
+
+
+def read_config(path: str | Path) -> tuple[BuildConfig, list[str]]:
+    """load a build configuration plus notices for the user about retired settings"""
     path = Path(path)
 
     if not path.exists():
@@ -146,8 +156,12 @@ def load_config(path: str | Path) -> BuildConfig:
         raise ConfigurationError(f"Failed to read configuration file: {e}") from e
 
     try:
-        raw = json.loads(content)
-        return BuildConfig.model_validate(_drop_retired_keys(migrate_config_data(raw)))
+        data = migrate_config_data(json.loads(content))
+        rgb2rtg = data.get("rgb2rtg")
+        notices = [RGB2RTG_NOTICE] if isinstance(rgb2rtg, dict) and rgb2rtg.get("enabled") else []
+        for notice in notices:
+            logger.warning(notice)
+        return BuildConfig.model_validate(_drop_retired_keys(data)), notices
     except ConfigurationError:
         raise
     except Exception as e:
