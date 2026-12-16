@@ -8495,12 +8495,12 @@
             "download": {
               "check_latest_release": true,
               "filename": "Hatcher-Updater.lha",
-              "hash": "5def5f1e7734938d4214cdf33731f499",
+              "hash": "a1c28214b4a6e6ef4240225f2f19a48c",
               "path": null,
               "repo": null,
               "source": "web",
               "tag": null,
-              "url": "https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/5def5f1e7734938d4214cdf33731f499-Hatcher-Updater.lha"
+              "url": "https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/a1c28214b4a6e6ef4240225f2f19a48c-Hatcher-Updater.lha"
             },
             "emu68_versions": null,
             "friendly_name": "Hatcher Updater",
@@ -17557,8 +17557,8 @@
             ]
           }
         },
-        "revision": 3,
-        "source_commit": "d8974f98fa398f2e09a4d111ece107ed02545444"
+        "revision": 4,
+        "source_commit": "15fdfdf2f0c94bf8df35a4452ece2a9d89fcf1fc"
       }
     ],
     "hatcher": {
@@ -17603,12 +17603,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
       "version": "1.6.0"
     },
-    "revision": 1797460411,
+    "revision": 1797461723,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "VOAhULnT/XU5QLOgv4oh7WU0N5HJ4cmm/g084QF8GcIVRi/hUgZICM0M2V0UUFH6tvLz05N8KWgSf/lNF1UQDw=="
+    "value": "TYON5tdXqJ5AWmNuzEsOldDSoQomqmemIT7fY1wiJ8L6Yjh2IeFkrwXWeMfSkWYJWaqdPASDGlRzlsGB8GWJDA=="
   }
 }
