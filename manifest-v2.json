@@ -3467,10 +3467,10 @@
             "id": "whdload"
           }
         },
-        "catalog_schema_version": 1005000,
-        "id": "hatcher-1-5-0",
+        "catalog_schema_version": 1006000,
+        "id": "hatcher-1-6-0",
         "max_hatcher_version_exclusive": null,
-        "min_hatcher_version": "1.5.0",
+        "min_hatcher_version": "1.6.0",
         "packages": {
           "aatext": {
             "archive_package": null,
@@ -3548,7 +3548,15 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/AATextPrefs",
+                "selected_icons": false,
+                "title": "AAText",
+                "wb_launch": true
+              }
+            ],
             "menu_entry": null,
             "name": "aatext",
             "provides": [],
@@ -3568,6 +3576,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": "update_only",
             "upstream_version": "0.57",
             "versions": [
               "3.2",
@@ -3614,6 +3624,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": []
           },
@@ -3665,7 +3677,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.1",
             "versions": [
               "3.1",
               "3.2",
@@ -3759,7 +3773,15 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/AHI",
+                "selected_icons": false,
+                "title": "AHI",
+                "wb_launch": true
+              }
+            ],
             "menu_entry": null,
             "name": "ahi",
             "provides": [],
@@ -3769,6 +3791,8 @@
               "mui"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "update_only",
             "upstream_version": "4.18",
             "versions": [
               "3.1",
@@ -3847,7 +3871,15 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/AHI",
+                "selected_icons": false,
+                "title": "AHI",
+                "wb_launch": true
+              }
+            ],
             "menu_entry": null,
             "name": "ahi6",
             "provides": [
@@ -3860,6 +3892,8 @@
               "ahi_paula"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "update_only",
             "upstream_version": "6.0",
             "versions": [
               "3.1",
@@ -3886,7 +3920,6 @@
               "url": null
             },
             "emu68_versions": [
-              "1.1.0-alpha.1",
               "1.1.0-beta.1"
             ],
             "friendly_name": "Emu68 HDMI Audio",
@@ -3931,6 +3964,8 @@
               "ahi6"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "update_only",
             "upstream_version": "4.18",
             "versions": [
               "3.1",
@@ -3988,6 +4023,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "update_only",
             "upstream_version": "4.18",
             "versions": [
               "3.1",
@@ -4083,7 +4120,9 @@
               "akdatatypes_wizard_lib"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "45.95",
             "versions": [
               "3.1",
               "3.2",
@@ -4178,7 +4217,9 @@
               "akdatatypes_wizard_lib"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "45.95",
             "versions": [
               "3.1",
               "3.2",
@@ -4273,7 +4314,9 @@
               "akdatatypes_wizard_lib"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "45.95",
             "versions": [
               "3.1",
               "3.2",
@@ -4368,7 +4411,9 @@
               "akdatatypes_wizard_lib"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "45.96",
             "versions": [
               "3.1",
               "3.2",
@@ -4416,7 +4461,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "42",
             "versions": [
               "3.1",
               "3.2",
@@ -4473,7 +4520,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.7",
             "versions": [
               "3.1",
               "3.2",
@@ -4491,7 +4540,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Amelinium.lha",
-              "hash": "5DC73A24D0DC84E691D8F678966CAA71",
+              "hash": "3B946F76F3DB377FBC468DAD6535AC54",
               "path": null,
               "repo": null,
               "source": "web",
@@ -4572,7 +4621,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": true,
+            "updater": null,
+            "upstream_version": "2.0.1",
             "versions": [
               "3.1",
               "3.2",
@@ -4628,6 +4679,8 @@
               "amissl"
             ],
             "scripts": [],
+            "self_update": true,
+            "updater": null,
             "upstream_version": "0.9.547",
             "versions": [
               "3.1",
@@ -4694,7 +4747,9 @@
               "mpega_library"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "3.35",
             "versions": [
               "3.2",
               "3.2.2.1",
@@ -4711,7 +4766,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "AmiMAIL.lha",
-              "hash": "9F99EC48451A5A737FCAF85BA8981CC5",
+              "hash": "843631FCF87195CF07A89AC45A95E4A7",
               "path": "comm/mail/AmiMAIL.lha",
               "repo": null,
               "source": "aminet",
@@ -4723,7 +4778,7 @@
             "group": "Internet",
             "install": [
               {
-                "from": "AmiMAIL Free/Setup/AmiMAIL-Free",
+                "from": "AmiMAIL Free/Setup/AmiMAIL",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -4735,7 +4790,7 @@
                 "from": "AmiMAIL Free/Setup/AmiMAIL_Mason.info",
                 "patch": [],
                 "recursive": false,
-                "rename": "AmiMAIL-Free.info",
+                "rename": "AmiMAIL.info",
                 "stack": null,
                 "to": "Programs/AmiMAIL/",
                 "xor": null
@@ -4799,7 +4854,7 @@
             "menu_entries": [],
             "menu_entry": {
               "menu": "Apps/Internet",
-              "path": "Programs/AmiMAIL/AmiMAIL-Free",
+              "path": "Programs/AmiMAIL/AmiMAIL",
               "selected_icons": false,
               "title": "AmiMAIL",
               "wb_launch": true
@@ -4812,7 +4867,9 @@
               "amissl"
             ],
             "scripts": [],
-            "upstream_version": "2.5.0",
+            "self_update": true,
+            "updater": null,
+            "upstream_version": "2.4.0",
             "versions": [
               "3.2",
               "3.2.2.1",
@@ -4864,7 +4921,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "0.8",
             "versions": [
               "3.1",
               "3.2",
@@ -4984,7 +5043,9 @@
                 "when_user_archive": null
               }
             ],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "5.27",
             "versions": [
               "3.1",
               "3.2",
@@ -5052,6 +5113,8 @@
               "amissl"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "6.2",
             "versions": [
               "3.1",
@@ -5100,7 +5163,130 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "40.6",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
+          "asynergyc": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "Synergy client: share the keyboard and mouse of a PC or Mac",
+            "download": {
+              "check_latest_release": true,
+              "filename": "asynergycOS3.lha",
+              "hash": "C867E5E45C4EADB388C782EF79E091CD",
+              "path": "comm/net/asynergycOS3.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "asynergyc",
+            "group": "Internet",
+            "install": [
+              {
+                "from": "asynergycOS3.info",
+                "patch": [],
+                "recursive": false,
+                "rename": "asynergyc.info",
+                "stack": null,
+                "to": "Programs/",
+                "xor": null
+              },
+              {
+                "from": "asynergycOS3/asynergyc",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/asynergyc/",
+                "xor": null
+              },
+              {
+                "from": "asynergycOS3/asynergyc.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/asynergyc/",
+                "xor": null
+              },
+              {
+                "from": "asynergycOS3/asynergyc.guide",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/asynergyc/",
+                "xor": null
+              },
+              {
+                "from": "asynergycOS3/asynergyc.guide.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/asynergyc/",
+                "xor": null
+              },
+              {
+                "from": "asynergycOS3/Synergy",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/",
+                "xor": null
+              },
+              {
+                "from": "asynergycOS3/Synergy.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": 32000,
+                "to": "Prefs/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [
+              {
+                "menu": "Apps/Internet",
+                "path": "Programs/asynergyc/asynergyc",
+                "selected_icons": false,
+                "title": "Synergy Client",
+                "wb_launch": true
+              },
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/Synergy",
+                "selected_icons": false,
+                "title": "Synergy",
+                "wb_launch": true
+              }
+            ],
+            "menu_entry": null,
+            "name": "asynergyc",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [
+              "mui"
+            ],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.4",
             "versions": [
               "3.1",
               "3.2",
@@ -5192,6 +5378,8 @@
               "xadmaster"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "4.1",
             "versions": [
               "3.2.2.1",
@@ -5258,6 +5446,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "2000",
             "versions": []
           },
@@ -5269,8 +5459,8 @@
             "description": "default Birdie.prefs: the first sample pattern",
             "download": {
               "check_latest_release": true,
-              "filename": null,
-              "hash": null,
+              "filename": "birdie_config.zip",
+              "hash": "80635c898430af6d7d8250502ee5375f",
               "path": null,
               "repo": null,
               "source": "local",
@@ -5300,6 +5490,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": []
           },
@@ -5352,7 +5544,15 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/bprefs",
+                "selected_icons": false,
+                "title": "Birdie",
+                "wb_launch": false
+              }
+            ],
             "menu_entry": null,
             "name": "birdie_prefs",
             "provides": [],
@@ -5363,6 +5563,8 @@
               "mui"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.31",
             "versions": []
           },
@@ -5395,6 +5597,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.9"
@@ -5429,6 +5633,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.9"
@@ -5473,7 +5679,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.4",
             "versions": [
               "3.1",
               "3.2",
@@ -5559,7 +5767,9 @@
               "fat95"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "20261127",
             "versions": [
               "3.1",
               "3.2",
@@ -5643,6 +5853,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "3.3",
             "versions": [
               "3.1"
@@ -5673,6 +5885,8 @@
             ],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -5721,7 +5935,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "3.11",
             "versions": [
               "3.1",
               "3.2",
@@ -5759,6 +5975,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -5813,7 +6031,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "6.22",
             "versions": [
               "3.1",
               "3.2",
@@ -5851,6 +6071,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -6006,6 +6228,8 @@
               "reqtools"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.10",
             "versions": [
               "3.1",
@@ -6136,6 +6360,8 @@
               "titlebar_image"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": "52.35",
             "versions": [
               "3.2",
@@ -6243,6 +6469,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "2.5.30a",
             "versions": [
               "3.1",
@@ -6396,7 +6624,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "4.16",
             "versions": [
               "3.1",
               "3.2",
@@ -6425,6 +6655,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -6482,7 +6714,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "update_only",
+            "upstream_version": "1.5",
             "versions": [
               "3.1",
               "3.2",
@@ -6530,6 +6764,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "held",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -6578,7 +6814,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "update_only",
+            "upstream_version": "1.0",
             "versions": [
               "3.1",
               "3.2",
@@ -6595,7 +6833,6 @@
             "description": "Emu68 driver libraries",
             "download": null,
             "emu68_versions": [
-              "1.1.0-alpha.1",
               "1.1.0-beta.1"
             ],
             "friendly_name": "Emu68 driver libraries",
@@ -6629,6 +6866,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "held",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -6643,19 +6882,18 @@
             "bundle": null,
             "conflicts": [],
             "default": false,
-            "description": "consolidated Pi4/CM4 driver stack - genet ethernet (SANA-II), xhci usb, nvme storage + gic400/bcmpcie libraries",
+            "description": "consolidated Pi4/CM4 driver stack - genet ethernet, xhci usb, nvme storage + gic400/bcmpcie libraries",
             "download": {
-              "check_latest_release": false,
-              "filename": "emu68-drivers-2.2.0.lha",
-              "hash": "83B581A6197B79E8202CF07D346545F3",
+              "check_latest_release": true,
+              "filename": "emu68-drivers-2.4.2.lha",
+              "hash": "1EF9BB59F7A606797A4BD0FCF0F582FA",
               "path": null,
               "repo": "rondoval/emu68-driver-stack",
               "source": "github",
-              "tag": "v2.2.0",
+              "tag": "v2.4.2",
               "url": null
             },
             "emu68_versions": [
-              "1.1.0-alpha.1",
               "1.1.0-beta.1"
             ],
             "friendly_name": "Emu68 Driver Stack",
@@ -6670,7 +6908,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": "2.2.0",
+            "self_update": false,
+            "updater": "held",
+            "upstream_version": "2.4.2",
             "versions": [
               "3.1",
               "3.2",
@@ -6682,19 +6922,20 @@
           "emu68_ethernet": {
             "archive_package": "emu68_driver_stack",
             "bundle": null,
-            "conflicts": [],
+            "conflicts": [
+              "ethernet_driver"
+            ],
             "default": true,
             "description": "Pi Ethernet (genet)",
             "download": null,
             "emu68_versions": [
-              "1.1.0-alpha.1",
               "1.1.0-beta.1"
             ],
             "friendly_name": "Pi Ethernet (genet)",
             "group": "Drivers",
             "install": [
               {
-                "from": "Storage/DEVS/Networks/genet.device",
+                "from": "DEVS/Networks/genet.device",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -6703,7 +6944,16 @@
                 "xor": null
               },
               {
-                "from": "Storage/C/genet-stats",
+                "from": "C/genet-stats",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "C/netdev-stats",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -6725,7 +6975,9 @@
               "emu68_driver_libraries"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "held",
+            "upstream_version": "5.1",
             "versions": [
               "3.1",
               "3.2",
@@ -6742,7 +6994,6 @@
             "description": "Pi NVMe",
             "download": null,
             "emu68_versions": [
-              "1.1.0-alpha.1",
               "1.1.0-beta.1"
             ],
             "friendly_name": "Pi NVMe",
@@ -6787,7 +7038,9 @@
               "emu68_driver_libraries"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "held",
+            "upstream_version": "1.10",
             "versions": [
               "3.1",
               "3.2",
@@ -6804,7 +7057,6 @@
             "description": "PCI and driver diagnostics",
             "download": null,
             "emu68_versions": [
-              "1.1.0-alpha.1",
               "1.1.0-beta.1"
             ],
             "friendly_name": "PCI and driver diagnostics",
@@ -6849,6 +7101,8 @@
               "emu68_driver_libraries"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "held",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -6897,6 +7151,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "update_only",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -6935,7 +7191,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "held",
+            "upstream_version": "1.1",
             "versions": [
               "3.1",
               "3.2",
@@ -6952,14 +7210,13 @@
             "description": "Pi USB (xhci)",
             "download": null,
             "emu68_versions": [
-              "1.1.0-alpha.1",
               "1.1.0-beta.1"
             ],
             "friendly_name": "Pi USB (xhci)",
             "group": "Drivers",
             "install": [
               {
-                "from": "Storage/DEVS/USBHardware/xhci.device",
+                "from": "DEVS/USBHardware/xhci-legacy.device",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -6979,7 +7236,106 @@
               "emu68_driver_libraries"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "held",
+            "upstream_version": "5.10",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
+          "emu68_usb_neptune": {
+            "archive_package": "emu68_driver_stack",
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "xhci.device 6.x, the context-interface driver Neptune needs for USB 3",
+            "download": null,
+            "emu68_versions": [
+              "1.1.0-beta.1"
+            ],
+            "friendly_name": "Pi USB for Neptune (xhci 6.x)",
+            "group": "System",
+            "install": [
+              {
+                "from": "DEVS/USBHardware/xhci.device",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Devs/USBHardware/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [],
+            "menu_entry": null,
+            "name": "emu68_usb_neptune",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [
+              "emu68_driver_libraries"
+            ],
+            "scripts": [],
+            "self_update": false,
+            "updater": "held",
+            "upstream_version": "6.8",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
+          "emu68_vchiq": {
+            "archive_package": "emu68_driver_stack",
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "vchiq.device, the link to the VideoCore; needs dtoverlay=cma and an Emu68 newer than 1.1.0-beta.1",
+            "download": null,
+            "emu68_versions": [
+              "1.1.0-beta.1"
+            ],
+            "friendly_name": "Pi VideoCore link (vchiq)",
+            "group": "Drivers",
+            "install": [
+              {
+                "from": "DEVS/vchiq.device",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Devs/",
+                "xor": null
+              },
+              {
+                "from": "C/VCHIQInfo",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "C/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [],
+            "menu_entry": null,
+            "name": "emu68_vchiq",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [],
+            "scripts": [],
+            "self_update": false,
+            "updater": "held",
+            "upstream_version": "0.8",
             "versions": [
               "3.1",
               "3.2",
@@ -7029,7 +7385,9 @@
               "prism2"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "update_only",
+            "upstream_version": "0.4",
             "versions": [
               "3.1",
               "3.2",
@@ -7086,6 +7444,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -7143,6 +7503,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -7191,7 +7553,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "4.3",
             "versions": [
               "3.2",
               "3.2.2.1",
@@ -7247,7 +7611,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "20261201",
             "versions": [
               "3.1",
               "3.2",
@@ -7295,7 +7661,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "54.9",
             "versions": [
               "3.1",
               "3.2",
@@ -7361,6 +7729,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -7411,6 +7781,8 @@
               "ttflib"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "update_only",
             "upstream_version": null,
             "versions": []
           },
@@ -7453,6 +7825,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": null,
             "versions": []
           },
@@ -7497,6 +7871,8 @@
               "ttflib"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "update_only",
             "upstream_version": "2.37",
             "versions": []
           },
@@ -7539,7 +7915,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1",
             "versions": []
           },
           "fonts_magicwb": {
@@ -7581,7 +7959,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.1p",
             "versions": []
           },
           "fonts_proptopaz": {
@@ -7623,7 +8003,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.1",
             "versions": []
           },
           "fonts_roboto": {
@@ -7667,6 +8049,8 @@
               "ttflib"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "update_only",
             "upstream_version": "2.138",
             "versions": []
           },
@@ -7709,6 +8093,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": null,
             "versions": []
           },
@@ -7751,7 +8137,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.0",
             "versions": []
           },
           "fonts_vera": {
@@ -7795,6 +8183,8 @@
               "ttflib"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "update_only",
             "upstream_version": "1.10",
             "versions": []
           },
@@ -7847,7 +8237,15 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/FullPalette",
+                "selected_icons": false,
+                "title": "FullPalette",
+                "wb_launch": true
+              }
+            ],
             "menu_entry": null,
             "name": "fullpalette",
             "provides": [],
@@ -7864,6 +8262,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "40.22",
             "versions": []
           },
@@ -7908,6 +8308,8 @@
               "ethernet_driver"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -7920,7 +8322,9 @@
           "genet_device_legacy": {
             "archive_package": null,
             "bundle": null,
-            "conflicts": [],
+            "conflicts": [
+              "ethernet_driver"
+            ],
             "default": true,
             "description": "ethernet driver (Pi4/CM4) - polled IO, last release before the gic400.library dependency",
             "download": {
@@ -7960,7 +8364,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "held",
+            "upstream_version": "1.3",
             "versions": [
               "3.1",
               "3.2",
@@ -8008,7 +8414,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "20.1",
             "versions": [
               "3.1",
               "3.2",
@@ -8026,12 +8434,12 @@
             "download": {
               "check_latest_release": true,
               "filename": "Hatcher-Prefs.lha",
-              "hash": null,
-              "path": "Hatcher-Prefs.lha",
+              "hash": "d32a73c3be539b7f1d26cbd51c2b6c66",
+              "path": null,
               "repo": null,
-              "source": "local",
+              "source": "web",
               "tag": null,
-              "url": null
+              "url": "https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/d32a73c3be539b7f1d26cbd51c2b6c66-Hatcher-Prefs.lha"
             },
             "emu68_versions": null,
             "friendly_name": "Hatcher Prefs",
@@ -8067,6 +8475,68 @@
               "mui"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": null,
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
+          "hatcher_updater": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": true,
+            "description": "installs and updates programs from the Hatcher package list",
+            "download": {
+              "check_latest_release": true,
+              "filename": "Hatcher-Updater.lha",
+              "hash": "5def5f1e7734938d4214cdf33731f499",
+              "path": null,
+              "repo": null,
+              "source": "web",
+              "tag": null,
+              "url": "https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/5def5f1e7734938d4214cdf33731f499-Hatcher-Updater.lha"
+            },
+            "emu68_versions": null,
+            "friendly_name": "Hatcher Updater",
+            "group": "System Tools",
+            "install": [
+              {
+                "from": "Hatcher-Updater",
+                "patch": [],
+                "recursive": true,
+                "rename": null,
+                "stack": null,
+                "to": "Emu68-Hatcher/Tools/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [],
+            "menu_entry": {
+              "menu": "System",
+              "path": "Emu68-Hatcher/Tools/Hatcher-Updater/Hatcher-Updater",
+              "selected_icons": false,
+              "title": "Hatcher Updater",
+              "wb_launch": true
+            },
+            "name": "hatcher_updater",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [
+              "mui",
+              "amissl",
+              "xadmaster"
+            ],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -8130,6 +8600,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": null,
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -8229,7 +8701,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.45",
             "versions": [
               "3.1",
               "3.2",
@@ -8295,7 +8769,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.67",
             "versions": [
               "3.1",
               "3.2",
@@ -8559,7 +9035,9 @@
               "amissl6"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "3.1",
             "versions": [
               "3.1",
               "3.2",
@@ -8616,6 +9094,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "46.4",
             "versions": [
               "3.1",
@@ -8673,7 +9153,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "45.2.1",
             "versions": [
               "3.1",
               "3.2",
@@ -8803,6 +9285,8 @@
               "mcc_texteditor"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "2.6.1",
             "versions": [
               "3.1",
@@ -8851,7 +9335,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "43.3",
             "versions": [
               "3.1",
               "3.2",
@@ -8907,7 +9393,9 @@
               "wbrun"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.01d",
             "versions": [
               "3.1",
               "3.2",
@@ -8955,7 +9443,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.15",
             "versions": [
               "3.1",
               "3.2",
@@ -9069,6 +9559,8 @@
               "codesets"
             ],
             "scripts": [],
+            "self_update": true,
+            "updater": null,
             "upstream_version": "1.3",
             "versions": [
               "3.1",
@@ -9180,6 +9672,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": true,
+            "updater": null,
             "upstream_version": "1.1.12",
             "versions": [
               "3.1",
@@ -9199,7 +9693,6 @@
             "description": "fast open TCP/IP stack from the Emu68 driver stack (netdev genet, Roadshow-compatible commands)",
             "download": null,
             "emu68_versions": [
-              "1.1.0-alpha.1",
               "1.1.0-beta.1"
             ],
             "friendly_name": "lwip-amiga",
@@ -9212,15 +9705,6 @@
                 "rename": null,
                 "stack": null,
                 "to": "Libs/",
-                "xor": null
-              },
-              {
-                "from": "DEVS/Networks/genet.device",
-                "patch": [],
-                "recursive": false,
-                "rename": null,
-                "stack": null,
-                "to": "Devs/Networks/",
                 "xor": null
               },
               {
@@ -9297,15 +9781,6 @@
               },
               {
                 "from": "C/netinfo",
-                "patch": [],
-                "recursive": false,
-                "rename": null,
-                "stack": null,
-                "to": "C/",
-                "xor": null
-              },
-              {
-                "from": "C/netdev-stats",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9428,7 +9903,9 @@
                 "when_user_archive": null
               }
             ],
-            "upstream_version": "1.6",
+            "self_update": false,
+            "updater": "update_only",
+            "upstream_version": "1.9",
             "versions": [
               "3.2",
               "3.2.2.1",
@@ -9483,7 +9960,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.21",
             "versions": [
               "3.1",
               "3.2",
@@ -9559,7 +10038,15 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/MagicMenuPrefs",
+                "selected_icons": false,
+                "title": "MagicMenu",
+                "wb_launch": true
+              }
+            ],
             "menu_entry": null,
             "name": "magicmenu",
             "provides": [],
@@ -9569,6 +10056,8 @@
               "mui"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "3.1",
             "versions": [
               "3.1",
@@ -9586,8 +10075,8 @@
             "description": "default magicmenu prefs - gives it a saved config so it starts silently",
             "download": {
               "check_latest_release": true,
-              "filename": null,
-              "hash": null,
+              "filename": "magicmenu_prefs.zip",
+              "hash": "0f7e8afb663980b43db2da5342eb8585",
               "path": "System/Prefs/Env-Archive/MagicMenu.prefs",
               "repo": null,
               "source": "local",
@@ -9617,6 +10106,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -9667,7 +10158,9 @@
               "mui"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "11.36",
             "versions": [
               "3.1",
               "3.2",
@@ -9717,6 +10210,8 @@
               "mui"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "0.128",
             "versions": [
               "3.1",
@@ -9767,7 +10262,9 @@
               "mui"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "15.5",
             "versions": [
               "3.1",
               "3.2",
@@ -9817,7 +10314,9 @@
               "mui"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "15.56",
             "versions": [
               "3.1",
               "3.2",
@@ -9894,7 +10393,9 @@
               "mui"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "26.22",
             "versions": [
               "3.1",
               "3.2",
@@ -9953,7 +10454,9 @@
               "mui"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "15.12",
             "versions": [
               "3.1",
               "3.2",
@@ -10065,7 +10568,15 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/MCPPrefs",
+                "selected_icons": false,
+                "title": "MCP",
+                "wb_launch": true
+              }
+            ],
             "menu_entry": null,
             "name": "mcp",
             "provides": [],
@@ -10084,6 +10595,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.48",
             "versions": []
           },
@@ -10161,7 +10674,9 @@
                 "when_user_archive": null
               }
             ],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "update_only",
+            "upstream_version": "1.0c",
             "versions": [
               "3.1",
               "3.2",
@@ -10209,7 +10724,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "update_only",
+            "upstream_version": "1.0c",
             "versions": [
               "3.1",
               "3.2",
@@ -10289,6 +10806,8 @@
               "emu68_wifi"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -10337,6 +10856,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "3.1",
             "versions": [
               "3.1",
@@ -10595,7 +11116,15 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Programs/MUI/MUI",
+                "selected_icons": false,
+                "title": "MUI",
+                "wb_launch": true
+              }
+            ],
             "menu_entry": null,
             "name": "mui38",
             "provides": [
@@ -10614,7 +11143,9 @@
                 "when_user_archive": null
               }
             ],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "update_only",
+            "upstream_version": "3.8",
             "versions": [
               "3.1",
               "3.2",
@@ -10665,7 +11196,15 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Programs/MUI/MUI",
+                "selected_icons": false,
+                "title": "MUI",
+                "wb_launch": true
+              }
+            ],
             "menu_entry": null,
             "name": "mui5",
             "provides": [
@@ -10684,7 +11223,148 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": "update_only",
             "upstream_version": "5.0-20210831",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
+          "neptune": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [
+              "usb_stack"
+            ],
+            "default": false,
+            "description": "USB 3 stack for Pi4/CM4 ports, an incompatible fork of Poseidon (SuperSpeed hubs, UAS, webcams)",
+            "download": {
+              "check_latest_release": false,
+              "filename": "Neptune-6.3-040.lha",
+              "hash": "21F47F1B4BA926E6690D0E90342C62F1",
+              "path": null,
+              "repo": "rondoval/neptune-usb-stack",
+              "source": "github",
+              "tag": "v6.3",
+              "url": null
+            },
+            "emu68_versions": [
+              "1.1.0-beta.1"
+            ],
+            "friendly_name": "Neptune USB Stack",
+            "group": "Drivers",
+            "install": [
+              {
+                "from": "Neptune-*/LIBS/neptune.library",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Libs/",
+                "xor": null
+              },
+              {
+                "from": "Neptune-*/LIBS/VHI/neptune.vhi",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Libs/VHI/",
+                "xor": null
+              },
+              {
+                "from": "Neptune-*/DEVS/USBClasses",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Devs/",
+                "xor": null
+              },
+              {
+                "from": "Neptune-*/C/*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "Neptune-*/Prefs/NeptuneUSB*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/",
+                "xor": null
+              },
+              {
+                "from": "Neptune-*/Prefs/Presets/Neptune",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/Presets/",
+                "xor": null
+              },
+              {
+                "from": "Neptune-*/Tools/*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Tools/",
+                "xor": null
+              },
+              {
+                "from": "Neptune-*/WBStartup/USBEject*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "WBStartup/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/NeptuneUSB",
+                "selected_icons": false,
+                "title": "Neptune USB",
+                "wb_launch": true
+              }
+            ],
+            "menu_entry": null,
+            "name": "neptune",
+            "provides": [
+              "usb_stack"
+            ],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [
+              "emu68_usb_neptune",
+              "mui"
+            ],
+            "scripts": [
+              {
+                "after": null,
+                "before": null,
+                "content": ";BEGIN Neptune USB Stack\nC:USBStart >NIL: xhci.device 0\n;END Neptune USB Stack\n",
+                "name": "Neptune USB Stack",
+                "target": "S/User-Startup",
+                "when_user_archive": null
+              }
+            ],
+            "self_update": false,
+            "updater": "update_only",
+            "upstream_version": "6.3",
             "versions": [
               "3.1",
               "3.2",
@@ -10755,6 +11435,8 @@
               "emu68_wifi"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -10845,6 +11527,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.466",
             "versions": [
               "3.1",
@@ -10958,6 +11642,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.3.3",
             "versions": [
               "3.1",
@@ -11035,6 +11721,8 @@
               "mui"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "7.18",
             "versions": [
               "3.1",
@@ -11064,6 +11752,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -11093,6 +11783,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1"
@@ -11118,6 +11810,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2.3"
@@ -11143,6 +11837,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11170,6 +11866,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11197,6 +11895,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11224,6 +11924,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11251,6 +11953,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11278,6 +11982,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11305,6 +12011,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11332,6 +12040,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11359,6 +12069,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11386,6 +12098,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11413,6 +12127,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2.3"
@@ -11438,6 +12154,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11465,6 +12183,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11492,6 +12212,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11519,6 +12241,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -11583,7 +12307,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "5.3",
             "versions": [
               "3.1",
               "3.2",
@@ -11775,6 +12501,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": null,
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -11823,6 +12551,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -11927,6 +12657,8 @@
               "picasso96"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "30.0",
             "versions": [
               "3.1",
@@ -11939,7 +12671,9 @@
           "poseidon": {
             "archive_package": null,
             "bundle": null,
-            "conflicts": [],
+            "conflicts": [
+              "usb_stack"
+            ],
             "default": false,
             "description": "USB support for Pi4/CM4 ports",
             "download": {
@@ -11953,7 +12687,6 @@
               "url": "https://wiki.icomp.de/w/images/4/40/PoseidonV4.lha"
             },
             "emu68_versions": [
-              "1.1.0-alpha.1",
               "1.1.0-beta.1"
             ],
             "friendly_name": "Poseidon USB Stack",
@@ -12033,10 +12766,20 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/Trident",
+                "selected_icons": false,
+                "title": "Trident",
+                "wb_launch": true
+              }
+            ],
             "menu_entry": null,
             "name": "poseidon",
-            "provides": [],
+            "provides": [
+              "usb_stack"
+            ],
             "purchase_url": null,
             "relocate": [],
             "requires": [
@@ -12054,7 +12797,9 @@
                 "when_user_archive": null
               }
             ],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "unlisted",
+            "upstream_version": "4.5",
             "versions": [
               "3.1",
               "3.2",
@@ -12072,7 +12817,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Prism2v2.lha",
-              "hash": null,
+              "hash": "c2c6060c016dc4f22902c8809477985a",
               "path": "Prism2v2.lha",
               "repo": null,
               "source": "local",
@@ -12111,7 +12856,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.8",
             "versions": [
               "3.1",
               "3.2",
@@ -12159,7 +12906,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.01",
             "versions": [
               "3.1",
               "3.2",
@@ -12207,7 +12956,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "40.8",
             "versions": [
               "3.1",
               "3.2",
@@ -12257,7 +13008,9 @@
               "reqtools_prefs"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "39.4",
             "versions": [
               "3.1",
               "3.2",
@@ -12274,8 +13027,8 @@
             "description": "default reqtools prefs",
             "download": {
               "check_latest_release": true,
-              "filename": null,
-              "hash": null,
+              "filename": "reqtools_prefs.zip",
+              "hash": "21b36024cffadeb8d2a63ce4ae4c80b0",
               "path": "System/Prefs/Env-Archive/ReqTools.prefs",
               "repo": null,
               "source": "local",
@@ -12305,6 +13058,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -12355,7 +13110,9 @@
               "reqtools"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.9a",
             "versions": [
               "3.1",
               "3.2",
@@ -12403,7 +13160,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "38.6",
             "versions": [
               "3.1",
               "3.2",
@@ -12488,6 +13247,8 @@
               "openurl"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.6",
             "versions": [
               "3.1",
@@ -12611,7 +13372,9 @@
               "amissl"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.4",
             "versions": [
               "3.1",
               "3.2",
@@ -12856,6 +13619,8 @@
                 "when_user_archive": true
               }
             ],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": "1.15",
             "versions": [
               "3.1",
@@ -12913,6 +13678,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -12961,7 +13728,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.1",
             "versions": [
               "3.1",
               "3.2",
@@ -13009,7 +13778,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "3.46",
             "versions": [
               "3.1",
               "3.2",
@@ -13121,6 +13892,8 @@
               "identify"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "3.6",
             "versions": [
               "3.1",
@@ -13169,7 +13942,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.0",
             "versions": [
               "3.1",
               "3.2",
@@ -13217,6 +13992,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -13265,7 +14042,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.4",
             "versions": [
               "3.1",
               "3.2",
@@ -13322,6 +14101,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -13388,7 +14169,9 @@
                 "when_user_archive": null
               }
             ],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.9",
             "versions": [
               "3.1",
               "3.2",
@@ -13436,7 +14219,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "44.38",
             "versions": [
               "3.1"
             ]
@@ -13489,6 +14274,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "26.06",
             "versions": [
               "3.1",
@@ -13543,6 +14330,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.2",
             "versions": [
               "3.2",
@@ -13559,8 +14348,8 @@
             "description": "DOSDriver for SMB network shares (SMB0:)",
             "download": {
               "check_latest_release": true,
-              "filename": null,
-              "hash": null,
+              "filename": "smb0_device.zip",
+              "hash": "e06645344c7159906c4316619c26fd45",
               "path": "System/Storage/DosDrivers/SMB0",
               "repo": null,
               "source": "local",
@@ -13590,6 +14379,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -13641,7 +14432,9 @@
               "smb0_device"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "53.10",
             "versions": [
               "3.1",
               "3.2",
@@ -13695,7 +14488,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "3.11",
             "versions": [
               "3.1",
               "3.2",
@@ -13743,7 +14538,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.5",
             "versions": [
               "3.1",
               "3.2",
@@ -13800,7 +14597,9 @@
                 "when_user_archive": null
               }
             ],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.9",
             "versions": [
               "3.1",
               "3.2",
@@ -13863,6 +14662,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "4.4",
             "versions": [
               "3.1",
@@ -13973,6 +14774,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.40",
             "versions": [
               "3.1",
@@ -14021,6 +14824,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -14311,6 +15116,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "4.8",
             "versions": [
               "3.1",
@@ -14359,7 +15166,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "40.18",
             "versions": [
               "3.2",
               "3.2.2.1",
@@ -14433,6 +15242,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.0B",
             "versions": []
           },
@@ -14516,7 +15327,9 @@
               "wbrun"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "update_only",
+            "upstream_version": "2.1a",
             "versions": [
               "3.1",
               "3.2",
@@ -14554,7 +15367,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "unlisted",
+            "upstream_version": "2.2",
             "versions": [
               "3.1",
               "3.2",
@@ -14756,7 +15571,15 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/TrasfondoPrefs",
+                "selected_icons": false,
+                "title": "Trasfondo",
+                "wb_launch": true
+              }
+            ],
             "menu_entry": {
               "menu": "System",
               "path": "Programs/Trasfondo/Trasfondo",
@@ -14779,6 +15602,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": true,
+            "updater": null,
             "upstream_version": "2.8.7",
             "versions": [
               "3.1",
@@ -14836,7 +15661,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "unlisted",
+            "upstream_version": "0.8.5",
             "versions": []
           },
           "unzip": {
@@ -14878,6 +15705,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "6.0-31.2",
             "versions": [
               "3.1",
@@ -15112,7 +15941,9 @@
                 "when_user_archive": null
               }
             ],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "update_only",
+            "upstream_version": "3.110",
             "versions": [
               "3.1",
               "3.2",
@@ -15161,7 +15992,15 @@
               }
             ],
             "mandatory": false,
-            "menu_entries": [],
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/GUI",
+                "selected_icons": false,
+                "title": "GUI",
+                "wb_launch": false
+              }
+            ],
             "menu_entry": null,
             "name": "visualprefs",
             "provides": [],
@@ -15180,6 +16019,8 @@
                 "when_user_archive": null
               }
             ],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.5n",
             "versions": []
           },
@@ -15249,6 +16090,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.5k",
             "versions": []
           },
@@ -15300,7 +16143,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.2",
             "versions": [
               "3.1",
               "3.2",
@@ -15357,6 +16202,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "45.3",
             "versions": [
               "3.1",
@@ -15462,7 +16309,9 @@
               "rtb_file_7_cities_of_gold"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "20.1",
             "versions": [
               "3.1",
               "3.2",
@@ -15677,7 +16526,9 @@
               "whdloadwrapper_config"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": "update_only",
+            "upstream_version": "0.20",
             "versions": [
               "3.1",
               "3.2",
@@ -15734,6 +16585,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -15784,6 +16637,8 @@
               "emu68_wifi"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -15868,7 +16723,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.0",
             "versions": [
               "3.1",
               "3.2",
@@ -16116,6 +16973,8 @@
               "codesets"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "2.11",
             "versions": [
               "3.1",
@@ -16164,7 +17023,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "40.5",
             "versions": [
               "3.1"
             ]
@@ -16208,6 +17069,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.2",
@@ -16275,7 +17138,9 @@
               "xadmaster_key"
             ],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "12.1a",
             "versions": [
               "3.1",
               "3.2",
@@ -16323,6 +17188,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": "unlisted",
             "upstream_version": null,
             "versions": [
               "3.1",
@@ -16389,6 +17256,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "1.38",
             "versions": [
               "3.1",
@@ -16437,7 +17306,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "5.2a",
             "versions": [
               "3.1",
               "3.2",
@@ -16538,6 +17409,8 @@
               "identify"
             ],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "0.12.0",
             "versions": [
               "3.1",
@@ -16586,6 +17459,8 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
+            "self_update": false,
+            "updater": null,
             "upstream_version": "2.1",
             "versions": [
               "3.1",
@@ -16634,7 +17509,9 @@
             "relocate": [],
             "requires": [],
             "scripts": [],
-            "upstream_version": null,
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.32",
             "versions": [
               "3.1",
               "3.2",
@@ -16644,58 +17521,58 @@
             ]
           }
         },
-        "revision": 14,
-        "source_commit": "5c413dc25991f6693ee6961aa5094ab6748f9c23"
+        "revision": 1,
+        "source_commit": "fdc2c9e3881defacb4d468a0021a82d6203d5473"
       }
     ],
     "hatcher": {
       "artifacts": {
         "linux-arm64": {
-          "filename": "emu68hatcher-1.5.0-linux-arm64.deb",
-          "sha256": "2b36c15e9ceaf726bb9544d76ba1b5278fe5dc505fc3d7329608642a10c66816",
-          "size": 69931296,
-          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.5.0/emu68hatcher-1.5.0-linux-arm64.deb"
+          "filename": "emu68hatcher-1.6.0-linux-arm64.deb",
+          "sha256": "0b824a744c119fa56ab5d235d26195e04b3abf7c03e616b5d3425fe905f47938",
+          "size": 70007360,
+          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.6.0/emu68hatcher-1.6.0-linux-arm64.deb"
         },
         "linux-x64": {
-          "filename": "emu68hatcher-1.5.0-linux-x64.deb",
-          "sha256": "19d76f147c9b01458c0f59b82f291e3b7f350ab61d8796f77a6e8e98dd47c525",
-          "size": 73886780,
-          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.5.0/emu68hatcher-1.5.0-linux-x64.deb"
+          "filename": "emu68hatcher-1.6.0-linux-x64.deb",
+          "sha256": "1a44157152f9a7c9a46574ee5eff7b1e54dec47bed9d658315cadd2fdd419141",
+          "size": 73999160,
+          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.6.0/emu68hatcher-1.6.0-linux-x64.deb"
         },
         "macos-arm64": {
-          "filename": "emu68hatcher-1.5.0-macos-arm64.dmg",
-          "sha256": "ba7dcc68fba64042c76e648f6e993b809871909a98793bc3aed33a65a75d7128",
-          "size": 35237937,
-          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.5.0/emu68hatcher-1.5.0-macos-arm64.dmg"
+          "filename": "emu68hatcher-1.6.0-macos-arm64.dmg",
+          "sha256": "6285ff05d70ea7903ebe8c0eda2a89f994bdabc48e6cedf00693810a34f42f1e",
+          "size": 35314632,
+          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.6.0/emu68hatcher-1.6.0-macos-arm64.dmg"
         },
         "macos-x64": {
-          "filename": "emu68hatcher-1.5.0-macos-x64.dmg",
-          "sha256": "006917c2170980c37acd97df5ca58eeb2aa0e774f565474524fb1172f6748b25",
-          "size": 37228125,
-          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.5.0/emu68hatcher-1.5.0-macos-x64.dmg"
+          "filename": "emu68hatcher-1.6.0-macos-x64.dmg",
+          "sha256": "5b0fb18a5613f26b6b0b0a8c5e5d1384094b80d0fdb2239d6778312dc972ad4f",
+          "size": 39602213,
+          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.6.0/emu68hatcher-1.6.0-macos-x64.dmg"
         },
         "windows-arm64": {
-          "filename": "emu68hatcher-1.5.0-windows-arm64.exe",
-          "sha256": "e9f061266ee8ea3d7d4ab43ee52374c0c9677c943114127a8dbc0f67ddce1637",
-          "size": 39371908,
-          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.5.0/emu68hatcher-1.5.0-windows-arm64.exe"
+          "filename": "emu68hatcher-1.6.0-windows-arm64.exe",
+          "sha256": "dee13019efe8308280818f940145bc6b9285e32fa065363eead42264b537c0e1",
+          "size": 39354972,
+          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.6.0/emu68hatcher-1.6.0-windows-arm64.exe"
         },
         "windows-x64": {
-          "filename": "emu68hatcher-1.5.0-windows-x64.exe",
-          "sha256": "fab555a7a0b119a1fd8e9b9dccf0b84fc9a51048995d4bbe28631ad40432bc32",
-          "size": 50146036,
-          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.5.0/emu68hatcher-1.5.0-windows-x64.exe"
+          "filename": "emu68hatcher-1.6.0-windows-x64.exe",
+          "sha256": "2949ed1665daec1152a52e9f34997591580b7d396cdb790c0c374a89c8b4e09e",
+          "size": 50258972,
+          "url": "https://github.com/rootrootde/emu68-hatcher/releases/download/v1.6.0/emu68hatcher-1.6.0-windows-x64.exe"
         }
       },
-      "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.5.0",
-      "version": "1.5.0"
+      "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
+      "version": "1.6.0"
     },
-    "revision": 1797345830,
+    "revision": 1797459387,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "wXr2QDLbjA7u+HLijvyY2VeeCWd4KIAr+5lDDvtWtwfsstnnA0bbhHfp9JZqcT9rOndHTDkMN6bpThWKL3e+DA=="
+    "value": "hejqcAmS37oR3C3Z9fDAfmzCAk2s8O6Yd5Olp1gVM1EZ+ZjjNsKsQu9KPv03UQSRNBdIb5lRB4sUiyUYqQQ1BA=="
   }
 }

@@ -1,0 +1,1176 @@
+{
+  "payload": {
+    "builds": [
+      {
+        "assets": [
+          {
+            "filename": "Emu68-pistorm32lite.zip",
+            "kind": "zip",
+            "role": "emu68_boot",
+            "sha256": "34d4c3a0c4f39afa5846c933c1074bf712b18fe4e9e9b36e16de63bd574f9a12",
+            "size": 3868437,
+            "url": "https://github.com/michalsc/Emu68/releases/download/v1.0.7/Emu68-pistorm32lite.zip"
+          },
+          {
+            "filename": "Emu68-pistorm.zip",
+            "kind": "zip",
+            "role": "emu68_boot_pistorm",
+            "sha256": "12f1b961e0063f3fe8ebd3e10a837f50f547225962f38fb9918fe96bdd7b1fa4",
+            "size": 3819117,
+            "url": "https://github.com/michalsc/Emu68/releases/download/v1.0.7/Emu68-pistorm.zip"
+          }
+        ],
+        "channel": "stable",
+        "compat": "1.0.7",
+        "components": [
+          {
+            "archive": {
+              "filename": "Emu68-tools.zip",
+              "kind": "zip",
+              "md5": "505c72151d67988e415b330aa6e19a8c",
+              "sha256": "d8386650d9f6094a0b858fc62619c58188acf2037b98a55452a5331d29f6ec1a",
+              "size": 1753452,
+              "url": "https://github.com/michalsc/Emu68-tools/releases/download/v1.1/Emu68-tools.zip"
+            },
+            "files": [
+              {
+                "member": "Emu68Info/Emu68Info",
+                "sha256": "c7bf22c697de44a9d2054ed61b157552bf15d1bd6ef22322d5b65d5add7d561c",
+                "size": 60156,
+                "to": "C/EMU68INFO"
+              },
+              {
+                "member": "VideoCore/VideoCore.card",
+                "sha256": "c0c2b22cb929778f0c195b18e2450fc66d271a0f127450fe3b2c6a9d4a819231",
+                "size": 25400,
+                "to": "Libs/Picasso96/VideoCore.card"
+              }
+            ],
+            "id": "emu68_core",
+            "requires": [],
+            "upstream_version": null
+          },
+          {
+            "archive": {
+              "filename": "genet.device",
+              "kind": "raw",
+              "md5": "263f49b359c8e8d65a7ef59c14a2e943",
+              "sha256": "7995c60ad70c639c49b2767e328f05183db22b6dec7bc690daf6e5a831fc5ee7",
+              "size": 44508,
+              "url": "https://github.com/rondoval/emu68-genet-driver/releases/download/v1.3/genet.device"
+            },
+            "files": [
+              {
+                "member": "genet.device",
+                "sha256": "7995c60ad70c639c49b2767e328f05183db22b6dec7bc690daf6e5a831fc5ee7",
+                "size": 44508,
+                "to": "Devs/Networks/genet.device"
+              }
+            ],
+            "id": "genet_device_legacy",
+            "requires": [],
+            "upstream_version": "1.3"
+          }
+        ],
+        "id": "1.0.7",
+        "kernels": {
+          "classic": "Emu68-pistorm",
+          "modern": "Emu68-pistorm32lite",
+          "pistorm16": "Emu68-pistorm"
+        },
+        "prerelease": false,
+        "profile": "legacy-1.0",
+        "repository": "michalsc/Emu68",
+        "sfs": false,
+        "tag": "v1.0.7",
+        "unsuited": [
+          {
+            "id": "ahi_hdmi",
+            "name": "Emu68 HDMI Audio"
+          },
+          {
+            "id": "emu68_driver_stack",
+            "name": "Emu68 Driver Stack"
+          },
+          {
+            "id": "lwip_amiga",
+            "name": "lwip-amiga"
+          },
+          {
+            "id": "neptune",
+            "name": "Neptune USB Stack"
+          },
+          {
+            "id": "poseidon",
+            "name": "Poseidon USB Stack"
+          }
+        ],
+        "version": "1.0.7"
+      },
+      {
+        "assets": [
+          {
+            "filename": "Emu68-pistorm.zip",
+            "kind": "zip",
+            "role": "emu68_boot",
+            "sha256": "3f6921fe9179a834f2d1cacbdcf7229fa602b13c144965ff170bdfae7bbd1bd6",
+            "size": 4080430,
+            "url": "https://github.com/michalsc/Emu68/releases/download/v1.1.0-beta.1/Emu68-pistorm.zip"
+          },
+          {
+            "filename": "Emu68-pistorm-classic.zip",
+            "kind": "zip",
+            "role": "emu68_boot_classic",
+            "sha256": "601e6af4cc2dfb1a1ac53d1b6b1974d80e51f27d2e2fc6d96d088ab8fcb49f0c",
+            "size": 4004630,
+            "url": "https://github.com/michalsc/Emu68/releases/download/v1.1.0-beta.1/Emu68-pistorm-classic.zip"
+          },
+          {
+            "filename": "VideoCore.card",
+            "kind": "raw",
+            "role": "emu68_videocore",
+            "sha256": "a2a5f43c5a378fbabc17b258eac83518d43474580644cfd435ea1181666d3a48",
+            "size": 25864,
+            "url": "https://github.com/michalsc/Emu68/releases/download/v1.1.0-beta.1/VideoCore.card"
+          }
+        ],
+        "channel": "beta",
+        "compat": "1.1.0-beta.1",
+        "components": [
+          {
+            "archive": {
+              "filename": "Emu68-tools.zip",
+              "kind": "zip",
+              "md5": "505c72151d67988e415b330aa6e19a8c",
+              "sha256": "d8386650d9f6094a0b858fc62619c58188acf2037b98a55452a5331d29f6ec1a",
+              "size": 1753452,
+              "url": "https://github.com/michalsc/Emu68-tools/releases/download/v1.1/Emu68-tools.zip"
+            },
+            "files": [
+              {
+                "member": "Emu68Info/Emu68Info",
+                "sha256": "c7bf22c697de44a9d2054ed61b157552bf15d1bd6ef22322d5b65d5add7d561c",
+                "size": 60156,
+                "to": "C/EMU68INFO"
+              }
+            ],
+            "id": "emu68_core",
+            "requires": [],
+            "upstream_version": null
+          },
+          {
+            "archive": {
+              "filename": "emu68-drivers-2.4.2.lha",
+              "kind": "lha",
+              "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+              "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+              "size": 822189,
+              "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+            },
+            "files": [
+              {
+                "member": "LIBS/gic400.library",
+                "sha256": "3a95cd44ffda8b02d65fc05cdb4e561d5ac68561002c18c6e53d370c05d57403",
+                "size": 5296,
+                "to": "Libs/gic400.library"
+              },
+              {
+                "member": "LIBS/bcmpcie.library",
+                "sha256": "eca74a7191f16c8a97ed4dcb8d8ed7541b0b4206352cb956acf41041198ae94b",
+                "size": 39976,
+                "to": "Libs/bcmpcie.library"
+              }
+            ],
+            "id": "emu68_driver_libraries",
+            "requires": [],
+            "upstream_version": null
+          },
+          {
+            "archive": {
+              "filename": "emu68-drivers-2.4.2.lha",
+              "kind": "lha",
+              "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+              "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+              "size": 822189,
+              "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+            },
+            "files": [
+              {
+                "member": "DEVS/Networks/genet.device",
+                "sha256": "c7de026fdd4bbe23ded18e69ec9d9a1b8c178a3d761e9d7cfab347909e54cf2b",
+                "size": 49568,
+                "to": "Devs/Networks/genet.device"
+              },
+              {
+                "member": "C/genet-stats",
+                "sha256": "5bdce56c97fcc7231ff3fcd03065130742e0d2f057a937c8d78f55c75a38cb62",
+                "size": 13584,
+                "to": "C/genet-stats"
+              },
+              {
+                "member": "C/netdev-stats",
+                "sha256": "2258f831dd2ae6f3fd41d0011aaae909545027406632a7899dc0a0256aea9c24",
+                "size": 13040,
+                "to": "C/netdev-stats"
+              }
+            ],
+            "id": "emu68_ethernet",
+            "requires": [
+              "emu68_driver_libraries"
+            ],
+            "upstream_version": "5.1"
+          },
+          {
+            "archive": {
+              "filename": "emu68-drivers-2.4.2.lha",
+              "kind": "lha",
+              "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+              "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+              "size": 822189,
+              "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+            },
+            "files": [
+              {
+                "member": "DEVS/USBHardware/xhci-legacy.device",
+                "sha256": "05bff4f157e6dcfae9226d7dbb6f0e5531fad24fa88171e0751fb39d35dff707",
+                "size": 73528,
+                "to": "Devs/USBHardware/xhci-legacy.device"
+              }
+            ],
+            "id": "emu68_usb",
+            "requires": [
+              "emu68_driver_libraries"
+            ],
+            "upstream_version": "5.10"
+          },
+          {
+            "archive": {
+              "filename": "emu68-drivers-2.4.2.lha",
+              "kind": "lha",
+              "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+              "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+              "size": 822189,
+              "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+            },
+            "files": [
+              {
+                "member": "DEVS/USBHardware/xhci.device",
+                "sha256": "f357c75b0a9e7ed616e5d2b991558434171ddf8a541b9b2bd427e78be895d3bf",
+                "size": 81728,
+                "to": "Devs/USBHardware/xhci.device"
+              }
+            ],
+            "id": "emu68_usb_neptune",
+            "requires": [
+              "emu68_driver_libraries"
+            ],
+            "upstream_version": "6.8"
+          },
+          {
+            "archive": {
+              "filename": "emu68-drivers-2.4.2.lha",
+              "kind": "lha",
+              "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+              "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+              "size": 822189,
+              "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+            },
+            "files": [
+              {
+                "member": "DEVS/nvme.device",
+                "sha256": "7855dfe45f1c68c2ff8f3901209b98b7fe9a765d70dd32fd49b6f61429119341",
+                "size": 92388,
+                "to": "Devs/nvme.device"
+              },
+              {
+                "member": "C/nvmeinfo",
+                "sha256": "0726237e7224a9e49a4103e4ef5af44d532117c9e9cfebd7f51380d6bec6bfbb",
+                "size": 7296,
+                "to": "C/nvmeinfo"
+              },
+              {
+                "member": "C/nvmeadm",
+                "sha256": "0d1c960b84152aae8eb0d38ad4d7896194e4c8881b769c7c807b49f25c4df085",
+                "size": 39456,
+                "to": "C/nvmeadm"
+              }
+            ],
+            "id": "emu68_nvme",
+            "requires": [
+              "emu68_driver_libraries"
+            ],
+            "upstream_version": "1.10"
+          },
+          {
+            "archive": {
+              "filename": "emu68-drivers-2.4.2.lha",
+              "kind": "lha",
+              "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+              "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+              "size": 822189,
+              "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+            },
+            "files": [
+              {
+                "member": "LIBS/openpci.library",
+                "sha256": "79ebf9df816bf330acd8e7193a0ae7ece40ebea3cc0f8ce6e521ac040fb1ce2f",
+                "size": 1048,
+                "to": "Libs/openpci.library"
+              },
+              {
+                "member": "C/lspci",
+                "sha256": "c42cf88a193453114367a2269c1b56f2be4215607c40b6e4360f22ce2ffa1721",
+                "size": 9940,
+                "to": "C/lspci"
+              },
+              {
+                "member": "C/emu68check",
+                "sha256": "0fa002e3e49f31817c94d7391c165e808615073d19c0f18d9c118a8da49a9069",
+                "size": 3388,
+                "to": "C/emu68check"
+              }
+            ],
+            "id": "emu68_pci_tools",
+            "requires": [
+              "emu68_driver_libraries"
+            ],
+            "upstream_version": null
+          },
+          {
+            "archive": {
+              "filename": "emu68-drivers-2.4.2.lha",
+              "kind": "lha",
+              "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+              "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+              "size": 822189,
+              "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+            },
+            "files": [
+              {
+                "member": "DEVS/vchiq.device",
+                "sha256": "7f11bee33225125f445b50cfc412771d6955322622c092afd094d51f87646e22",
+                "size": 24860,
+                "to": "Devs/vchiq.device"
+              },
+              {
+                "member": "C/VCHIQInfo",
+                "sha256": "c05e5091c60660e095b3360aaf6d6777ef701390a875b92b9667da9c49ddb3dd",
+                "size": 11720,
+                "to": "C/VCHIQInfo"
+              }
+            ],
+            "id": "emu68_vchiq",
+            "requires": [],
+            "upstream_version": "0.8"
+          }
+        ],
+        "id": "1.1.0-beta.1",
+        "kernels": {
+          "classic": "Emu68-pistorm-classic.gz",
+          "modern": "Emu68-pistorm.gz",
+          "pistorm16": "Emu68-pistorm.gz"
+        },
+        "prerelease": true,
+        "profile": "1.1-beta",
+        "repository": "michalsc/Emu68",
+        "rgb2rtg": {
+          "kernels": {
+            "pi3": "849656ed712c380d5a3dd261a79825792cfc8d1b16924d991ab00049e8947983",
+            "pi4": "aa92947fa59a44693c1bc7ab6cb933430b81e6f4f8415e0d1108d0b8f14e9da9"
+          },
+          "version": "0.81"
+        },
+        "sfs": true,
+        "tag": "v1.1.0-beta.1",
+        "unsuited": [],
+        "version": "1.1.0-beta.1"
+      }
+    ],
+    "format": "emu68-builds-v1",
+    "profiles": [
+      {
+        "ensure": {
+          "gpu_memory_mb": 32,
+          "memory_limit_mb": 2048
+        },
+        "id": "legacy-1.0",
+        "map": [
+          {
+            "in": "cmdline",
+            "key": "sd.unit0",
+            "overlay": null,
+            "s": "sd_unit0",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "emmc.unit0",
+            "overlay": null,
+            "s": "emmc_unit0",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "sd.low_speed",
+            "overlay": null,
+            "s": "sd_low_speed",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "sd.clock",
+            "overlay": null,
+            "s": "sd_clock_mhz",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "emmc.low_speed",
+            "overlay": null,
+            "s": "emmc_low_speed",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "emmc.clock",
+            "overlay": null,
+            "s": "emmc_clock_mhz",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "vbr_move",
+            "overlay": null,
+            "s": "vbr_move",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "fast_page_zero",
+            "overlay": null,
+            "s": "fast_page_zero",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "chip_slowdown",
+            "overlay": null,
+            "s": "chip_slowdown",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "cs_dist",
+            "overlay": null,
+            "s": "chip_slowdown_distance",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "dbf_slowdown",
+            "overlay": null,
+            "s": "dbf_slowdown",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "blitwait",
+            "overlay": null,
+            "s": "blitwait",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "unicam.boot",
+            "overlay": null,
+            "s": "framethrower_start_on_boot",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": null,
+            "overlay": null,
+            "s": "framethrower_scaling",
+            "scale": null,
+            "sections": null,
+            "values": {
+              "integer": "unicam.integer",
+              "none": null,
+              "smooth": "unicam.smooth"
+            }
+          },
+          {
+            "in": "cmdline",
+            "key": "unicam.b",
+            "overlay": null,
+            "s": "framethrower_b",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "unicam.c",
+            "overlay": null,
+            "s": "framethrower_c",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "nofpu",
+            "overlay": null,
+            "s": "no_fpu",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "limit_2g",
+            "overlay": null,
+            "s": "limit_2g",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "z2_ram_size",
+            "overlay": null,
+            "s": "z2_ram_size_mb",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "buptest",
+            "overlay": null,
+            "s": "bus_test_size_kb",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "cmdline",
+            "key": "bupiter",
+            "overlay": null,
+            "s": "bus_test_iterations",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "config",
+            "key": "boot_delay",
+            "overlay": null,
+            "s": "boot_delay",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "config",
+            "key": "total_mem",
+            "overlay": null,
+            "s": "memory_limit_mb",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "config",
+            "key": "gpu_mem",
+            "overlay": null,
+            "s": "gpu_memory_mb",
+            "scale": null,
+            "sections": null,
+            "values": null
+          }
+        ]
+      },
+      {
+        "ensure": {},
+        "id": "1.1-beta",
+        "map": [
+          {
+            "in": "cmdline",
+            "key": "limit_2g",
+            "overlay": null,
+            "s": "limit_2g",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "config",
+            "key": "boot_delay",
+            "overlay": null,
+            "s": "boot_delay",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "unit0",
+            "overlay": "sdhc",
+            "s": "sd_unit0",
+            "scale": null,
+            "sections": [
+              "pi3",
+              "pi02"
+            ],
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "low_speed",
+            "overlay": "sdhc",
+            "s": "sd_low_speed",
+            "scale": null,
+            "sections": [
+              "pi3",
+              "pi02"
+            ],
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "clock",
+            "overlay": "sdhc",
+            "s": "sd_clock_mhz",
+            "scale": null,
+            "sections": [
+              "pi3",
+              "pi02"
+            ],
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "unit0",
+            "overlay": "emmc",
+            "s": "emmc_unit0",
+            "scale": null,
+            "sections": [
+              "pi4"
+            ],
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "low_speed",
+            "overlay": "emmc",
+            "s": "emmc_low_speed",
+            "scale": null,
+            "sections": [
+              "pi4"
+            ],
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "clock",
+            "overlay": "emmc",
+            "s": "emmc_clock_mhz",
+            "scale": null,
+            "sections": [
+              "pi4"
+            ],
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "no_fpu",
+            "overlay": "emu68",
+            "s": "no_fpu",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "vbr_move",
+            "overlay": "emu68",
+            "s": "vbr_move",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "FP0",
+            "overlay": "emu68",
+            "s": "fast_page_zero",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "SC",
+            "overlay": "emu68",
+            "s": "chip_slowdown",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "SCS",
+            "overlay": "emu68",
+            "s": "chip_slowdown_distance",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "DBF",
+            "overlay": "emu68",
+            "s": "dbf_slowdown",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "BW",
+            "overlay": "emu68",
+            "s": "blitwait",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "size",
+            "overlay": "z2ram",
+            "s": "z2_ram_size_mb",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "buptest",
+            "overlay": "diagnostic",
+            "s": "bus_test",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "bupsize",
+            "overlay": "diagnostic",
+            "s": "bus_test_size_kb",
+            "scale": 1024,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "bupiter",
+            "overlay": "diagnostic",
+            "s": "bus_test_iterations",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": null,
+            "overlay": "unicam",
+            "s": "framethrower",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "boot",
+            "overlay": "unicam",
+            "s": "framethrower_start_on_boot",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": null,
+            "overlay": "unicam",
+            "s": "framethrower_scaling",
+            "scale": null,
+            "sections": null,
+            "values": {
+              "integer": "int",
+              "none": null,
+              "smooth": "smooth"
+            }
+          },
+          {
+            "in": "overlay",
+            "key": "b",
+            "overlay": "unicam",
+            "s": "framethrower_b",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "c",
+            "overlay": "unicam",
+            "s": "framethrower_c",
+            "scale": null,
+            "sections": null,
+            "values": null
+          },
+          {
+            "in": "overlay",
+            "key": "type",
+            "overlay": "unicam",
+            "s": "unicam_device",
+            "scale": null,
+            "sections": null,
+            "values": {
+              "c790": "c790",
+              "ft": null
+            }
+          }
+        ]
+      }
+    ],
+    "revision": 1797459387,
+    "schema_version": 1,
+    "settings": [
+      {
+        "group": "storage",
+        "help": null,
+        "id": "sd_unit0",
+        "label": "SD card unit 0",
+        "max": null,
+        "min": null,
+        "type": "enum",
+        "values": [
+          "off",
+          "ro",
+          "rw"
+        ]
+      },
+      {
+        "group": "storage",
+        "help": null,
+        "id": "sd_low_speed",
+        "label": "SD card low speed",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "storage",
+        "help": "Overrides the high-speed SD clock when Low speed is off.",
+        "id": "sd_clock_mhz",
+        "label": "SD card clock (MHz)",
+        "max": 100,
+        "min": 1,
+        "type": "int",
+        "values": null
+      },
+      {
+        "group": "storage",
+        "help": null,
+        "id": "emmc_unit0",
+        "label": "eMMC unit 0",
+        "max": null,
+        "min": null,
+        "type": "enum",
+        "values": [
+          "off",
+          "ro",
+          "rw"
+        ]
+      },
+      {
+        "group": "storage",
+        "help": null,
+        "id": "emmc_low_speed",
+        "label": "eMMC low speed",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "storage",
+        "help": "Overrides the high-speed eMMC clock when Low speed is off.",
+        "id": "emmc_clock_mhz",
+        "label": "eMMC clock (MHz)",
+        "max": 100,
+        "min": 1,
+        "type": "int",
+        "values": null
+      },
+      {
+        "group": "cpu",
+        "help": "Disables the Emu68 FPU so FPU opcodes raise an exception.",
+        "id": "no_fpu",
+        "label": "Disable FPU",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "cpu",
+        "help": null,
+        "id": "vbr_move",
+        "label": "Move VBR to Fast RAM",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "compat",
+        "help": null,
+        "id": "fast_page_zero",
+        "label": "Fast page zero",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "compat",
+        "help": null,
+        "id": "chip_slowdown",
+        "label": "CHIP slowdown",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "compat",
+        "help": "Applies CHIP slowdown to every nth instruction; lower values are slower.",
+        "id": "chip_slowdown_distance",
+        "label": "CHIP slowdown distance",
+        "max": 8,
+        "min": 1,
+        "type": "int",
+        "values": null
+      },
+      {
+        "group": "compat",
+        "help": "Slows self-branching DBF delay loops used by old games, demos, and replayers.",
+        "id": "dbf_slowdown",
+        "label": "DBF slowdown",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "compat",
+        "help": null,
+        "id": "blitwait",
+        "label": "Blitter waits",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "memory",
+        "help": "Sets the Zorro II RAM expansion size.",
+        "id": "z2_ram_size_mb",
+        "label": "Zorro II RAM (MB)",
+        "max": null,
+        "min": null,
+        "type": "enum",
+        "values": [
+          "0",
+          "1",
+          "2",
+          "4",
+          "8"
+        ]
+      },
+      {
+        "group": "memory",
+        "help": null,
+        "id": "limit_2g",
+        "label": "Limit ARM RAM to 2 GB",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "memory",
+        "help": "Limits the ARM memory visible to the firmware.",
+        "id": "memory_limit_mb",
+        "label": "ARM memory limit (MB)",
+        "max": 8192,
+        "min": 128,
+        "type": "int",
+        "values": null
+      },
+      {
+        "group": "memory",
+        "help": null,
+        "id": "gpu_memory_mb",
+        "label": "GPU memory (MB)",
+        "max": 512,
+        "min": 1,
+        "type": "int",
+        "values": null
+      },
+      {
+        "group": "boot",
+        "help": "Waits this many seconds before loading the Emu68 kernel.",
+        "id": "boot_delay",
+        "label": "Boot delay (s)",
+        "max": 10,
+        "min": 0,
+        "type": "int",
+        "values": null
+      },
+      {
+        "group": "video",
+        "help": "Captures native Amiga video through Unicam for VideoCore output.",
+        "id": "framethrower",
+        "label": "Native-video capture",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "video",
+        "help": null,
+        "id": "framethrower_start_on_boot",
+        "label": "Start capture on boot",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "video",
+        "help": null,
+        "id": "framethrower_scaling",
+        "label": "Unicam scaling",
+        "max": null,
+        "min": null,
+        "type": "enum",
+        "values": [
+          "none",
+          "smooth",
+          "integer"
+        ]
+      },
+      {
+        "group": "video",
+        "help": "Sets the B filter coefficient used by smooth scaling.",
+        "id": "framethrower_b",
+        "label": "Smooth scaling B",
+        "max": 1000,
+        "min": 0,
+        "type": "int",
+        "values": null
+      },
+      {
+        "group": "video",
+        "help": "Sets the C filter coefficient used by smooth scaling.",
+        "id": "framethrower_c",
+        "label": "Smooth scaling C",
+        "max": 1000,
+        "min": 0,
+        "type": "int",
+        "values": null
+      },
+      {
+        "group": "video",
+        "help": "Selects the connected capture board.",
+        "id": "unicam_device",
+        "label": "Capture device",
+        "max": null,
+        "min": null,
+        "type": "enum",
+        "values": [
+          "ft",
+          "c790"
+        ]
+      },
+      {
+        "group": "diagnostics",
+        "help": "Runs the PiStorm bus memory test on the next boot.",
+        "id": "bus_test",
+        "label": "PiStorm bus test",
+        "max": null,
+        "min": null,
+        "type": "bool",
+        "values": null
+      },
+      {
+        "group": "diagnostics",
+        "help": "Sets how much CHIP memory the bus test writes and reads.",
+        "id": "bus_test_size_kb",
+        "label": "Bus test size (KB)",
+        "max": 2048,
+        "min": 1,
+        "type": "int",
+        "values": null
+      },
+      {
+        "group": "diagnostics",
+        "help": "Sets the number of randomized data patterns used by the bus test.",
+        "id": "bus_test_iterations",
+        "label": "Bus test iterations",
+        "max": 9,
+        "min": 1,
+        "type": "int",
+        "values": null
+      }
+    ],
+    "source_commit": "fdc2c9e3881defacb4d468a0021a82d6203d5473"
+  },
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "updates-2026",
+    "value": "MKNrWLRxXKn/sqyYP65RE8XxZDUVFl43emkkY6PQ0hn17w3WqZZVdKvNHdghzPug2HM7kyyLymqh81XoOA5oDQ=="
+  }
+}
