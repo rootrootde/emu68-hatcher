@@ -134,6 +134,36 @@ leaves the build's **compat** version out, component packages excepted. **sfs** 
 true when the build mounts SFS partitions; Emu68 Manager refuses a build without it on
 a card with SFS partitions, since older Emu68 hang there after the splash screen.
 
+The **variants** list of **emu68_releases.yaml** holds forks of Emu68 that only Emu68
+Manager installs, such as RGB2RTG; the card build never reads it. A variant names the
+release it is built on in **base**, and the export turns it into a complete build: tag,
+kernels, profile, **sfs**, **compat** and **unsuited** of the base, the base's assets
+and locked components, then the variant's own. Its keys:
+
+- **id** is unique across releases and variants; **name** is the build family, and
+  **name** with **version** is unique among variants. **channel** is **fork**.
+- **for** lists the Pi models the variant boots on and the text Emu68 Manager shows
+  for them; it warns on another model and installs anyway.
+- **config** is either the config.txt part the variant owns (**kernel**, the **was**
+  prefix of the kernel lines it replaces, the begin and end markers in **blocks**, the
+  **text** to insert and a **remove_hint** for a card that has the variant but no record
+  of it) or **own: true** for a config.txt and cmdline.txt taken from its boot zip.
+- **assets** come after the base's; one with the role of a base asset replaces it.
+- **components** are stated in full, archive and file hashes included, since their
+  archive is not a package. They may also write below **Utilities/**, and **always**
+  installs one even when SYS: has none of its files. The lock gets an entry per variant
+  id with the base's components followed by these, and **--check** compares them in full.
+- **commands** lists the Shell commands Emu68 Manager runs after installing the variant
+  (**installed**) and before a build of another family replaces it (**removing**).
+
+Variant files live on the archive mirror as **\<md5\>-\<filename\>**. The RGB2RTG
+files are packed from the upstream 7z with the pack script kept next to the mirror files:
+
+```
+mkdir extract && bsdtar -xf RGB2RTG_A1200_v<version>.7z -C extract
+python3 -I pack.py extract/RGB2RTG_A1200 <version> <output dir>
+```
+
 Hatcher Prefs, Hatcher Updater and Emu68 Manager are packages like any other, pinned
 by MD5 to an archive on the archive mirror. A new build reaches cards and running
 Amigas like this:
