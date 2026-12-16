@@ -117,7 +117,7 @@ def check_source_destination(workflow: BuildWorkflow) -> None:
     if output.type == OutputType.DEVICE:
         devices.append(str(output.path))
     if devices:
-        from emu68hatcher.builder.host.disk_enum import find_disk
+        from emu68hatcher.builder.pipeline.validate_output import find_target
         from emu68hatcher.utils.platform import OperatingSystem, get_platform_info
 
         if get_platform_info().os == OperatingSystem.MACOS:
@@ -125,9 +125,7 @@ def check_source_destination(workflow: BuildWorkflow) -> None:
             if source_devices.intersection(devices):
                 raise BuildError("AGS source is stored on the selected output or flash disk")
         for device in devices:
-            info = find_disk(device)
-            if info is None:
-                raise BuildError(f"Cannot inspect AGS output disk {device}")
+            info = find_target(workflow, device)
             for mount in info.mounted_partitions:
                 if source.is_relative_to(Path(mount).resolve()):
                     raise BuildError(f"AGS source is stored on the output disk {device}")
