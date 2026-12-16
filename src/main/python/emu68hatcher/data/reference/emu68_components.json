@@ -73,24 +73,24 @@
     },
     {
       "archive": {
-        "filename": "emu68-drivers-2.4.0.lha",
+        "filename": "emu68-drivers-2.4.2.lha",
         "kind": "lha",
-        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
-        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
-        "size": 817992,
-        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
       },
       "files": [
         {
           "member": "LIBS/gic400.library",
-          "sha256": "70936bcf36f182954f618fd7673100f73f7ccc982ee1d77449df89fb36ae47ab",
+          "sha256": "3a95cd44ffda8b02d65fc05cdb4e561d5ac68561002c18c6e53d370c05d57403",
           "size": 5296,
           "to": "Libs/gic400.library"
         },
         {
           "member": "LIBS/bcmpcie.library",
-          "sha256": "8a0ea17632651a9a997791c6e803c8a3ccfb7308deebf6a31cdcb9969d331853",
-          "size": 39804,
+          "sha256": "eca74a7191f16c8a97ed4dcb8d8ed7541b0b4206352cb956acf41041198ae94b",
+          "size": 39976,
           "to": "Libs/bcmpcie.library"
         }
       ],
@@ -100,23 +100,23 @@
     },
     {
       "archive": {
-        "filename": "emu68-drivers-2.4.0.lha",
+        "filename": "emu68-drivers-2.4.2.lha",
         "kind": "lha",
-        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
-        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
-        "size": 817992,
-        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
       },
       "files": [
         {
           "member": "DEVS/Networks/genet.device",
-          "sha256": "6a1a1faafeb9897f0098c7b53ca7e10ae02b25a1db271762ce777e71e8d7bc3f",
+          "sha256": "c7de026fdd4bbe23ded18e69ec9d9a1b8c178a3d761e9d7cfab347909e54cf2b",
           "size": 49568,
           "to": "Devs/Networks/genet.device"
         },
         {
           "member": "C/genet-stats",
-          "sha256": "0ccd9df4b5248e784baa92ae92a3811d4268cb1da316e1fffcd43a63440148e5",
+          "sha256": "5bdce56c97fcc7231ff3fcd03065130742e0d2f057a937c8d78f55c75a38cb62",
           "size": 13584,
           "to": "C/genet-stats"
         },
@@ -135,18 +135,18 @@
     },
     {
       "archive": {
-        "filename": "emu68-drivers-2.4.0.lha",
+        "filename": "emu68-drivers-2.4.2.lha",
         "kind": "lha",
-        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
-        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
-        "size": 817992,
-        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
       },
       "files": [
         {
           "member": "DEVS/USBHardware/xhci-legacy.device",
-          "sha256": "144d3d02f4d89d931d437554fa6093df7d3f9e75a8a718927bdcbb040fa6466e",
-          "size": 72752,
+          "sha256": "05bff4f157e6dcfae9226d7dbb6f0e5531fad24fa88171e0751fb39d35dff707",
+          "size": 73528,
           "to": "Devs/USBHardware/xhci-legacy.device"
         }
       ],
@@ -154,22 +154,22 @@
       "requires": [
         "emu68_driver_libraries"
       ],
-      "upstream_version": "5.8"
+      "upstream_version": "5.10"
     },
     {
       "archive": {
-        "filename": "emu68-drivers-2.4.0.lha",
+        "filename": "emu68-drivers-2.4.2.lha",
         "kind": "lha",
-        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
-        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
-        "size": 817992,
-        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
       },
       "files": [
         {
           "member": "DEVS/USBHardware/xhci.device",
-          "sha256": "6a603954231dd328c5d05c1ebd1fa5ee515a36910daf32dae1ad9bbb37f27f13",
-          "size": 78716,
+          "sha256": "f357c75b0a9e7ed616e5d2b991558434171ddf8a541b9b2bd427e78be895d3bf",
+          "size": 81728,
           "to": "Devs/USBHardware/xhci.device"
         }
       ],
@@ -177,33 +177,33 @@
       "requires": [
         "emu68_driver_libraries"
       ],
-      "upstream_version": "6.6"
+      "upstream_version": "6.8"
     },
     {
       "archive": {
-        "filename": "emu68-drivers-2.4.0.lha",
+        "filename": "emu68-drivers-2.4.2.lha",
         "kind": "lha",
-        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
-        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
-        "size": 817992,
-        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
       },
       "files": [
         {
           "member": "DEVS/nvme.device",
-          "sha256": "44be5256a67b1f13b7f7546cf3692a633df619aadb80240603f1b6d3e44c3cad",
-          "size": 92000,
+          "sha256": "7855dfe45f1c68c2ff8f3901209b98b7fe9a765d70dd32fd49b6f61429119341",
+          "size": 92388,
           "to": "Devs/nvme.device"
         },
         {
           "member": "C/nvmeinfo",
-          "sha256": "61ab46c39d9e9a61e67fe4caa7778fd7ec57d04a46f12fd577c3f073b7f6652f",
+          "sha256": "0726237e7224a9e49a4103e4ef5af44d532117c9e9cfebd7f51380d6bec6bfbb",
           "size": 7296,
           "to": "C/nvmeinfo"
         },
         {
           "member": "C/nvmeadm",
-          "sha256": "cf644949eab815510c51f8850732698559907b21c8147d75d7f6aeb7f2f20876",
+          "sha256": "0d1c960b84152aae8eb0d38ad4d7896194e4c8881b769c7c807b49f25c4df085",
           "size": 39456,
           "to": "C/nvmeadm"
         }
@@ -212,33 +212,33 @@
       "requires": [
         "emu68_driver_libraries"
       ],
-      "upstream_version": "1.9"
+      "upstream_version": "1.10"
     },
     {
       "archive": {
-        "filename": "emu68-drivers-2.4.0.lha",
+        "filename": "emu68-drivers-2.4.2.lha",
         "kind": "lha",
-        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
-        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
-        "size": 817992,
-        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
       },
       "files": [
         {
           "member": "LIBS/openpci.library",
-          "sha256": "c6b3a402ef58b3c05254d560bb91e6553f9126d91425c5f997c892fec69fb04f",
+          "sha256": "79ebf9df816bf330acd8e7193a0ae7ece40ebea3cc0f8ce6e521ac040fb1ce2f",
           "size": 1048,
           "to": "Libs/openpci.library"
         },
         {
           "member": "C/lspci",
-          "sha256": "80400fad747e01aa8eeb2475224b49847a92e784d504294957715870e0611791",
+          "sha256": "c42cf88a193453114367a2269c1b56f2be4215607c40b6e4360f22ce2ffa1721",
           "size": 9940,
           "to": "C/lspci"
         },
         {
           "member": "C/emu68check",
-          "sha256": "bd64d42b5b759ebc9dab4f02faee0bd7880f4e367ccd15fb23ee948d79505068",
+          "sha256": "0fa002e3e49f31817c94d7391c165e808615073d19c0f18d9c118a8da49a9069",
           "size": 3388,
           "to": "C/emu68check"
         }
@@ -251,23 +251,23 @@
     },
     {
       "archive": {
-        "filename": "emu68-drivers-2.4.0.lha",
+        "filename": "emu68-drivers-2.4.2.lha",
         "kind": "lha",
-        "md5": "203ef50e8fc765b5be6f884501f4e8d3",
-        "sha256": "6e93430bba8fb81bf04c4fd237bb1fd340ca94eea5a866934b84c394946b1a6d",
-        "size": 817992,
-        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.0/emu68-drivers-2.4.0.lha"
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
       },
       "files": [
         {
           "member": "DEVS/vchiq.device",
-          "sha256": "982989d97feaccb2131786880964456f61747f141b5adc65fb1880f3c113b89b",
+          "sha256": "7f11bee33225125f445b50cfc412771d6955322622c092afd094d51f87646e22",
           "size": 24860,
           "to": "Devs/vchiq.device"
         },
         {
           "member": "C/VCHIQInfo",
-          "sha256": "b13621fcd7914093f066f6c537d31e989aa26010aaa34ebe46c68f890128d170",
+          "sha256": "c05e5091c60660e095b3360aaf6d6777ef701390a875b92b9667da9c49ddb3dd",
           "size": 11720,
           "to": "C/VCHIQInfo"
         }
