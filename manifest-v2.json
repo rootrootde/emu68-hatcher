@@ -4540,7 +4540,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Amelinium.lha",
-              "hash": "5DC73A24D0DC84E691D8F678966CAA71",
+              "hash": "617EFA10115C352E153BB873A6E86CD9",
               "path": null,
               "repo": null,
               "source": "web",
@@ -4623,7 +4623,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "2.0.2",
+            "upstream_version": "2.0.3",
             "versions": [
               "3.1",
               "3.2",
@@ -4641,7 +4641,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "AmiFire.lha",
-              "hash": "F3B006775203AD8DD8D17F7B446BD410",
+              "hash": "1BF14912A8E0B8646D0D3C8A30C50B05",
               "path": "comm/www/AmiFire.lha",
               "repo": null,
               "source": "aminet",
@@ -4681,7 +4681,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "0.9.547",
+            "upstream_version": "0.9.574",
             "versions": [
               "3.1",
               "3.2",
@@ -9579,7 +9579,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Lupa.lha",
-              "hash": "0D2D82FA960CEB72D9B4832B6B030D1D",
+              "hash": "1C911BCB8E5ABA4CF18D67B0C38AD242",
               "path": "util/cdity/Lupa.lha",
               "repo": null,
               "source": "aminet",
@@ -9591,7 +9591,7 @@
             "group": "Commodities",
             "install": [
               {
-                "from": "Lupa-1.1.12/Lupa",
+                "from": "Lupa-1.1.13/Lupa",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9600,7 +9600,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.12/Lupa.info",
+                "from": "Lupa-1.1.13/Lupa.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9609,7 +9609,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.12/LupaMac.dic",
+                "from": "Lupa-1.1.13/LupaMac.dic",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9618,7 +9618,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.12/Lupa-Prefs",
+                "from": "Lupa-1.1.13/Lupa-Prefs",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9627,7 +9627,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.12/Lupa-Prefs.info",
+                "from": "Lupa-1.1.13/Lupa-Prefs.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9636,7 +9636,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.12/Lupa-Update",
+                "from": "Lupa-1.1.13/Lupa-Update",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9645,7 +9645,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.12/Lupa-Update.info",
+                "from": "Lupa-1.1.13/Lupa-Update.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9654,7 +9654,43 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.12/Catalogs/deutsch/lupa.catalog",
+                "from": "Lupa-1.1.13/SSSwitcher",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Tools/Commodities/",
+                "xor": null
+              },
+              {
+                "from": "Lupa-1.1.13/SSSwitcher.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Tools/Commodities/",
+                "xor": null
+              },
+              {
+                "from": "Lupa-1.1.13/SSSwitcherPrefs",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/",
+                "xor": null
+              },
+              {
+                "from": "Lupa-1.1.13/SSSwitcherPrefs.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/",
+                "xor": null
+              },
+              {
+                "from": "Lupa-1.1.13/Catalogs/deutsch/lupa.catalog",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9674,7 +9710,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "1.1.12",
+            "upstream_version": "1.1.13",
             "versions": [
               "3.1",
               "3.2",
@@ -16204,7 +16240,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "45.3",
+            "upstream_version": "45.4",
             "versions": [
               "3.1",
               "3.2",
@@ -17521,8 +17557,8 @@
             ]
           }
         },
-        "revision": 2,
-        "source_commit": "eec9441e024bef7ef3f1f0849d5a4dd8d193b3cd"
+        "revision": 3,
+        "source_commit": "d8974f98fa398f2e09a4d111ece107ed02545444"
       }
     ],
     "hatcher": {
@@ -17567,12 +17603,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
       "version": "1.6.0"
     },
-    "revision": 1797459995,
+    "revision": 1797460411,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "eem2AGVH/DzrCaAcgDU+8hdTjGgRrAqDvDq3qoPbAB4nQhhhkiYdZLMnae/gvPOsAyN3Z9zZkjqloB2xKmTuBA=="
+    "value": "VOAhULnT/XU5QLOgv4oh7WU0N5HJ4cmm/g084QF8GcIVRi/hUgZICM0M2V0UUFH6tvLz05N8KWgSf/lNF1UQDw=="
   }
 }
