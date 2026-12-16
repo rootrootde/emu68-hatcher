@@ -246,10 +246,7 @@ def _comparable(component: dict) -> dict:
 
 
 def check_components_lock(path: Path = LOCK_PATH) -> None:
-    """raise ValueError when the lock no longer matches the YAMLs.
-
-    Sizes and hashes of package components are trusted; a variant's own ones must match in full.
-    """
+    """raise ValueError on a stale lock; package hashes are trusted, variant ones compared"""
     planned = plan_components()
     try:
         lock = json.loads(path.read_text(encoding="utf-8"))

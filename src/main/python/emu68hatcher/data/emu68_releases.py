@@ -193,9 +193,9 @@ class Emu68Component(BaseModel):
     # installed even when SYS: has none of its files yet
     always: bool = False
     upstream_version: str | None
-    requires: list[str]
+    requires: list[str] = Field(max_length=8)
     archive: Emu68ComponentArchive
-    files: list[Emu68ComponentFile]
+    files: list[Emu68ComponentFile] = Field(min_length=1)
 
 
 class Emu68For(BaseModel):
