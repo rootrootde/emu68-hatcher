@@ -10,7 +10,7 @@ text.
 ### Overview
 
 **Updates and tools** shows the application version, the package list and the
-host tools (hst-imager, 7-Zip) with their install state. **Check now** repeats
+host tools (hst-imager, 7-Zip) with their installed versions. **Check now** repeats
 the update check, **Download Missing Tools…** fetches what is not installed yet,
 and **Reset App Data…** deletes downloaded tools and cached files.
 
@@ -72,14 +72,14 @@ NVMe are offered only for Emu68 versions that support them.
 
 **Hatcher Prefs** in the **System Tools** group is Hatcher's own network window for
 the Amiga: connect, disconnect, check the connection, WiFi name and password,
-addresses and DNS. Every network stack installs it. Open it from **Network →
+addresses and DNS. Every network stack installs it. Open it from **System →
 Network Settings** or the **Network Settings** icon in **SYS:Utilities**. Save keeps
 the replaced files under **SYS:Emu68-Hatcher/Backup/Network/**.
 
 **Hatcher Updater**, also in **System Tools**, installs and updates programs on
 the Amiga from the same signed package list the desktop app uses. Open it from
-**System → Hatcher Updater**. **Update list** downloads the current list, **Install**
-adds a package or updates an installed one, **Update all** updates every installed
+**System → Hatcher Updater**. **Check for updates** downloads the current list, **Install**
+adds a package or updates an installed one, **Remove** deletes it again, **Update all** updates every installed
 package, itself included, and **Undo last change** takes the last change back. A
 file you changed yourself is kept as it is. System parts such as drivers and the
 network stack can be updated but not removed. Packages the card got from your own
@@ -184,7 +184,7 @@ With the AHI package installed, the RGB2RTG HDMI driver for AHI is placed in
 WHDLoad's **S:WHDLoad-Startup**, which Hatcher does not create.
 
 The WHDLoad wrapper disturbs the RGB2RTG picture, so RGB2RTG builds start with
-the plain WHDLoad in **C:**. **Games → WHDLoad wrapper on/off** swaps the two at
+the plain WHDLoad in **C:**. **Apps → Games → WHDLoad wrapper on/off** swaps the two at
 any time; the same switch is **Execute S:WHDLoadWrapper-Switch** in a Shell.
 
 To return to the standard kernel and driver, run this from an Amiga Shell and
