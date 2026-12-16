@@ -8477,7 +8477,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": null,
+            "upstream_version": "2.2",
             "versions": [
               "3.1",
               "3.2",
@@ -8537,7 +8537,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": null,
+            "upstream_version": "1.7",
             "versions": [
               "3.1",
               "3.2",
@@ -17557,8 +17557,8 @@
             ]
           }
         },
-        "revision": 4,
-        "source_commit": "15fdfdf2f0c94bf8df35a4452ece2a9d89fcf1fc"
+        "revision": 5,
+        "source_commit": "34c38aea6c793c61b64320c72709cf66486cf640"
       }
     ],
     "hatcher": {
@@ -17603,12 +17603,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
       "version": "1.6.0"
     },
-    "revision": 1797461723,
+    "revision": 1797462423,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "TYON5tdXqJ5AWmNuzEsOldDSoQomqmemIT7fY1wiJ8L6Yjh2IeFkrwXWeMfSkWYJWaqdPASDGlRzlsGB8GWJDA=="
+    "value": "1NjXJ9gdtNspNHo2N9qG7jMhUK0DALL3Om+eczyBmTmwjBQHXSPuwZIy+zXmuO06Gn8uhbWCB2FeBQ35NsHVBg=="
   }
 }
