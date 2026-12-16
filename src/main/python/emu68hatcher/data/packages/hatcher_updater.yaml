@@ -2,6 +2,7 @@ name: hatcher_updater
 friendly_name: Hatcher Updater
 group: System Tools
 description: 'installs and updates programs from the Hatcher package list'
+upstream_version: '1.7'
 versions:
 - '3.1'
 - '3.2'
