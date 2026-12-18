@@ -1,0 +1,36 @@
+name: dopus5
+friendly_name: Directory Opus 5
+group: Tools
+description: 'file manager, next to DirectoryOpus 4'
+upstream_version: '5.107'
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+default: false
+download:
+  source: aminet
+  path: util/dopus/DOpus5_os3.lha
+  hash: e8cca466ced1718e19bfb23171b7b3e5
+  filename: DOpus5_os3.lha
+# dopus5.library stays in DOpus5/Libs, so nothing of dopus418 in Libs/ is touched
+install:
+- from: DOpus5.info
+  to: Programs/
+- from: DOpus5
+  to: Programs/
+- from: Catalogs/*
+  to: Locale/Catalogs/
+# the installer's default: the assign and command path, Opus started by hand
+scripts:
+- name: DOpus5
+  content: |
+    Assign >NIL: DOpus5: SYS:Programs/DOpus5
+    Path >NIL: DOpus5:C ADD
+menu_entry:
+  title: Directory Opus 5
+  path: Programs/DOpus5/DirectoryOpus
+  menu: Apps/Tools
+  wb_launch: true

@@ -1,0 +1,30 @@
+name: dosbox_rtg
+friendly_name: DOSBox RTG
+group: Games
+description: 'DOS emulator on an RTG screen or window (68060 or Emu68)'
+upstream_version: '0.74-3.26'
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+default: false
+requires:
+- ahi
+download:
+  source: aminet
+  path: misc/emu/DOSBox_RTG.lha
+  hash: 7bc85f44503fa36085fb779b1b5f1c98
+  filename: DOSBox_RTG.lha
+install:
+- from: DOSBox.info
+  to: Programs/
+  rename: DOSBox_RTG.info
+- from: DOSBox/*
+  to: Programs/DOSBox_RTG/
+menu_entry:
+  title: DOSBox RTG
+  path: Programs/DOSBox_RTG/DOSBox
+  menu: Apps/Games
+  wb_launch: true

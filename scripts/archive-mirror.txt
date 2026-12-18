@@ -15,6 +15,7 @@ akeys
 amelinium
 amifire
 amigaamp
+amigram
 amimail
 amispeedtest
 amissl
@@ -22,6 +23,8 @@ amissl6
 asyncio_library
 asynergyc
 avalanche
+bebboget
+bebbossh
 birdie
 birdie_prefs
 boingbag_os39_bb1
@@ -32,9 +35,14 @@ classact
 clicon
 codesets
 dctelnet
+defbrowser
 diskimage
 diskmaster
 dopus418
+dopus5
+dosbox_aga
+dosbox_rtg
+edgesnap
 emu68_driver_stack
 emu68_tools
 expat_library
@@ -67,6 +75,7 @@ lumiftp
 lupa
 lzx
 magicmenu
+markdown_dt
 mcc_betterstring
 mcc_nlist
 mcc_popph
@@ -76,6 +85,7 @@ mcc_toolbar
 mcp
 miamidx
 miamidx_mui
+mintvid
 mpega_library
 mui38
 mui5
@@ -86,6 +96,7 @@ openurl
 pfs_additional_tools
 picasso96
 pistorm3d
+plumage
 poseidon
 reboot
 render
@@ -107,6 +118,7 @@ smbfs
 snoopdos
 sntp
 stackattack
+stonebench
 sysinfo
 telser
 telser_keyfile

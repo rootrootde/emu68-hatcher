@@ -1,0 +1,48 @@
+name: edgesnap
+friendly_name: EdgeSnap
+group: Commodities
+description: 'snaps windows to screen edges and corners (editor: Prefs/EdgeSnap)'
+upstream_version: '0.6'
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+default: false
+download:
+  source: aminet
+  path: util/cdity/edgesnap.m68k-amigaos.lha
+  hash: 4fab2666fd04b6997d83decd70e09158
+  filename: edgesnap.m68k-amigaos.lha
+install:
+- from: EdgeSnap/m68k/edgesnap.library
+  to: Libs/
+# the shipped icon carries DONOTWAIT, as the installer's 68k branch expects
+- from: EdgeSnap/m68k/EdgeSnap
+  to: WBStartup/
+- from: EdgeSnap/m68k/EdgeSnap.info
+  to: WBStartup/
+- from: EdgeSnap/m68k/EdgeSnapPrefs
+  to: Prefs/
+  rename: EdgeSnap
+- from: EdgeSnap/m68k/EdgeSnapPrefs.info
+  to: Prefs/
+  rename: EdgeSnap.info
+# no rules for francais and espanol: their LOCALE drawer names are not ASCII
+- from: EdgeSnap/Catalogs/deutsch/edgesnap.catalog
+  to: Locale/Catalogs/deutsch/
+- from: EdgeSnap/Catalogs/italiano/edgesnap.catalog
+  to: Locale/Catalogs/italiano/
+# every setting in it is commented out
+- from: EdgeSnap/EdgeSnap.prefs
+  to: Prefs/Env-Archive/
+- from: EdgeSnap/EdgeSnap.guide
+  to: Locale/Help/
+- from: EdgeSnap/EdgeSnap.guide.info
+  to: Locale/Help/
+menu_entries:
+- title: EdgeSnap
+  path: Prefs/EdgeSnap
+  menu: System/Prefs
+  wb_launch: true

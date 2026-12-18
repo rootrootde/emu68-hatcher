@@ -1,8 +1,8 @@
 name: installer
-friendly_name: Installer
+friendly_name: InstallerLG
 group: System Tools
-description: 'commodore installer utility'
-upstream_version: '43.3'
+description: 'runs amiga install scripts (MUI replacement of the commodore installer)'
+upstream_version: '1.0.7'
 versions:
 - '3.1'
 - '3.2'
@@ -10,12 +10,16 @@ versions:
 - 3.2.3
 - '3.9'
 mandatory: false
+requires:
+- mui
 download:
   source: aminet
-  path: util/misc/Installer-43_3.lha
-  hash: B22CD3A6A6CBE7D8A44BD7853ABB56E9
-  filename: Installer-43_3.lha
+  path: util/sys/InstallerLG.m68k-amiga.lha
+  hash: 5561eebc8d4af710a89b4050d51983fa
+  filename: InstallerLG.m68k-amiga.lha
 install:
-- from: Installer43_3/Installer
+- from: Installer
   to: C/
+- from: Catalogs/*
+  to: Locale/Catalogs/
 default: true

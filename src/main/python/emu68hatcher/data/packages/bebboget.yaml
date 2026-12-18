@@ -1,0 +1,32 @@
+name: bebboget
+friendly_name: BebboGet
+group: Internet
+description: 'command line https downloader (C:bebboget)'
+upstream_version: '1.16'
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+default: false
+download:
+  source: aminet
+  path: comm/net/bebboget.lha
+  hash: 51eb16d898e5ec20999ae4ff4e10247b
+  filename: bebboget.lha
+# Emu68 is a 68040, the installer's pick for it is bebboget040
+install:
+- from: bebboget/bebboget040
+  to: C/
+  rename: bebboget
+- from: bebboget/installcerts
+  to: C/
+- from: bebboget/bebborand
+  to: C/
+- from: bebboget/bebboget.readme
+  to: Locale/Help/BebboGet/
+- from: bebboget/COPYING
+  to: Locale/Help/BebboGet/
+- from: bebboget/LICENSE
+  to: Locale/Help/BebboGet/

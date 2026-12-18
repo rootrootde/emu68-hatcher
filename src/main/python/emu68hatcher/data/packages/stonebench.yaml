@@ -1,0 +1,32 @@
+name: stonebench
+friendly_name: StoneBench
+group: System Tools
+description: 'benchmark with online ranking and QR code upload'
+upstream_version: '1.96'
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+default: false
+download:
+  source: aminet
+  path: util/moni/StoneBench.lha
+  hash: 379ad65b43c26d9d6d09212d81421d15
+  filename: StoneBench.lha
+# the archive's StoneBench.adf is a floppy copy of the same program
+install:
+- from: StoneBench.info
+  to: Programs/
+- from: StoneBench/StoneBench.exe
+  to: Programs/StoneBench/
+- from: StoneBench/StoneBench.exe.info
+  to: Programs/StoneBench/
+- from: StoneBench/StoneBench.readme
+  to: Programs/StoneBench/
+menu_entry:
+  title: StoneBench
+  path: Programs/StoneBench/StoneBench.exe
+  menu: System
+  wb_launch: true
