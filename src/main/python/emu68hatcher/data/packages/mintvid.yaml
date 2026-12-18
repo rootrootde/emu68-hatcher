@@ -1,0 +1,34 @@
+name: mintvid
+friendly_name: MintVID
+group: Tools
+description: 'video player for files, streams, IPTV and YouTube, with the PiStorm VideoCore player'
+upstream_version: '1.5.0'
+# no 3.1: the menu entry starts the ReAction window, 3.1 has only MintVID-GT to offer
+versions:
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+default: false
+# online playback goes through AmiSSL 5
+requires:
+- amissl
+download:
+  source: aminet
+  path: gfx/show/MintVID.lha
+  hash: 034837f9f950978b43ccbf8c6dc9140d
+  filename: MintVID.lha
+# MintVID040 is the drawer the readme names for Emu68 and the only one with mrberry
+install:
+- from: MintVID040.info
+  to: Programs/
+  rename: MintVID.info
+- from: MintVID040/*
+  to: Programs/MintVID/
+- from: PiStorm/Libs/berryvp.library
+  to: Libs/
+menu_entry:
+  title: MintVID
+  path: Programs/MintVID/MintVID
+  menu: Apps/Tools
+  wb_launch: true

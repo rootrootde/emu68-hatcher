@@ -1,0 +1,30 @@
+name: dosbox_aga
+friendly_name: DOSBox AGA
+group: Games
+description: 'DOS emulator on an AGA screen (68060 or Emu68, PAL)'
+upstream_version: '0.74-3.26'
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+default: false
+requires:
+- ahi
+download:
+  source: aminet
+  path: misc/emu/DOSBox_AGA.lha
+  hash: c471e53720bf278b8aa19ff57bb8b0f3
+  filename: DOSBox_AGA.lha
+install:
+- from: DOSBox.info
+  to: Programs/
+  rename: DOSBox_AGA.info
+- from: DOSBox/*
+  to: Programs/DOSBox_AGA/
+menu_entry:
+  title: DOSBox AGA
+  path: Programs/DOSBox_AGA/DOSBox
+  menu: Apps/Games
+  wb_launch: true

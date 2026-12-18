@@ -1,0 +1,41 @@
+name: markdown_dt
+friendly_name: markdown.datatype
+group: Datatypes
+description: 'Markdown documents in MultiView, with TrueType text and colour emoji (editor: Prefs/MarkdownPrefs)'
+upstream_version: '1.3.1'
+versions:
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+default: false
+# MarkdownPrefs is a MUI program
+requires:
+- mui
+download:
+  source: aminet
+  path: util/dtype/markdown_dt.lha
+  hash: 4766be31e6d72e74b226cc9f51d59f74
+  filename: markdown_dt.lha
+install:
+- from: markdown_dt/Classes/DataTypes/markdown.datatype
+  to: Classes/DataTypes/
+- from: markdown_dt/Devs/DataTypes/*
+  to: Devs/DataTypes/
+- from: markdown_dt/Prefs/Env-Archive/Sys/def_markdown.info
+  to: Prefs/Env-Archive/Sys/
+- from: markdown_dt/Prefs/MarkdownPrefs
+  to: Prefs/
+- from: markdown_dt/Prefs/MarkdownPrefs.info
+  to: Prefs/
+# freetype2.library is the same file aatext installs; the .060 builds need a real 68060
+- from: markdown_dt/Libs/freetype2.library
+  to: Libs/
+- from: markdown_dt/Libs/harfbuzz.library
+  to: Libs/
+- from: markdown_dt/Fonts/_ttf/*.ttf
+  to: Fonts/_ttf/
+menu_entries:
+- title: Markdown
+  path: Prefs/MarkdownPrefs
+  menu: System/Prefs
+  wb_launch: true

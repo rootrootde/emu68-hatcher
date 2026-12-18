@@ -1,0 +1,38 @@
+name: bebbossh
+friendly_name: BebboSSH
+group: Internet
+description: 'ssh, scp and sshd for the shell (C:bebbossh)'
+upstream_version: '1.53'
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+default: false
+download:
+  source: aminet
+  path: comm/net/bebbossh.lha
+  hash: 7be6dc8205829df4fbb86da5419c8b73
+  filename: bebbossh.lha
+install:
+- from: bebbossh/bebbossh
+  to: C/
+- from: bebbossh/bebbossh.info
+  to: C/
+- from: bebbossh/bebbosshd
+  to: C/
+- from: bebbossh/bebboscp
+  to: C/
+- from: bebbossh/bebbosshkeygen
+  to: C/
+- from: bebbossh/bebborand
+  to: C/
+# Emu68 is a 68040, the installer's pick for it is the 040 library
+- from: bebbossh/libbebbocrypt.library040
+  to: Libs/
+  rename: libbebbocrypt.library
+- from: bebbossh/bebbossh.readme
+  to: Locale/Help/BebboSSH/
+- from: bebbossh/COPYING
+  to: Locale/Help/BebboSSH/

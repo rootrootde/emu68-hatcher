@@ -1,0 +1,35 @@
+name: defbrowser
+friendly_name: DefBrowser
+group: Internet
+description: 'chooses the default web browser for links and HTML files (editor: Prefs/DefBrowser)'
+upstream_version: '1.5'
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+default: false
+requires:
+- mui
+- openurl
+download:
+  source: aminet
+  path: comm/www/DefBrowser.lha
+  hash: b661d4815adf686d5a163503de68abda
+  filename: DefBrowser.lha
+install:
+- from: DefBrowser/DefBrowser
+  to: Prefs/
+- from: DefBrowser/DefBrowser.info
+  to: Prefs/
+# HTML icons and the MIME type point at C:OpenBrowser
+- from: DefBrowser/C/OpenBrowser
+  to: C/
+- from: DefBrowser/Catalogs/*
+  to: Locale/Catalogs/
+menu_entries:
+- title: DefBrowser
+  path: Prefs/DefBrowser
+  menu: System/Prefs
+  wb_launch: true

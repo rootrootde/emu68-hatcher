@@ -1,0 +1,53 @@
+name: plumage
+friendly_name: Plumage
+group: Appearance
+description: 'gradient and texture window frames for an RTG Workbench, successor of Birdie (editor: Programs/Plumage/PlumagePrefs)'
+upstream_version: '0.52'
+# the archive has separate 3.2 and 3.9 builds; this package installs the 3.2 one
+versions:
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+default: false
+download:
+  source: aminet
+  path: util/wb/Plumage_68k_0.52.lha
+  hash: 94f1ac7d3038379477c05118d950da49
+  filename: Plumage_68k_0.52.lha
+install:
+- from: Plumage.info
+  to: Programs/
+- from: Plumage/Program/Os3.2.x/Plumage
+  to: Programs/Plumage/
+- from: Plumage/Program/Os3.2.x/Plumage.info
+  to: Programs/Plumage/
+- from: Plumage/Program/Os3.2.x/PlumagePrefs
+  to: Programs/Plumage/
+- from: Plumage/Program/Os3.2.x/PlumagePrefs.info
+  to: Programs/Plumage/
+- from: Plumage/Plumage.readme
+  to: Programs/Plumage/
+- from: Plumage/Plumage.readme.info
+  to: Programs/Plumage/
+- from: Plumage/Texture.info
+  to: Programs/Plumage/
+- from: Plumage/Texture
+  to: Programs/Plumage/
+# PlumagePrefs lists its ready-made presets from ENVARC:Plumage/Preset
+- from: Plumage/Preset
+  to: Prefs/Env-Archive/Plumage/
+# no rule for espanol: its LOCALE drawer name español is not ASCII
+- from: Plumage/Catalogs/deutsch/Plumage.catalog
+  to: Locale/Catalogs/deutsch/
+- from: Plumage/Catalogs/italiano/Plumage.catalog
+  to: Locale/Catalogs/italiano/
+# the shipped icon carries DONOTWAIT
+- from: Plumage/Program/Os3.2.x/Plumage
+  to: WBStartup/
+- from: Plumage/Program/Os3.2.x/Plumage.info
+  to: WBStartup/
+menu_entries:
+- title: Plumage
+  path: Programs/Plumage/PlumagePrefs
+  menu: System/Prefs
+  wb_launch: true
