@@ -67,6 +67,7 @@ iconlib
 identify
 igame
 installer
+itidy
 janoeditor
 lha
 lumiftp
