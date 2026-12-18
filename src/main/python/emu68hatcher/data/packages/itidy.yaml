@@ -1,0 +1,27 @@
+name: itidy
+friendly_name: iTidy
+group: Tools
+description: 'tidies icon layouts and drawer windows, creates missing and preview icons'
+upstream_version: '2.0'
+# ReAction GUI, needs 3.2
+versions:
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+default: false
+download:
+  source: aminet
+  path: util/wb/iTidy2.lha
+  hash: 594b8b184dd96c089c434dfe01860784
+  filename: iTidy2.lha
+# the program reads its preview templates from PROGDIR:Icons/
+install:
+- from: iTidy2.info
+  to: Programs/
+- from: iTidy2
+  to: Programs/
+menu_entry:
+  title: iTidy
+  path: Programs/iTidy2/iTidy2
+  menu: Apps/Tools
+  wb_launch: true
