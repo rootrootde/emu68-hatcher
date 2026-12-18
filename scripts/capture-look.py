@@ -25,16 +25,13 @@ def _volume(data: bytes) -> bytes:
     return out
 
 
-def _birdie(data: bytes) -> bytes:
-    """Make the relative Birdie preset paths absolute."""
-    text, count = re.subn(
-        r'"presets/birdie/([^"]*)"',
-        r'"SYS:Prefs/Presets/Birdie/\1"',
-        data.decode("iso-8859-1"),
-        flags=re.IGNORECASE,
+def _plumage(data: bytes) -> bytes:
+    """Point the texture paths at SYS:."""
+    out, count = re.subn(
+        rb"^([AI]\.IMAGE=)" + VOLUMES, rb"\1SYS:", data, flags=re.IGNORECASE | re.MULTILINE
     )
-    assert count, "no Birdie preset path to rewrite"
-    return text.encode("iso-8859-1")
+    assert count, "no texture path to rewrite"
+    return out
 
 
 ENV = "Prefs/Env-Archive/"
@@ -42,16 +39,13 @@ SYS_PREFS = (
     "ASL.prefs Font.prefs IControl.prefs Palette.prefs Pointer.prefs Reaction.prefs "
     "WBPattern.prefs Workbench.prefs fullpalette.prefs gui.prefs"
 ).split()
-BIRDIE = (
-    "BlackChrome_Active.png BlackChrome_Inactive.png BlackChrome_Active_blur.png "
-    "birdie.png birdie_stripes.png"
-).split()
+PLUMAGE = "BlackChrome_Active_blur.png BlackChrome_Inactive.png".split()
 
 # (path relative to SYS:, transform); a directory is taken without its .info files
 ALLOWLIST = (
     (ENV + "AAText.prefs", None),
-    (ENV + "Birdie.prefs", _birdie),
     (ENV + "MagicMenu.prefs", None),
+    (ENV + "Plumage.prefs", _plumage),
     (ENV + "titleshadow.prefs", None),
     (ENV + "MCP2/MCP.config", None),
     (ENV + "mui/«Global».prefs", None),
@@ -59,7 +53,7 @@ ALLOWLIST = (
     ("Prefs/Presets/VisualPrefs/BlackChrome", None),
     # the preset's own copy holds a Work: path as well
     ("Prefs/Presets/VisualPrefs/BlackChrome/gui.prefs", _volume),
-    *(("Prefs/Presets/Birdie/" + name, None) for name in BIRDIE),
+    *(("Prefs/Presets/Plumage/" + name, None) for name in PLUMAGE),
     ("Prefs/Presets/Pointers/black_chrome", None),
     ("Programs/MUI/Presets/AmigaOS3.prefs", None),
 )

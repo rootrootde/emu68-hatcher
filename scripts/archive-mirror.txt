@@ -25,8 +25,6 @@ asynergyc
 avalanche
 bebboget
 bebbossh
-birdie
-birdie_prefs
 boingbag_os39_bb1
 boingbag_os39_bb2
 ce
