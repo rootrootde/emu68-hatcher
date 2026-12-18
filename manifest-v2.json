@@ -9961,6 +9961,69 @@
               "3.9"
             ]
           },
+          "itidy": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "tidies icon layouts and drawer windows, creates missing and preview icons",
+            "download": {
+              "check_latest_release": true,
+              "filename": "iTidy2.lha",
+              "hash": "594b8b184dd96c089c434dfe01860784",
+              "path": "util/wb/iTidy2.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "iTidy",
+            "group": "Tools",
+            "install": [
+              {
+                "from": "iTidy2.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/",
+                "xor": null
+              },
+              {
+                "from": "iTidy2",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [],
+            "menu_entry": {
+              "menu": "Apps/Tools",
+              "path": "Programs/iTidy2/iTidy2",
+              "selected_icons": false,
+              "title": "iTidy",
+              "wb_launch": true
+            },
+            "name": "itidy",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "2.0",
+            "versions": [
+              "3.2",
+              "3.2.2.1",
+              "3.2.3"
+            ]
+          },
           "janoeditor": {
             "archive_package": null,
             "bundle": null,
@@ -18624,8 +18687,8 @@
             ]
           }
         },
-        "revision": 9,
-        "source_commit": "ccfb4a02d94df0eeda4de7f0265a8d5b22c68e3a"
+        "revision": 10,
+        "source_commit": "7e3bdbb790e280d3a5385fd3ce5624eef8818a44"
       }
     ],
     "hatcher": {
@@ -18670,12 +18733,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
       "version": "1.6.0"
     },
-    "revision": 1797572260,
+    "revision": 1797589298,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "vy1CdRTS3WbWZ2Bu5gC0bIwfHTEKFouIm2/H3kTmvaUXcXkQcpJ4fo8znIq7ZGcZZtJG0V++7W1yTPLsLrUCAg=="
+    "value": "fUbHpPm5DqgWk6qHoi5temowYW27LFsPVThlh51HjMFW1Vt9MyAbxaHJ7R5IzqGVzByEQ9QLESOqOz3Kkho7Bg=="
   }
 }
