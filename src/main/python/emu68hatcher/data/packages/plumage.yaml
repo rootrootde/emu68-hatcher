@@ -9,10 +9,11 @@ versions:
 - 3.2.2.1
 - 3.2.3
 default: false
-# Birdie Prefs needs Birdie, so it is excluded too
+# Birdie Prefs and Hatcher Look need Birdie, so they are excluded too
 conflicts:
 - birdie
 - birdie_prefs
+- hatcher_look
 download:
   source: aminet
   path: util/wb/Plumage_68k_0.52.lha
