@@ -4757,6 +4757,125 @@
               "3.9"
             ]
           },
+          "amigram": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "Telegram client",
+            "download": {
+              "check_latest_release": true,
+              "filename": "Amigram.lha",
+              "hash": "96d795c2d84df9d017060982b636beac",
+              "path": "comm/tcp/Amigram.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "Amigram",
+            "group": "Internet",
+            "install": [
+              {
+                "from": "Amigram.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/",
+                "xor": null
+              },
+              {
+                "from": "Amigram/Amigram",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Amigram/",
+                "xor": null
+              },
+              {
+                "from": "Amigram/Amigram.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Amigram/",
+                "xor": null
+              },
+              {
+                "from": "Amigram/Catalogs",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Amigram/",
+                "xor": null
+              },
+              {
+                "from": "Amigram/Skins",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Amigram/",
+                "xor": null
+              },
+              {
+                "from": "Amigram/sounds",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Amigram/",
+                "xor": null
+              },
+              {
+                "from": "Amigram/*.txt",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Amigram/",
+                "xor": null
+              },
+              {
+                "from": "Amigram/LICENSE",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Amigram/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [],
+            "menu_entry": {
+              "menu": "Apps/Internet",
+              "path": "Programs/Amigram/Amigram",
+              "selected_icons": false,
+              "title": "Amigram",
+              "wb_launch": true
+            },
+            "name": "amigram",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "0.9",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
           "amimail": {
             "archive_package": null,
             "bundle": null,
@@ -5386,28 +5505,37 @@
               "3.2.3"
             ]
           },
-          "birdie": {
+          "bebboget": {
             "archive_package": null,
             "bundle": null,
             "conflicts": [],
             "default": false,
-            "description": "patterned window title bars; with VisualPrefs turn off its border optimisation",
+            "description": "command line https downloader (C:bebboget)",
             "download": {
               "check_latest_release": true,
-              "filename": "birdie2000.lha",
-              "hash": "55f7e8359ab86b6b5060175ead02141d",
-              "path": "util/wb/birdie2000.lha",
+              "filename": "bebboget.lha",
+              "hash": "51eb16d898e5ec20999ae4ff4e10247b",
+              "path": "comm/net/bebboget.lha",
               "repo": null,
               "source": "aminet",
               "tag": null,
               "url": null
             },
             "emu68_versions": null,
-            "friendly_name": "Birdie",
-            "group": "Appearance",
+            "friendly_name": "BebboGet",
+            "group": "Internet",
             "install": [
               {
-                "from": "Birdie",
+                "from": "bebboget/bebboget040",
+                "patch": [],
+                "recursive": false,
+                "rename": "bebboget",
+                "stack": null,
+                "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "bebboget/installcerts",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -5416,157 +5544,183 @@
                 "xor": null
               },
               {
-                "from": "Patterns/*",
+                "from": "bebboget/bebborand",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
                 "stack": null,
-                "to": "Prefs/Presets/Birdie/",
+                "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "bebboget/bebboget.readme",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Help/BebboGet/",
+                "xor": null
+              },
+              {
+                "from": "bebboget/COPYING",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Help/BebboGet/",
+                "xor": null
+              },
+              {
+                "from": "bebboget/LICENSE",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Help/BebboGet/",
                 "xor": null
               }
             ],
             "mandatory": false,
             "menu_entries": [],
             "menu_entry": null,
-            "name": "birdie",
-            "provides": [],
-            "purchase_url": null,
-            "relocate": [],
-            "requires": [
-              "akdatatypes_jfif",
-              "birdie_config"
-            ],
-            "scripts": [
-              {
-                "after": null,
-                "before": null,
-                "content": "Run >NIL: C:Birdie ? <ENV:Birdie.prefs\n",
-                "name": "Birdie",
-                "target": "S/User-Startup",
-                "when_user_archive": null
-              }
-            ],
-            "self_update": false,
-            "updater": null,
-            "upstream_version": "2000",
-            "versions": []
-          },
-          "birdie_config": {
-            "archive_package": null,
-            "bundle": null,
-            "conflicts": [],
-            "default": false,
-            "description": "default Birdie.prefs: the first sample pattern",
-            "download": {
-              "check_latest_release": true,
-              "filename": "birdie_config.zip",
-              "hash": "80635c898430af6d7d8250502ee5375f",
-              "path": null,
-              "repo": null,
-              "source": "local",
-              "tag": null,
-              "url": null
-            },
-            "emu68_versions": null,
-            "friendly_name": "Birdie Config",
-            "group": "System",
-            "install": [
-              {
-                "from": "System/Prefs/Env-Archive/Birdie.prefs",
-                "patch": [],
-                "recursive": false,
-                "rename": null,
-                "stack": null,
-                "to": "Prefs/Env-Archive/",
-                "xor": null
-              }
-            ],
-            "mandatory": false,
-            "menu_entries": [],
-            "menu_entry": null,
-            "name": "birdie_config",
+            "name": "bebboget",
             "provides": [],
             "purchase_url": null,
             "relocate": [],
             "requires": [],
             "scripts": [],
             "self_update": false,
-            "updater": "unlisted",
-            "upstream_version": null,
-            "versions": []
+            "updater": null,
+            "upstream_version": "1.16",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
           },
-          "birdie_prefs": {
+          "bebbossh": {
             "archive_package": null,
             "bundle": null,
             "conflicts": [],
             "default": false,
-            "description": "MUI editor for the Birdie settings (editor: Prefs/BirdiePrefs)",
+            "description": "ssh, scp and sshd for the shell (C:bebbossh)",
             "download": {
               "check_latest_release": true,
-              "filename": "bprefs.lha",
-              "hash": "73a83ba5ac9cbfdad9a4b081ca49e81d",
-              "path": "util/misc/bprefs.lha",
+              "filename": "bebbossh.lha",
+              "hash": "7be6dc8205829df4fbb86da5419c8b73",
+              "path": "comm/net/bebbossh.lha",
               "repo": null,
               "source": "aminet",
               "tag": null,
               "url": null
             },
             "emu68_versions": null,
-            "friendly_name": "Birdie Prefs",
-            "group": "Appearance",
+            "friendly_name": "BebboSSH",
+            "group": "Internet",
             "install": [
               {
-                "from": "Birdie Prefs",
-                "patch": [],
-                "recursive": false,
-                "rename": "BirdiePrefs",
-                "stack": null,
-                "to": "Prefs/",
-                "xor": null
-              },
-              {
-                "from": "Birdie Prefs.info",
-                "patch": [],
-                "recursive": false,
-                "rename": "BirdiePrefs.info",
-                "stack": null,
-                "to": "Prefs/",
-                "xor": null
-              },
-              {
-                "from": "bprefs",
+                "from": "bebbossh/bebbossh",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
                 "stack": null,
-                "to": "Prefs/",
+                "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "bebbossh/bebbossh.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "bebbossh/bebbosshd",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "bebbossh/bebboscp",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "bebbossh/bebbosshkeygen",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "bebbossh/bebborand",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "bebbossh/libbebbocrypt.library040",
+                "patch": [],
+                "recursive": false,
+                "rename": "libbebbocrypt.library",
+                "stack": null,
+                "to": "Libs/",
+                "xor": null
+              },
+              {
+                "from": "bebbossh/bebbossh.readme",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Help/BebboSSH/",
+                "xor": null
+              },
+              {
+                "from": "bebbossh/COPYING",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Help/BebboSSH/",
                 "xor": null
               }
             ],
             "mandatory": false,
-            "menu_entries": [
-              {
-                "menu": "System/Prefs",
-                "path": "Prefs/bprefs",
-                "selected_icons": false,
-                "title": "Birdie",
-                "wb_launch": false
-              }
-            ],
+            "menu_entries": [],
             "menu_entry": null,
-            "name": "birdie_prefs",
+            "name": "bebbossh",
             "provides": [],
             "purchase_url": null,
             "relocate": [],
-            "requires": [
-              "birdie",
-              "mui"
-            ],
+            "requires": [],
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "1.31",
-            "versions": []
+            "upstream_version": "1.53",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
           },
           "boingbag_os39_bb1": {
             "archive_package": null,
@@ -6239,6 +6393,94 @@
               "3.9"
             ]
           },
+          "defbrowser": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "chooses the default web browser for links and HTML files (editor: Prefs/DefBrowser)",
+            "download": {
+              "check_latest_release": true,
+              "filename": "DefBrowser.lha",
+              "hash": "b661d4815adf686d5a163503de68abda",
+              "path": "comm/www/DefBrowser.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "DefBrowser",
+            "group": "Internet",
+            "install": [
+              {
+                "from": "DefBrowser/DefBrowser",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/",
+                "xor": null
+              },
+              {
+                "from": "DefBrowser/DefBrowser.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/",
+                "xor": null
+              },
+              {
+                "from": "DefBrowser/C/OpenBrowser",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "DefBrowser/Catalogs/*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Catalogs/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/DefBrowser",
+                "selected_icons": false,
+                "title": "DefBrowser",
+                "wb_launch": true
+              }
+            ],
+            "menu_entry": null,
+            "name": "defbrowser",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [
+              "mui",
+              "openurl"
+            ],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.5",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
           "diskimage": {
             "archive_package": null,
             "bundle": null,
@@ -6627,6 +6869,362 @@
             "self_update": false,
             "updater": null,
             "upstream_version": "4.16",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
+          "dopus5": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "file manager, next to DirectoryOpus 4",
+            "download": {
+              "check_latest_release": true,
+              "filename": "DOpus5_os3.lha",
+              "hash": "e8cca466ced1718e19bfb23171b7b3e5",
+              "path": "util/dopus/DOpus5_os3.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "Directory Opus 5",
+            "group": "Tools",
+            "install": [
+              {
+                "from": "DOpus5.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/",
+                "xor": null
+              },
+              {
+                "from": "DOpus5",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/",
+                "xor": null
+              },
+              {
+                "from": "Catalogs/*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Catalogs/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [],
+            "menu_entry": {
+              "menu": "Apps/Tools",
+              "path": "Programs/DOpus5/DirectoryOpus",
+              "selected_icons": false,
+              "title": "Directory Opus 5",
+              "wb_launch": true
+            },
+            "name": "dopus5",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [],
+            "scripts": [
+              {
+                "after": null,
+                "before": null,
+                "content": "Assign >NIL: DOpus5: SYS:Programs/DOpus5\nPath >NIL: DOpus5:C ADD\n",
+                "name": "DOpus5",
+                "target": "S/User-Startup",
+                "when_user_archive": null
+              }
+            ],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "5.107",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
+          "dosbox_aga": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "DOS emulator on an AGA screen (68060 or Emu68, PAL)",
+            "download": {
+              "check_latest_release": true,
+              "filename": "DOSBox_AGA.lha",
+              "hash": "c471e53720bf278b8aa19ff57bb8b0f3",
+              "path": "misc/emu/DOSBox_AGA.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "DOSBox AGA",
+            "group": "Games",
+            "install": [
+              {
+                "from": "DOSBox.info",
+                "patch": [],
+                "recursive": false,
+                "rename": "DOSBox_AGA.info",
+                "stack": null,
+                "to": "Programs/",
+                "xor": null
+              },
+              {
+                "from": "DOSBox/*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/DOSBox_AGA/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [],
+            "menu_entry": {
+              "menu": "Apps/Games",
+              "path": "Programs/DOSBox_AGA/DOSBox",
+              "selected_icons": false,
+              "title": "DOSBox AGA",
+              "wb_launch": true
+            },
+            "name": "dosbox_aga",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [
+              "ahi"
+            ],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "0.74-3.26",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
+          "dosbox_rtg": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "DOS emulator on an RTG screen or window (68060 or Emu68)",
+            "download": {
+              "check_latest_release": true,
+              "filename": "DOSBox_RTG.lha",
+              "hash": "7bc85f44503fa36085fb779b1b5f1c98",
+              "path": "misc/emu/DOSBox_RTG.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "DOSBox RTG",
+            "group": "Games",
+            "install": [
+              {
+                "from": "DOSBox.info",
+                "patch": [],
+                "recursive": false,
+                "rename": "DOSBox_RTG.info",
+                "stack": null,
+                "to": "Programs/",
+                "xor": null
+              },
+              {
+                "from": "DOSBox/*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/DOSBox_RTG/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [],
+            "menu_entry": {
+              "menu": "Apps/Games",
+              "path": "Programs/DOSBox_RTG/DOSBox",
+              "selected_icons": false,
+              "title": "DOSBox RTG",
+              "wb_launch": true
+            },
+            "name": "dosbox_rtg",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [
+              "ahi"
+            ],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "0.74-3.26",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
+          "edgesnap": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "snaps windows to screen edges and corners (editor: Prefs/EdgeSnap)",
+            "download": {
+              "check_latest_release": true,
+              "filename": "edgesnap.m68k-amigaos.lha",
+              "hash": "4fab2666fd04b6997d83decd70e09158",
+              "path": "util/cdity/edgesnap.m68k-amigaos.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "EdgeSnap",
+            "group": "Commodities",
+            "install": [
+              {
+                "from": "EdgeSnap/m68k/edgesnap.library",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Libs/",
+                "xor": null
+              },
+              {
+                "from": "EdgeSnap/m68k/EdgeSnap",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "WBStartup/",
+                "xor": null
+              },
+              {
+                "from": "EdgeSnap/m68k/EdgeSnap.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "WBStartup/",
+                "xor": null
+              },
+              {
+                "from": "EdgeSnap/m68k/EdgeSnapPrefs",
+                "patch": [],
+                "recursive": false,
+                "rename": "EdgeSnap",
+                "stack": null,
+                "to": "Prefs/",
+                "xor": null
+              },
+              {
+                "from": "EdgeSnap/m68k/EdgeSnapPrefs.info",
+                "patch": [],
+                "recursive": false,
+                "rename": "EdgeSnap.info",
+                "stack": null,
+                "to": "Prefs/",
+                "xor": null
+              },
+              {
+                "from": "EdgeSnap/Catalogs/deutsch/edgesnap.catalog",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Catalogs/deutsch/",
+                "xor": null
+              },
+              {
+                "from": "EdgeSnap/Catalogs/italiano/edgesnap.catalog",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Catalogs/italiano/",
+                "xor": null
+              },
+              {
+                "from": "EdgeSnap/EdgeSnap.prefs",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/Env-Archive/",
+                "xor": null
+              },
+              {
+                "from": "EdgeSnap/EdgeSnap.guide",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Help/",
+                "xor": null
+              },
+              {
+                "from": "EdgeSnap/EdgeSnap.guide.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Help/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/EdgeSnap",
+                "selected_icons": false,
+                "title": "EdgeSnap",
+                "wb_launch": true
+              }
+            ],
+            "menu_entry": null,
+            "name": "edgesnap",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "0.6",
             "versions": [
               "3.1",
               "3.2",
@@ -9301,28 +9899,37 @@
             "bundle": null,
             "conflicts": [],
             "default": true,
-            "description": "commodore installer utility",
+            "description": "runs amiga install scripts (MUI replacement of the commodore installer)",
             "download": {
               "check_latest_release": true,
-              "filename": "Installer-43_3.lha",
-              "hash": "B22CD3A6A6CBE7D8A44BD7853ABB56E9",
-              "path": "util/misc/Installer-43_3.lha",
+              "filename": "InstallerLG.m68k-amiga.lha",
+              "hash": "5561eebc8d4af710a89b4050d51983fa",
+              "path": "util/sys/InstallerLG.m68k-amiga.lha",
               "repo": null,
               "source": "aminet",
               "tag": null,
               "url": null
             },
             "emu68_versions": null,
-            "friendly_name": "Installer",
+            "friendly_name": "InstallerLG",
             "group": "System Tools",
             "install": [
               {
-                "from": "Installer43_3/Installer",
+                "from": "Installer",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
                 "stack": null,
                 "to": "C/",
+                "xor": null
+              },
+              {
+                "from": "Catalogs/*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Catalogs/",
                 "xor": null
               }
             ],
@@ -9333,11 +9940,13 @@
             "provides": [],
             "purchase_url": null,
             "relocate": [],
-            "requires": [],
+            "requires": [
+              "mui"
+            ],
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "43.3",
+            "upstream_version": "1.0.7",
             "versions": [
               "3.1",
               "3.2",
@@ -10153,6 +10762,127 @@
               "3.9"
             ]
           },
+          "markdown_dt": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "Markdown documents in MultiView, with TrueType text and colour emoji (editor: Prefs/MarkdownPrefs)",
+            "download": {
+              "check_latest_release": true,
+              "filename": "markdown_dt.lha",
+              "hash": "4766be31e6d72e74b226cc9f51d59f74",
+              "path": "util/dtype/markdown_dt.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "markdown.datatype",
+            "group": "Datatypes",
+            "install": [
+              {
+                "from": "markdown_dt/Classes/DataTypes/markdown.datatype",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Classes/DataTypes/",
+                "xor": null
+              },
+              {
+                "from": "markdown_dt/Devs/DataTypes/*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Devs/DataTypes/",
+                "xor": null
+              },
+              {
+                "from": "markdown_dt/Prefs/Env-Archive/Sys/def_markdown.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/Env-Archive/Sys/",
+                "xor": null
+              },
+              {
+                "from": "markdown_dt/Prefs/MarkdownPrefs",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/",
+                "xor": null
+              },
+              {
+                "from": "markdown_dt/Prefs/MarkdownPrefs.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/",
+                "xor": null
+              },
+              {
+                "from": "markdown_dt/Libs/freetype2.library",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Libs/",
+                "xor": null
+              },
+              {
+                "from": "markdown_dt/Libs/harfbuzz.library",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Libs/",
+                "xor": null
+              },
+              {
+                "from": "markdown_dt/Fonts/_ttf/*.ttf",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Fonts/_ttf/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Prefs/MarkdownPrefs",
+                "selected_icons": false,
+                "title": "Markdown",
+                "wb_launch": true
+              }
+            ],
+            "menu_entry": null,
+            "name": "markdown_dt",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [
+              "mui"
+            ],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.3.1",
+            "versions": [
+              "3.2",
+              "3.2.2.1",
+              "3.2.3"
+            ]
+          },
           "mcc_betterstring": {
             "archive_package": null,
             "bundle": null,
@@ -10847,6 +11577,81 @@
             "upstream_version": null,
             "versions": [
               "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
+          "mintvid": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "video player for files, streams, IPTV and YouTube, with the PiStorm VideoCore player",
+            "download": {
+              "check_latest_release": true,
+              "filename": "MintVID.lha",
+              "hash": "034837f9f950978b43ccbf8c6dc9140d",
+              "path": "gfx/show/MintVID.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "MintVID",
+            "group": "Tools",
+            "install": [
+              {
+                "from": "MintVID040.info",
+                "patch": [],
+                "recursive": false,
+                "rename": "MintVID.info",
+                "stack": null,
+                "to": "Programs/",
+                "xor": null
+              },
+              {
+                "from": "MintVID040/*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/MintVID/",
+                "xor": null
+              },
+              {
+                "from": "PiStorm/Libs/berryvp.library",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Libs/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [],
+            "menu_entry": {
+              "menu": "Apps/Tools",
+              "path": "Programs/MintVID/MintVID",
+              "selected_icons": false,
+              "title": "MintVID",
+              "wb_launch": true
+            },
+            "name": "mintvid",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [
+              "amissl"
+            ],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.5.0",
+            "versions": [
               "3.2",
               "3.2.2.1",
               "3.2.3",
@@ -12702,6 +13507,179 @@
               "3.2.2.1",
               "3.2.3",
               "3.9"
+            ]
+          },
+          "plumage": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "gradient and texture window frames for an RTG Workbench, successor of Birdie (editor: Programs/Plumage/PlumagePrefs)",
+            "download": {
+              "check_latest_release": true,
+              "filename": "Plumage_68k_0.52.lha",
+              "hash": "94f1ac7d3038379477c05118d950da49",
+              "path": "util/wb/Plumage_68k_0.52.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "Plumage",
+            "group": "Appearance",
+            "install": [
+              {
+                "from": "Plumage.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Program/Os3.2.x/Plumage",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Plumage/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Program/Os3.2.x/Plumage.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Plumage/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Program/Os3.2.x/PlumagePrefs",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Plumage/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Program/Os3.2.x/PlumagePrefs.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Plumage/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Plumage.readme",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Plumage/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Plumage.readme.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Plumage/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Texture.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Plumage/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Texture",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Plumage/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Preset",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/Env-Archive/Plumage/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Catalogs/deutsch/Plumage.catalog",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Catalogs/deutsch/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Catalogs/italiano/Plumage.catalog",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Locale/Catalogs/italiano/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Program/Os3.2.x/Plumage",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "WBStartup/",
+                "xor": null
+              },
+              {
+                "from": "Plumage/Program/Os3.2.x/Plumage.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "WBStartup/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [
+              {
+                "menu": "System/Prefs",
+                "path": "Programs/Plumage/PlumagePrefs",
+                "selected_icons": false,
+                "title": "Plumage",
+                "wb_launch": true
+              }
+            ],
+            "menu_entry": null,
+            "name": "plumage",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "0.52",
+            "versions": [
+              "3.2",
+              "3.2.2.1",
+              "3.2.3"
             ]
           },
           "poseidon": {
@@ -14636,6 +15614,89 @@
             "self_update": false,
             "updater": null,
             "upstream_version": "2.9",
+            "versions": [
+              "3.1",
+              "3.2",
+              "3.2.2.1",
+              "3.2.3",
+              "3.9"
+            ]
+          },
+          "stonebench": {
+            "archive_package": null,
+            "bundle": null,
+            "conflicts": [],
+            "default": false,
+            "description": "benchmark with online ranking and QR code upload",
+            "download": {
+              "check_latest_release": true,
+              "filename": "StoneBench.lha",
+              "hash": "379ad65b43c26d9d6d09212d81421d15",
+              "path": "util/moni/StoneBench.lha",
+              "repo": null,
+              "source": "aminet",
+              "tag": null,
+              "url": null
+            },
+            "emu68_versions": null,
+            "friendly_name": "StoneBench",
+            "group": "System Tools",
+            "install": [
+              {
+                "from": "StoneBench.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/",
+                "xor": null
+              },
+              {
+                "from": "StoneBench/StoneBench.exe",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/StoneBench/",
+                "xor": null
+              },
+              {
+                "from": "StoneBench/StoneBench.exe.info",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/StoneBench/",
+                "xor": null
+              },
+              {
+                "from": "StoneBench/StoneBench.readme",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/StoneBench/",
+                "xor": null
+              }
+            ],
+            "mandatory": false,
+            "menu_entries": [],
+            "menu_entry": {
+              "menu": "System",
+              "path": "Programs/StoneBench/StoneBench.exe",
+              "selected_icons": false,
+              "title": "StoneBench",
+              "wb_launch": true
+            },
+            "name": "stonebench",
+            "provides": [],
+            "purchase_url": null,
+            "relocate": [],
+            "requires": [],
+            "scripts": [],
+            "self_update": false,
+            "updater": null,
+            "upstream_version": "1.96",
             "versions": [
               "3.1",
               "3.2",
@@ -17557,8 +18618,8 @@
             ]
           }
         },
-        "revision": 5,
-        "source_commit": "34c38aea6c793c61b64320c72709cf66486cf640"
+        "revision": 6,
+        "source_commit": "490e1f18bac4115a68e6857cf74497e5247fa543"
       }
     ],
     "hatcher": {
@@ -17603,12 +18664,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
       "version": "1.6.0"
     },
-    "revision": 1797462423,
+    "revision": 1797557715,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "1NjXJ9gdtNspNHo2N9qG7jMhUK0DALL3Om+eczyBmTmwjBQHXSPuwZIy+zXmuO06Gn8uhbWCB2FeBQ35NsHVBg=="
+    "value": "6ryR5Wjn/6ZyztxYsmDxu79gDbItq4LRkdLLJVEfsxjFc93K3p8XipRlRrkh67jcPZfxLgGHnQ2gpXedu/16CA=="
   }
 }
