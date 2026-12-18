@@ -1,7 +1,7 @@
 name: plumage
 friendly_name: Plumage
 group: Appearance
-description: 'gradient and texture window frames for an RTG Workbench, successor of Birdie (editor: Programs/Plumage/PlumagePrefs)'
+description: 'gradient and texture window frames for an RTG Workbench, successor of Birdie (editor: Prefs/PlumagePrefs)'
 upstream_version: '0.52'
 # the archive has separate 3.2 and 3.9 builds; this package installs the 3.2 one
 versions:
@@ -22,9 +22,9 @@ install:
 - from: Plumage/Program/Os3.2.x/Plumage.info
   to: Programs/Plumage/
 - from: Plumage/Program/Os3.2.x/PlumagePrefs
-  to: Programs/Plumage/
+  to: Prefs/
 - from: Plumage/Program/Os3.2.x/PlumagePrefs.info
-  to: Programs/Plumage/
+  to: Prefs/
 - from: Plumage/Plumage.readme
   to: Programs/Plumage/
 - from: Plumage/Plumage.readme.info
@@ -48,6 +48,6 @@ install:
   to: WBStartup/
 menu_entries:
 - title: Plumage
-  path: Programs/Plumage/PlumagePrefs
+  path: Prefs/PlumagePrefs
   menu: System/Prefs
   wb_launch: true
