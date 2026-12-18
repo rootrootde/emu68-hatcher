@@ -4641,7 +4641,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "AmiFire.lha",
-              "hash": "1BF14912A8E0B8646D0D3C8A30C50B05",
+              "hash": "4B0492DDCCE71A78CBE7DE0015E013E6",
               "path": "comm/www/AmiFire.lha",
               "repo": null,
               "source": "aminet",
@@ -4681,7 +4681,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "0.9.574",
+            "upstream_version": "0.9.585",
             "versions": [
               "3.1",
               "3.2",
@@ -18687,8 +18687,8 @@
             ]
           }
         },
-        "revision": 10,
-        "source_commit": "7e3bdbb790e280d3a5385fd3ce5624eef8818a44"
+        "revision": 11,
+        "source_commit": "a52c42b9ea338af00b3b4b333cbc464f28420879"
       }
     ],
     "hatcher": {
@@ -18733,12 +18733,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
       "version": "1.6.0"
     },
-    "revision": 1797589298,
+    "revision": 1797589517,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "fUbHpPm5DqgWk6qHoi5temowYW27LFsPVThlh51HjMFW1Vt9MyAbxaHJ7R5IzqGVzByEQ9QLESOqOz3Kkho7Bg=="
+    "value": "AHg9Y6RO3rM1Msdjg3DvHN3gDrRjAbJfoxm0F+cWUTe4SShoZ0GuBjiqydYaM9iG6J+KPzjv54BamGMpp+VDAA=="
   }
 }
