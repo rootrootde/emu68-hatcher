@@ -2,7 +2,7 @@ name: amifire
 friendly_name: AmiFire
 group: Internet
 description: 'web browser'
-upstream_version: '0.9.574'
+upstream_version: '0.9.585'
 versions:
 - '3.1'
 - '3.2'
@@ -16,7 +16,7 @@ requires:
 download:
   source: aminet
   path: comm/www/AmiFire.lha
-  hash: 1BF14912A8E0B8646D0D3C8A30C50B05
+  hash: 4B0492DDCCE71A78CBE7DE0015E013E6
   filename: AmiFire.lha
 install:
 # checks for updates at start; can be turned off in the program
