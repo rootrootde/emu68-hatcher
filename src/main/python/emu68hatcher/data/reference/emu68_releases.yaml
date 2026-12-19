@@ -141,6 +141,34 @@ releases:
     components:
       - pistorm5_drivers
 
+  - id: pistorm5-0.2.4-beta
+    name: PiStorm5
+    repository: captain-amygdala/Pistorm32lite-bcm2712-betatest
+    version: "0.2.4-beta"
+    tag: v0.2.4-beta
+    channel: fork
+    compat: pistorm5
+    dialect: pistorm5
+    sfs: false
+    for:
+      pi: ["5"]
+      text: PiStorm32-lite with Raspberry Pi 5 or CM5
+    config:
+      own: true
+    assets:
+      - role: emu68_boot
+        kind: zip
+        filename: Pistorm32lite-BCM2712-v0.2.4-beta-sd_card.zip
+        url: https://github.com/captain-amygdala/Pistorm32lite-bcm2712-betatest/releases/download/v0.2.4-beta/Pistorm32lite-BCM2712-v0.2.4-beta-sd_card.zip
+        size: 1202262
+        sha256: 076921d41c05502cefe65d0e54b2b6b259b4f103748a274741ae034fac8c4319
+    kernels:
+      modern: Emu68-pistorm5.gz
+      classic: Emu68-pistorm5.gz
+      pistorm16: Emu68-pistorm5.gz
+    components:
+      - pistorm5_drivers
+
 variants:
   - id: rgb2rtg-0.81
     name: RGB2RTG
