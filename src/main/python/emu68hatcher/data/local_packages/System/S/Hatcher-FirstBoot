@@ -119,7 +119,12 @@ IF $HATCHERFIRSTBOOT EQ "TRUE"
    IF $System EQ "UAE"
       C:Reboot
    ELSE
-      C:EMU68INFO HARDRESET
+      ; EMU68INFO HARDRESET does not restart a Pi 5; its card has C:Pi5Diag
+      IF EXISTS C:Pi5Diag
+         C:Reboot
+      ELSE
+         C:EMU68INFO HARDRESET
+      ENDIF
    ENDIF
 ENDIF
 

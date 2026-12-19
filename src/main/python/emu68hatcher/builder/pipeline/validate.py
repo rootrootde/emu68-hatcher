@@ -71,6 +71,11 @@ def stage_validate(workflow: BuildWorkflow, _previous=None) -> ValidatedInputs:
             "for VideoCore5 under Picasso96 3.x, so the screen would stay black. Clear the "
             "Picasso96 archive under Appearance to use the free Picasso96."
         )
+    if workflow.config.emu68_version == Emu68Version.PISTORM5:
+        # an HDMI mode the package cannot force stops here, not at configure
+        from emu68hatcher.builder.pipeline.configure_boot import vc5_hdmi_overlay
+
+        vc5_hdmi_overlay(workflow.config.display)
     if roadshow_path:
         workflow.logger.info(f"Roadshow archive accepted ({roadshow_kind}): {roadshow_path}")
     if picasso96_path:

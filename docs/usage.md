@@ -30,9 +30,11 @@ settings**.
 **Raspberry Pi 5 and CM5 (experimental):** the release **PiStorm5** builds a
 card for a PiStorm32-lite with a Raspberry Pi 5 or CM5 from the PiStorm5 beta
 package. The card boots only on a Pi 5 or CM5, and the bootloader EEPROM must
-be from 2025-01 or newer. **config.txt** and **cmdline.txt** come unchanged
-from the package, so the hardware and advanced settings are hidden for this
-release. Limits for now:
+be from 2025-01 or newer. **config.txt** and **cmdline.txt** come from the
+package, so the hardware and advanced settings are hidden for this release.
+Only the HDMI mode under **Display** is added to **config.txt**; with
+**Automatic** the monitor decides, and a monitor that does not report itself
+at power-on then stays dark. Limits for now:
 
 - Only the free Picasso96 works; a full Picasso96 archive stops the build.
 - WiFi starts at boot from **S:wpa_supplicant.conf**, which the build writes

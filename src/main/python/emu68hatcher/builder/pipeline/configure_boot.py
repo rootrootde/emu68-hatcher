@@ -11,11 +11,32 @@ from emu68hatcher.builder.staging.scripts.generator import generate_boot_partiti
 from emu68hatcher.builder.state import CreatedImage
 from emu68hatcher.config.constants import USB_STACKS
 from emu68hatcher.config.defaults import EMU68_BOOT_PARTITION_NAME
+from emu68hatcher.config.display_models import DisplayConfig
+from emu68hatcher.config.schema import Emu68Version
 from emu68hatcher.data.emu68_releases import card_release
 from emu68hatcher.utils.paths import ensure_dir
 
 if TYPE_CHECKING:
     from emu68hatcher.builder.workflow import BuildWorkflow
+
+# HDMI0 sizes the PiStorm5 vc5-hdmi overlay can force, each at 50 and 60 Hz
+_VC5_HDMI_SIZES = frozenset(
+    {
+        (640, 480),
+        (800, 600),
+        (1024, 768),
+        (1280, 720),
+        (1280, 800),
+        (1280, 1024),
+        (1360, 768),
+        (1366, 768),
+        (1440, 900),
+        (1600, 900),
+        (1680, 1050),
+        (1920, 1080),
+        (1920, 1200),
+    }
+)
 
 
 def configure_boot_partition(workflow: BuildWorkflow, image: CreatedImage) -> None:
@@ -39,6 +60,8 @@ def configure_boot_partition(workflow: BuildWorkflow, image: CreatedImage) -> No
         workflow._update_state(progress=60.0)
         workflow._milestone("Generating Emu68 boot config")
         _generate_boot_config(workflow, image, rom_filename)
+    elif workflow.config.emu68_version == Emu68Version.PISTORM5:
+        _force_vc5_hdmi(workflow, emu68_boot_staging)
 
     # marker file so anyone inspecting the SD card knows which tool built it
     _write_hatcher_marker(emu68_boot_staging)
@@ -159,6 +182,45 @@ def _own_config_rom_name(emu68_boot_staging: Path) -> str:
             "ROM. Pick another Emu68 release under Hardware & Emu68."
         )
     return names[0]
+
+
+def vc5_hdmi_overlay(display: DisplayConfig) -> str | None:
+    """config.txt line that forces the HDMI mode on a Pi 5; None for Automatic"""
+    if display.hdmi_mode == "Auto":
+        return None
+    try:
+        if display.hdmi_mode == "Custom":
+            size = (display.custom.width, display.custom.height)
+            refresh = display.custom.framerate
+        else:
+            width, _, rest = display.hdmi_mode.partition("*")
+            height, _, rate = rest.partition("-")
+            size, refresh = (int(width), int(height)), int(rate)
+    except (AttributeError, ValueError):
+        size, refresh = None, 0
+    if size not in _VC5_HDMI_SIZES or refresh not in (50, 60):
+        sizes = ", ".join(f"{w}x{h}" for w, h in sorted(_VC5_HDMI_SIZES))
+        raise BuildError(
+            "PiStorm5 cannot output the HDMI mode chosen under Display. Pick Automatic or "
+            f"one of {sizes} at 50 or 60 Hz."
+        )
+    return f"dtoverlay=vc5-hdmi,width={size[0]},height={size[1]},refresh={refresh}"
+
+
+def _force_vc5_hdmi(workflow: BuildWorkflow, emu68_boot_staging: Path) -> None:
+    """append the HDMI mode of the Display tab to the package's config.txt"""
+    line = vc5_hdmi_overlay(workflow.config.display)
+    if line is None:
+        return
+    if not (emu68_boot_staging / "overlays" / "vc5-hdmi.dtbo").is_file():
+        raise BuildError(
+            "The PiStorm5 boot archive has no overlays/vc5-hdmi.dtbo, so the HDMI mode "
+            "cannot be set. Pick Automatic under Display."
+        )
+    # without this line Emu68 waits for the monitor's hotplug and EDID and may stay dark
+    with (emu68_boot_staging / "config.txt").open("a", encoding="utf-8", newline="\n") as file:
+        file.write(f"\n# HDMI mode set by Emu68 Hatcher\n{line}\n")
+    workflow.logger.info(f"config.txt: {line}")
 
 
 def _generate_boot_config(

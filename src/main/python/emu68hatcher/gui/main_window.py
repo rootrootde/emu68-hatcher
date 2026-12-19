@@ -471,7 +471,8 @@ class MainWindow(QMainWindow):
         release = card_release(self.emu68_tab.get_emu68_version().value)
         if release.config is not None:
             self.boot_preview.set_error(
-                f"{release.name} boots with config.txt and cmdline.txt from its package, unchanged."
+                f"{release.name} boots with config.txt and cmdline.txt from its package. "
+                "Only the HDMI mode under Display is added to config.txt."
             )
             return
         try:

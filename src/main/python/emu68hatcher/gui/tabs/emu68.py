@@ -133,7 +133,7 @@ class Emu68Tab(QWidget):
         layout.addWidget(self.release_radio_pistorm5)
         self.pistorm5_hint = QLabel(
             "Needs a bootloader EEPROM from 2025-01 or newer. "
-            "Boot settings and the HDMI mode come from the package."
+            "Boot settings come from the package; only the HDMI mode under Display is added."
         )
         self.pistorm5_hint.setWordWrap(True)
         self.pistorm5_hint.setProperty("tone", "muted")
