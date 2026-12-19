@@ -319,10 +319,6 @@ class BuildConfig(_ConfigModel):
             and self.partitions.uses_sfs
             and not card_release(self.emu68_version.value).sfs
         ):
-            if self.emu68_version == Emu68Version.PISTORM5:
-                raise ValueError(
-                    "PiStorm5 does not mount SFS partitions; switch them to PFS3 under Storage"
-                )
             raise ValueError("SFS requires Emu68 1.1.0-beta.1 or later")
         return self
 

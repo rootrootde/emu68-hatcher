@@ -149,7 +149,7 @@ releases:
     channel: fork
     compat: pistorm5
     dialect: pistorm5
-    sfs: false
+    sfs: true
     for:
       pi: ["5"]
       text: PiStorm32-lite with Raspberry Pi 5 or CM5

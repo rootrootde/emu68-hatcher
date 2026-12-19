@@ -36,12 +36,11 @@ Only the HDMI mode under **Display** is added to **config.txt**; with
 **Automatic** the monitor decides, and a monitor that does not report itself
 at power-on then stays dark. Limits for now:
 
-- Only the free Picasso96 works; a full Picasso96 archive stops the build.
 - WiFi starts at boot from **S:wpa_supplicant.conf**, which the build writes
   when a network name is set under **Network**. The Network Settings window on
   the Amiga cannot switch WiFi yet.
 - No USB stack is set up. The USB drivers are on the card.
-- No MiamiDX and no SFS partitions.
+- No MiamiDX.
 
 **AmigaOS & files:** choose the Workbench version, add the folders that contain
 your ROMs and installation media, and select languages. Files are recognised by

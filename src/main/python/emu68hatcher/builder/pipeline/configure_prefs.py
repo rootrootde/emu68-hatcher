@@ -64,9 +64,11 @@ def configure_preferences(
         if workbench_mode != WorkbenchScreenMode.NATIVE
         else None
     )
-    # VideoCore5.card answers to the uaegfx board name under legacy BoardType 14
     pistorm5 = workflow.config.emu68_version == Emu68Version.PISTORM5
-    board_name = "uaegfx" if pistorm5 else "VideoCore"
+    board_name = "VideoCore"
+    if pistorm5:
+        # the free Picasso96 2.0 knows the legacy board as uaegfx, a supplied 3.x by the card's name
+        board_name = "VideoCore5" if workflow.config.display.picasso96_archive else "uaegfx"
     configure_picasso96_settings(boot_staging, mode, board_name)
     workflow.logger.info(f"Generated Picasso96Settings ({board_name}, legacy BoardType 14)")
     if mode is not None:
