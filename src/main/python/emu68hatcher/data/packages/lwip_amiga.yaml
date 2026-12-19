@@ -10,9 +10,10 @@ versions:
 - 3.2.3
 emu68_versions:
 - 1.1.0-beta.1
+- pistorm5
 archive_package: emu68_driver_stack
 requires:
-- genet_config
+- ethernet_config
 - network_config
 - wifipi_config
 provides:

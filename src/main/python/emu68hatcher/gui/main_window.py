@@ -33,6 +33,7 @@ from emu68hatcher.config.constants import USB_STACKS
 from emu68hatcher.config.display_models import CustomScreenMode
 from emu68hatcher.config.loader import read_config, save_config
 from emu68hatcher.config.schema import OutputType
+from emu68hatcher.data.emu68_releases import card_release
 from emu68hatcher.data.rom_detection import identify_kickstart
 from emu68hatcher.gui.app_icon import find_app_icon
 from emu68hatcher.gui.boot_preview import BootPreviewPane
@@ -467,6 +468,12 @@ class MainWindow(QMainWindow):
         return Emu68BootSettings.model_validate(settings)
 
     def _refresh_boot_files_preview(self):
+        release = card_release(self.emu68_tab.get_emu68_version().value)
+        if release.config is not None:
+            self.boot_preview.set_error(
+                f"{release.name} boots with config.txt and cmdline.txt from its package, unchanged."
+            )
+            return
         try:
             self.boot_preview.set_files(self._render_boot_files_preview())
         except Exception as error:

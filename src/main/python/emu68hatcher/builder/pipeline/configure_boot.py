@@ -11,6 +11,7 @@ from emu68hatcher.builder.staging.scripts.generator import generate_boot_partiti
 from emu68hatcher.builder.state import CreatedImage
 from emu68hatcher.config.constants import USB_STACKS
 from emu68hatcher.config.defaults import EMU68_BOOT_PARTITION_NAME
+from emu68hatcher.data.emu68_releases import card_release
 from emu68hatcher.utils.paths import ensure_dir
 
 if TYPE_CHECKING:
@@ -22,17 +23,22 @@ def configure_boot_partition(workflow: BuildWorkflow, image: CreatedImage) -> No
     emu68_boot_staging = image.workspace.staging_dir / EMU68_BOOT_PARTITION_NAME
     ensure_dir(emu68_boot_staging)
 
+    # a release with its own config.txt boots from the zip unchanged
+    own_config = card_release(workflow.config.emu68_version.value).config is not None
+
     workflow._update_state(progress=45.0)
     workflow._milestone("Copying Emu68 boot files")
-    _copy_emu68_boot_files(workflow, image, emu68_boot_staging)
+    _copy_emu68_boot_files(workflow, image, emu68_boot_staging, own_config)
 
     workflow._update_state(progress=55.0)
     workflow._milestone("Copying Kickstart ROM to boot partition")
-    rom_filename = _copy_kickstart_rom(workflow, image, emu68_boot_staging)
+    rom_filename = _own_config_rom_name(emu68_boot_staging) if own_config else None
+    rom_filename = _copy_kickstart_rom(workflow, image, emu68_boot_staging, rom_filename)
 
-    workflow._update_state(progress=60.0)
-    workflow._milestone("Generating Emu68 boot config")
-    _generate_boot_config(workflow, image, rom_filename)
+    if not own_config:
+        workflow._update_state(progress=60.0)
+        workflow._milestone("Generating Emu68 boot config")
+        _generate_boot_config(workflow, image, rom_filename)
 
     # marker file so anyone inspecting the SD card knows which tool built it
     _write_hatcher_marker(emu68_boot_staging)
@@ -42,6 +48,7 @@ def _copy_emu68_boot_files(
     workflow: BuildWorkflow,
     image: CreatedImage,
     emu68_boot_staging: Path,
+    own_config: bool = False,
 ) -> None:
     """copy Emu68 boot files from all variant archives to EMU68BOOT staging"""
     emu68_extracted = image.extracted.extracted_paths.get("emu68_boot")
@@ -52,7 +59,7 @@ def _copy_emu68_boot_files(
     # primary variant (pistorm32lite): copy everything except config.txt
     boot_files_copied = 0
     for item in emu68_extracted.iterdir():
-        if item.name.lower() == "config.txt":
+        if item.name.lower() == "config.txt" and not own_config:
             workflow.logger.debug("Skipping config.txt from archive (generated separately)")
             continue
         dest = emu68_boot_staging / item.name
@@ -100,6 +107,8 @@ def _copy_emu68_boot_files(
             raise BuildError(f"Emu68 archive {secondary_name} contained no kernel")
 
     workflow.logger.info(f"Total Emu68 boot files copied: {boot_files_copied}")
+    if own_config:
+        return
 
     stealth_fw = (
         Path(__file__).parent.parent.parent / "data" / "boot_files" / "ps32lite-stealth-firmware.gz"
@@ -113,12 +122,12 @@ def _copy_kickstart_rom(
     workflow: BuildWorkflow,
     image: CreatedImage,
     emu68_boot_staging: Path,
+    rom_filename: str | None = None,
 ) -> str:
     """copy Kickstart ROM to boot partition. returns the ROM filename used"""
-    rom_filename = "kick.rom"
     validated = image.workspace.validated
-    if validated.resolved_rom_info.get("fat32_name"):
-        rom_filename = validated.resolved_rom_info["fat32_name"]
+    if rom_filename is None:
+        rom_filename = validated.resolved_rom_info.get("fat32_name") or "kick.rom"
 
     if validated.resolved_rom_path.exists():
         rom_dest = emu68_boot_staging / rom_filename
@@ -128,6 +137,28 @@ def _copy_kickstart_rom(
         workflow.logger.warning("No Kickstart ROM found - boot partition will be incomplete")
 
     return rom_filename
+
+
+def _own_config_rom_name(emu68_boot_staging: Path) -> str:
+    """the ROM file name the release's own config.txt loads with its initramfs line"""
+    config = emu68_boot_staging / "config.txt"
+    if not config.is_file():
+        raise BuildError(
+            "The Emu68 boot archive has no config.txt. Delete the cached boot archive "
+            "so it is downloaded again."
+        )
+    names = [
+        words[1]
+        for line in config.read_text(encoding="utf-8", errors="replace").splitlines()
+        if (words := line.split()) and words[0] == "initramfs" and len(words) > 1
+    ]
+    if len(names) != 1:
+        raise BuildError(
+            "The config.txt of the Emu68 boot archive does not name exactly one Kickstart "
+            "ROM in an initramfs line, so Hatcher cannot tell under which name to copy the "
+            "ROM. Pick another Emu68 release under Hardware & Emu68."
+        )
+    return names[0]
 
 
 def _generate_boot_config(

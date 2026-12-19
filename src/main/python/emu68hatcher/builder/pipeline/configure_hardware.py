@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 from emu68hatcher.builder.staging.files import resolve_staging_path
 from emu68hatcher.builder.state import CreatedImage
+from emu68hatcher.config.schema import Emu68Version
 from emu68hatcher.utils.paths import ensure_dir
 
 if TYPE_CHECKING:
@@ -75,10 +76,28 @@ def configure_hardware(
     image: CreatedImage,
     boot_staging: Path,
 ) -> None:
+    if workflow.config.emu68_version == Emu68Version.PISTORM5:
+        _use_videocore5_monitor(workflow, boot_staging)
     _configure_videocore_tooltypes(workflow, boot_staging)
     _override_videocore_card(workflow, image, boot_staging)
     _configure_hdtoolbox_tooltypes(workflow, boot_staging)
     _seed_poseidon_config(workflow, boot_staging)
+
+
+def _use_videocore5_monitor(workflow: BuildWorkflow, boot_staging: Path) -> None:
+    from emu68hatcher.builder.staging.files import resolve_source_path
+
+    # VideoCore5.info from pistorm5_drivers pairs with this monitor and names VideoCore5.card
+    monitor = resolve_source_path(boot_staging, "Devs/Monitors/Videocore")
+    if monitor is None:
+        workflow.logger.warning("Devs/Monitors/Videocore not staged; no VideoCore5 monitor")
+        return
+    monitor.rename(resolve_staging_path(boot_staging, "Devs/Monitors/VideoCore5"))
+    # deleted, not moved to Storage: Startup-Sequence_UAEGFX would bring a Storage copy back
+    info = resolve_source_path(boot_staging, "Devs/Monitors/Videocore.info")
+    if info is not None:
+        info.unlink()
+    workflow.logger.info("Renamed Devs/Monitors/Videocore to VideoCore5 for PiStorm5")
 
 
 def _override_videocore_card(

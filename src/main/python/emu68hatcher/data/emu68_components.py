@@ -126,6 +126,9 @@ def _plan_build(
             "archive": archive,
             "files": files,
         }
+        # a card switching to an own-config build has none of its driver files yet
+        if release.config is not None:
+            component["always"] = True
         planned.append((component, item))
     return planned
 
@@ -238,6 +241,7 @@ def _comparable(component: dict) -> dict:
     archive = component["archive"]
     return {
         "id": component["id"],
+        "always": component.get("always", False),
         "upstream_version": component["upstream_version"],
         "requires": component["requires"],
         "archive": {key: archive[key] for key in ("url", "filename", "kind", "md5")},

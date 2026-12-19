@@ -1,0 +1,31 @@
+name: pistorm5_setup
+friendly_name: PiStorm5 Setup
+group: System
+description: 'Pi 5/CM5 VideoCore diagnostics and the WiFi start from S:wpa_supplicant.conf'
+upstream_version: 0.2.3-beta
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+emu68_versions:
+- pistorm5
+mandatory: true
+updater: held
+archive_package: pistorm5_drivers
+requires:
+- pistorm5_drivers
+install:
+- from: Tools/VC5Diag
+  to: Tools/
+- from: Tools/VC5Diag.info
+  to: Tools/
+# S:wpa_supplicant.conf exists only when the card build was given WiFi settings
+scripts:
+- name: PiStorm5 WiFi
+  content: |
+    If EXISTS S:wpa_supplicant.conf
+      C:WiFiCTL CONFIG S:wpa_supplicant.conf QUIET
+      C:AddNetInterface >NIL: DEVS:NetInterfaces/wifipi TIMEOUT=50
+    EndIf

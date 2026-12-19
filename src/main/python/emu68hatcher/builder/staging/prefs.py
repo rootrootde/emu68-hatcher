@@ -74,13 +74,13 @@ def patch_workbench_backdrop(data: bytes) -> bytes:
 
 
 def configure_picasso96_settings(
-    boot_staging: Path, mode: WorkbenchScreenModeInfo | None = None
+    boot_staging: Path, mode: WorkbenchScreenModeInfo | None = None, board_name: str = "VideoCore"
 ) -> Path:
     try:
-        data = load_default_settings()
-        ids = workbench_mode_ids(data)
+        ids = workbench_mode_ids(load_default_settings())
         if mode is not None and ids.get((mode.width, mode.height)) != mode.mode_id:
             raise ValueError(f"No matching active BGRA mode for {mode.width}x{mode.height}")
+        data = load_default_settings(board_name)
         target = resolve_staging_path(boot_staging, "Devs/Picasso96Settings")
         target.parent.mkdir(parents=True, exist_ok=True)
         temporary = target.with_name(f"{target.name}.tmp")

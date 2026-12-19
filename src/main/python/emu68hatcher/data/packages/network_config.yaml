@@ -27,4 +27,4 @@ requires:
 # only the fallback script still needs rexxreqtools; drop both together
 - rexxreqtools
 - ethernet_driver
-- emu68_wifi
+- wifi_driver

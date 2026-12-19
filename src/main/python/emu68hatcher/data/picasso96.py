@@ -114,8 +114,12 @@ def encode_settings(settings: dict) -> bytes:
     return b"FORM" + struct.pack(">I", len(body)) + body
 
 
-def load_default_settings() -> bytes:
-    return encode_settings(json.loads(SETTINGS_SOURCE.read_text(encoding="utf-8")))
+def load_default_settings(board_name: str = "VideoCore") -> bytes:
+    settings = json.loads(SETTINGS_SOURCE.read_text(encoding="utf-8"))
+    for chunk in settings["chunks"]:
+        if chunk["id"] == "BDNM":
+            chunk["name"] = board_name
+    return encode_settings(settings)
 
 
 def workbench_mode_ids(data: bytes) -> dict[tuple[int, int], int]:

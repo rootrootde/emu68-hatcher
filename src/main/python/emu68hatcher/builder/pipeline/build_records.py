@@ -18,6 +18,7 @@ from emu68hatcher.builder.staging.receipts import (
     write_json,
 )
 from emu68hatcher.config.defaults import EMU68_BOOT_PARTITION_NAME
+from emu68hatcher.data.emu68_releases import card_release
 
 if TYPE_CHECKING:
     from emu68hatcher.builder.state import CreatedImage
@@ -89,6 +90,7 @@ def write_build_records(workflow: BuildWorkflow, image: CreatedImage) -> None:
         "built": datetime.now(timezone.utc).date().isoformat(),
         "kickstart": workflow.config.kickstart.version.value,
         "emu68_version": workflow.config.emu68_version.value,
+        "emu68_build": card_release(workflow.config.emu68_version.value).id,
         "system_device": boot_device,
         "boot_partition": EMU68_BOOT_PARTITION_NAME,
         # hashes of the generated boot files, so a settings tool can tell user edits apart

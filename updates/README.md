@@ -134,6 +134,15 @@ leaves the build's **compat** version out, component packages excepted. **sfs** 
 true when the build mounts SFS partitions; Emu68 Manager refuses a build without it on
 a card with SFS partitions, since older Emu68 hang there after the splash screen.
 
+A release with **channel** **fork**, such as PiStorm5, is a complete build from its own
+**repository** that the card build can use as well. It carries **name**, **for** and
+**config** with **own: true** (the same keys as for variants below), so config.txt and
+cmdline.txt come unchanged from its boot zip and its **dialect** needs no profile. Its
+locked components get **always**. **compat** is the value the card build and the
+**emu68_versions** of the packages match on; releases may share one only as forks of one
+**name**, and the card build takes the last one listed. An older fork entry stays in the
+list after an upstream bump, since cards report their build by **id**.
+
 The **variants** list of **emu68_releases.yaml** holds forks of Emu68 that only Emu68
 Manager installs, such as RGB2RTG; the card build never reads it. A variant names the
 release it is built on in **base**, and the export turns it into a complete build: tag,

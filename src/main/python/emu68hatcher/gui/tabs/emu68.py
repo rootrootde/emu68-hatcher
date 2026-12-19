@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 
 from emu68hatcher.config.boot_models import Emu68BootSettings
 from emu68hatcher.config.schema import Emu68Version
+from emu68hatcher.data.emu68_releases import card_release
 from emu68hatcher.gui.design import page_layout
 from emu68hatcher.gui.forms import add_form_row, form_layout
 from emu68hatcher.gui.tabs.emu68_advanced import AdvancedBootSettings
@@ -103,6 +104,8 @@ class Emu68Tab(QWidget):
             spin.setMinimumWidth(92)
 
     def _set_advanced_visible(self, visible: bool):
+        # PiStorm5 boots its own config.txt, so none of these settings apply
+        visible = visible and self.emu68_version != Emu68Version.PISTORM5
         for widget in self._advanced_widgets:
             widget.setVisible(visible)
         self.advanced_button.setText(
@@ -116,12 +119,25 @@ class Emu68Tab(QWidget):
         self.release_button_group = QButtonGroup(self)
         self.release_radio_stable = QRadioButton("1.0.7 (stable)")
         self.release_radio_beta = QRadioButton("1.1.0-beta.1 (beta)")
+        pistorm5 = card_release(Emu68Version.PISTORM5.value)
+        self.release_radio_pistorm5 = QRadioButton(
+            f"{pistorm5.name} {pistorm5.version} (Raspberry Pi 5 / CM5, experimental)"
+        )
         self.release_radio_stable.setChecked(True)
         self.release_button_group.addButton(self.release_radio_stable)
         self.release_button_group.addButton(self.release_radio_beta)
+        self.release_button_group.addButton(self.release_radio_pistorm5)
         self.release_button_group.buttonClicked.connect(self._select_emu68_version)
         layout.addWidget(self.release_radio_stable)
         layout.addWidget(self.release_radio_beta)
+        layout.addWidget(self.release_radio_pistorm5)
+        self.pistorm5_hint = QLabel(
+            "Needs a bootloader EEPROM from 2025-01 or newer. "
+            "Boot settings and the HDMI mode come from the package."
+        )
+        self.pistorm5_hint.setWordWrap(True)
+        self.pistorm5_hint.setProperty("tone", "muted")
+        layout.addWidget(self.pistorm5_hint)
         return release_group
 
     def _create_hardware_group(self) -> QGroupBox:
@@ -159,8 +175,15 @@ class Emu68Tab(QWidget):
         self.emu68_version = version if isinstance(version, Emu68Version) else Emu68Version(version)
         if self.emu68_version == Emu68Version.V1_1_0_BETA_1:
             self.release_radio_beta.setChecked(True)
+        elif self.emu68_version == Emu68Version.PISTORM5:
+            self.release_radio_pistorm5.setChecked(True)
         else:
             self.release_radio_stable.setChecked(True)
+        pistorm5 = self.emu68_version == Emu68Version.PISTORM5
+        self.pistorm5_hint.setVisible(pistorm5)
+        self.hardware_group.setVisible(not pistorm5)
+        self.advanced_button.setVisible(not pistorm5)
+        self._set_advanced_visible(self.advanced_button.isChecked())
 
         if self.emu68_version == Emu68Version.V1_1_0_BETA_1:
             defaults = (2, 0, 0, "disabled", "internal", "disabled")
@@ -178,6 +201,8 @@ class Emu68Tab(QWidget):
     def get_emu68_version(self) -> Emu68Version:
         if self.release_radio_beta.isChecked():
             return Emu68Version.V1_1_0_BETA_1
+        if self.release_radio_pistorm5.isChecked():
+            return Emu68Version.PISTORM5
         return Emu68Version.V1_0_7
 
     def _select_emu68_version(self, _button=None):

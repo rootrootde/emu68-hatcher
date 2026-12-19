@@ -5,6 +5,7 @@ from pathlib import Path
 from PySide6.QtCore import QObject, QSignalBlocker, QTimer, Signal
 
 from emu68hatcher.config.schema import CURRENT_CONFIG_VERSION, BuildConfig
+from emu68hatcher.data.emu68_releases import card_release
 from emu68hatcher.data.package_selection import resolve_choices
 from emu68hatcher.gui.draft import capture_draft, restore_draft
 from emu68hatcher.gui.preflight import run_preflight
@@ -173,10 +174,11 @@ class ConfigurationController(QObject):
         stack = window.network_tab.get_network_stack()
         storage = window.storage_controller
         partition_count = len(storage.model.partitions)
+        release = card_release(window.emu68_tab.get_emu68_version().value)
         return [
             (
                 "System",
-                f"AmigaOS {window.kickstart_tab.get_selected_version()} · Emu68 {window.emu68_tab.get_emu68_version().value}",
+                f"AmigaOS {window.kickstart_tab.get_selected_version()} · {release.name or 'Emu68'} {release.version}",
             ),
             (
                 "Software",

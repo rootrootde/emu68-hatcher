@@ -1,0 +1,97 @@
+name: pistorm5_drivers
+friendly_name: PiStorm5 Drivers
+group: System
+description: 'Pi 5/CM5 drivers - VideoCore5.card, rp1eth and wifipi network, xhci/dwc2 usb, nvme, ogles3'
+upstream_version: 0.2.3-beta
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+emu68_versions:
+- pistorm5
+mandatory: true
+updater: held
+download:
+  source: github
+  repo: captain-amygdala/Pistorm32lite-bcm2712-betatest
+  tag: v0.2.3-beta
+  filename: Pistorm32lite-BCM2712-v0.2.3-beta-amiga.lha
+  hash: E354B23DB6DF7DF991C1FA0D3FE26BC6
+provides:
+- ethernet_driver
+- ethernet_config
+- wifi_driver
+# example files, L/pfs3aio and Tools/ are left out; pistorm5_setup installs Tools/VC5Diag
+# WIFIPI is the same interface as the wifipi file of wifipi_config; RP1ETH becomes genet
+install:
+- from: C/BCM2712Fan
+  to: C/
+- from: C/Pi5Diag
+  to: C/
+- from: C/WiFiCTL
+  to: C/
+- from: C/nvmeadm
+  to: C/
+- from: C/nvmeinfo
+  to: C/
+- from: Devs/Firmware/brcmfmac43430-sdio.txt
+  to: Devs/Firmware/
+- from: Devs/Firmware/brcmfmac43436-sdio.bin
+  to: Devs/Firmware/
+- from: Devs/Firmware/brcmfmac43436-sdio.clm_blob
+  to: Devs/Firmware/
+- from: Devs/Firmware/brcmfmac43436-sdio.txt
+  to: Devs/Firmware/
+- from: Devs/Firmware/brcmfmac43436s-sdio.bin
+  to: Devs/Firmware/
+- from: Devs/Firmware/brcmfmac43436s-sdio.txt
+  to: Devs/Firmware/
+- from: Devs/Firmware/brcmfmac43455-sdio.txt
+  to: Devs/Firmware/
+- from: Devs/Firmware/brcmfmac43456-sdio.bin
+  to: Devs/Firmware/
+- from: Devs/Firmware/brcmfmac43456-sdio.clm_blob
+  to: Devs/Firmware/
+- from: Devs/Firmware/brcmfmac43456-sdio.txt
+  to: Devs/Firmware/
+- from: Devs/Firmware/cyfmac43430-sdio.bin
+  to: Devs/Firmware/
+- from: Devs/Firmware/cyfmac43430-sdio.clm_blob
+  to: Devs/Firmware/
+- from: Devs/Firmware/cyfmac43455-sdio.bin
+  to: Devs/Firmware/
+- from: Devs/Firmware/cyfmac43455-sdio.clm_blob
+  to: Devs/Firmware/
+- from: Devs/Firmware/cyfmac43455-sdio.txt
+  to: Devs/Firmware/
+- from: Devs/Monitors/VideoCore5.info
+  to: Devs/Monitors/
+- from: Devs/NetInterfaces/RP1ETH
+  to: Devs/NetInterfaces/
+  rename: genet
+- from: Devs/Networks/rp1eth.device
+  to: Devs/Networks/
+- from: Devs/Networks/wifipi.device
+  to: Devs/Networks/
+- from: Devs/USBHardware/dwc2usb.device
+  to: Devs/USBHardware/
+- from: Devs/USBHardware/xhci.device
+  to: Devs/USBHardware/
+- from: Devs/nvme.device
+  to: Devs/
+- from: Libs/Picasso96/VideoCore5.card
+  to: Libs/Picasso96/
+- from: Libs/bcmpcie.library
+  to: Libs/
+- from: Libs/gic400.library
+  to: Libs/
+- from: Libs/ogles2.library
+  to: Libs/
+- from: Libs/ogles3.library
+  to: Libs/
+- from: Libs/openpci.library
+  to: Libs/
+- from: Libs/v3dglslc3
+  to: Libs/

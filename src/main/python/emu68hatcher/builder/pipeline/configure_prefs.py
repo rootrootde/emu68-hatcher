@@ -25,6 +25,8 @@ from emu68hatcher.config.display_models import (
     WORKBENCH_RTG_MODE_BY_NAME,
     WorkbenchScreenMode,
 )
+from emu68hatcher.config.schema import Emu68Version
+from emu68hatcher.data.package_loader import get_package_by_name
 from emu68hatcher.utils.paths import ensure_dir
 
 if TYPE_CHECKING:
@@ -62,8 +64,11 @@ def configure_preferences(
         if workbench_mode != WorkbenchScreenMode.NATIVE
         else None
     )
-    configure_picasso96_settings(boot_staging, mode)
-    workflow.logger.info("Generated Picasso96Settings (VideoCore legacy BoardType 14)")
+    # VideoCore5.card answers to the uaegfx board name under legacy BoardType 14
+    pistorm5 = workflow.config.emu68_version == Emu68Version.PISTORM5
+    board_name = "uaegfx" if pistorm5 else "VideoCore"
+    configure_picasso96_settings(boot_staging, mode, board_name)
+    workflow.logger.info(f"Generated Picasso96Settings ({board_name}, legacy BoardType 14)")
     if mode is not None:
         configure_workbench_screen_mode(prefs_dir, mode)
         for relative in ("WBStartup/FirstBootWB", "WBStartup/FirstBootWB.info"):
@@ -77,12 +82,24 @@ def configure_preferences(
     from emu68hatcher.builder.pipeline._selection import get_resolution
 
     workflow._check_cancelled()
-    if workflow.config.wifi and "emu68_wifi" in get_resolution(workflow).selected:
+    wifi_driver = any(
+        "wifi_driver" in package.provides
+        for name in get_resolution(workflow).selected
+        if (package := get_package_by_name(name)) is not None
+    )
+    if workflow.config.wifi and wifi_driver:
         workflow._update_state(progress=80.0)
         workflow._milestone("Configuring WiFi")
-        sys_dir = ensure_dir(resolve_staging_path(env_archive, "Sys"))
-        # UTF-8, not Latin-1: WirelessManager passes the SSID bytes to the AP, which uses UTF-8
-        resolve_staging_path(sys_dir, "wireless.prefs").write_text(
+        # WiFiCTL reads S:wpa_supplicant.conf on PiStorm5, WirelessManager wireless.prefs
+        target = (
+            resolve_staging_path(boot_staging, "S/wpa_supplicant.conf")
+            if pistorm5
+            else resolve_staging_path(
+                ensure_dir(resolve_staging_path(env_archive, "Sys")), "wireless.prefs"
+            )
+        )
+        # UTF-8, not Latin-1: the driver passes the SSID bytes to the AP, which uses UTF-8
+        target.write_text(
             generate_wireless_prefs(
                 workflow.config.wifi.ssid,
                 workflow.config.wifi.password,
@@ -90,7 +107,7 @@ def configure_preferences(
             encoding="utf-8",
             newline="\n",
         )
-        workflow.logger.info("Generated wireless.prefs")
+        workflow.logger.info(f"Generated {target.name}")
     if workflow.config.network_stack is not None:
         configure_network(workflow, boot_staging)
 

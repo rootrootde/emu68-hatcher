@@ -256,7 +256,11 @@ class _TableRelease(BaseModel):
     repository: str | None = Field(default=None, pattern=_REPOSITORY)
     version: str
     tag: str
-    channel: Literal["stable", "alpha", "beta"]
+    channel: Literal["stable", "alpha", "beta", "fork"]
+    # a fork release only: its family name, the Pi models it is for and its own config.txt
+    name: _text(32) | None = None
+    for_: Emu68For | None = Field(default=None, alias="for")
+    config: Emu68OwnConfig | None = None
     compat: str | None = Field(default=None, min_length=1)
     dialect: str = Field(pattern=_DIALECT.pattern)
     sfs: bool  # mounts SFS partitions
@@ -273,6 +277,9 @@ class _TableRelease(BaseModel):
             raise ValueError(f"{self.version} needs kernels {_KERNEL_KEYS}")
         if len(set(self.components)) != len(self.components):
             raise ValueError(f"{self.version}: duplicate component")
+        fork = (self.channel == "fork", self.name is not None, self.for_ is not None)
+        if len({*fork, self.config is not None}) != 1:
+            raise ValueError(f"{self.version}: fork, name, for and config go together")
         self.id = self.id or self.version
         self.compat = self.compat or self.version
         return self
@@ -308,10 +315,16 @@ class _Emu68Table(BaseModel):
 
     @model_validator(mode="after")
     def _unique_versions(self):
-        # download_table and kernel_table key by version, so a fork needs its own version too
         versions = [release.version for release in self.releases]
         if len(versions) != len(set(versions)):
             raise ValueError("duplicate release version")
+        # the card build keys by compat; forks of one name share it across upstream bumps
+        for release in self.releases:
+            shared = [other for other in self.releases if other.compat == release.compat]
+            if len(shared) > 1 and any(
+                other.channel != "fork" or other.name != release.name for other in shared
+            ):
+                raise ValueError(f"compat {release.compat} is shared by more than one family")
         for release in self.releases:
             release.repository = release.repository or self.repository
         ids = [release.id for release in self.releases] + [v.id for v in self.variants]
@@ -343,15 +356,26 @@ def load_emu68_releases() -> _Emu68Table:
     table = _Emu68Table.model_validate(load_yaml_data("emu68_releases"))
     profiles = {profile.id for profile in load_emu68_profiles().profiles}
     for release in table.releases:
-        if release.dialect not in profiles:
+        # a release with its own config.txt converts no settings, so needs no profile
+        if release.config is None and release.dialect not in profiles:
             raise ValueError(f"{release.version}: dialect {release.dialect} is not a profile")
     return table
 
 
+def _card_releases() -> dict[str, _TableRelease]:
+    # of fork releases sharing a compat the last listed wins
+    return {release.compat: release for release in load_emu68_releases().releases}
+
+
+def card_release(compat: str) -> _TableRelease | None:
+    """the release a card build for this compat value uses; config is set for an own config.txt"""
+    return _card_releases().get(compat)
+
+
 def download_table() -> dict[str, dict]:
-    """version -> {"tag", "zips": [asset], "extras"?: [...]}; url/size/sha256 may be None"""
+    """compat -> {"tag", "zips": [asset], "extras"?: [...]}; url/size/sha256 may be None"""
     table = {}
-    for release in load_emu68_releases().releases:
+    for compat, release in _card_releases().items():
         entry: dict = {"tag": release.tag}
         for asset in release.assets:
             entry.setdefault(_ASSET_KINDS[asset.kind], []).append(
@@ -363,15 +387,15 @@ def download_table() -> dict[str, dict]:
                     "sha256": asset.sha256,
                 }
             )
-        table[release.version] = entry
+        table[compat] = entry
     return table
 
 
 def kernel_table() -> dict[str, dict[str, str]]:
-    """version -> {"modern", "classic", "pistorm16"} kernel file names"""
+    """compat -> {"modern", "classic", "pistorm16"} kernel file names"""
     return {
-        release.version: {key: release.kernels[key] for key in _KERNEL_KEYS}
-        for release in load_emu68_releases().releases
+        compat: {key: release.kernels[key] for key in _KERNEL_KEYS}
+        for compat, release in _card_releases().items()
     }
 
 
@@ -489,7 +513,7 @@ class Emu68BuildIndex(BaseModel):
             raise ValueError("duplicate build id")
         profiles = {profile.id for profile in self.profiles}
         for build in self.builds:
-            if build.profile not in profiles:
+            if not isinstance(build.config, Emu68OwnConfig) and build.profile not in profiles:
                 raise ValueError(f"{build.id}: profile {build.profile} is not listed")
         return self
 
@@ -526,6 +550,9 @@ def builds_index_payload(revision: int, commit: str) -> dict:
             "compat": release.compat,
             "profile": release.dialect,
             "sfs": release.sfs,
+            "name": release.name,
+            "for": release.for_,
+            "config": release.config,
             "assets": [_asset_payload(release, a) for a in release.assets],
             "kernels": dict(release.kernels),
             "components": lock.get(release.id, []),

@@ -115,6 +115,7 @@ class Emu68Version(str, Enum):
 
     V1_0_7 = "1.0.7"
     V1_1_0_BETA_1 = "1.1.0-beta.1"
+    PISTORM5 = "pistorm5"
 
 
 ######################
@@ -311,13 +312,29 @@ class BuildConfig(_ConfigModel):
 
     @model_validator(mode="after")
     def _check_sfs_emu68_version(self):
-        versions = list(Emu68Version)
+        from emu68hatcher.data.emu68_releases import card_release
+
         if (
             self.partitions
             and self.partitions.uses_sfs
-            and versions.index(self.emu68_version) < versions.index(Emu68Version.V1_1_0_BETA_1)
+            and not card_release(self.emu68_version.value).sfs
         ):
+            if self.emu68_version == Emu68Version.PISTORM5:
+                raise ValueError(
+                    "PiStorm5 does not mount SFS partitions; switch them to PFS3 under Storage"
+                )
             raise ValueError("SFS requires Emu68 1.1.0-beta.1 or later")
+        return self
+
+    @model_validator(mode="after")
+    def _check_pistorm5_network_stack(self):
+        if (
+            self.emu68_version == Emu68Version.PISTORM5
+            and self.network_stack == NetworkStack.MIAMIDX
+        ):
+            raise ValueError(
+                "MiamiDX does not work with PiStorm5; pick lwip-amiga or Roadshow in the Network tab"
+            )
         return self
 
     @model_validator(mode="after")

@@ -27,6 +27,20 @@ settings**.
 
 [![Hardware & Emu68](assets/screenshots/system-hardware.png)](assets/screenshots/system-hardware.png){ target="_blank" }
 
+**Raspberry Pi 5 and CM5 (experimental):** the release **PiStorm5** builds a
+card for a PiStorm32-lite with a Raspberry Pi 5 or CM5 from the PiStorm5 beta
+package. The card boots only on a Pi 5 or CM5, and the bootloader EEPROM must
+be from 2025-01 or newer. **config.txt** and **cmdline.txt** come unchanged
+from the package, so the hardware and advanced settings are hidden for this
+release. Limits for now:
+
+- Only the free Picasso96 works; a full Picasso96 archive stops the build.
+- WiFi starts at boot from **S:wpa_supplicant.conf**, which the build writes
+  when a network name is set under **Network**. The Network Settings window on
+  the Amiga cannot switch WiFi yet.
+- No USB stack is set up. The USB drivers are on the card.
+- No MiamiDX and no SFS partitions.
+
 **AmigaOS & files:** choose the Workbench version, add the folders that contain
 your ROMs and installation media, and select languages. Files are recognised by
 content, not by name; **Show details…** lists what was found. AmigaOS 3.9 uses

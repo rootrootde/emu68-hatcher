@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from emu68hatcher.builder.errors import BuildError
 from emu68hatcher.builder.staging.files import resolve_source_path, resolve_staging_path
-from emu68hatcher.config.schema import NetworkStack
+from emu68hatcher.config.schema import Emu68Version, NetworkStack
 from emu68hatcher.data.package_loader import get_local_packages_dir
 
 if TYPE_CHECKING:
@@ -61,10 +61,11 @@ def configure_network(workflow: BuildWorkflow, boot_staging: Path) -> None:
                 network.dns_servers,
                 workflow.logger,
             )
-        # one interface at a time: Hatcher-Prefs BOOT connects the one named here
+        # Hatcher-Prefs BOOT connects the one named here; PiStorm5 lacks the WirelessManager it runs
+        wifi = workflow.config.wifi and workflow.config.emu68_version != Emu68Version.PISTORM5
         _write_lines(
             resolve_staging_path(boot_staging, "Prefs/Env-Archive/Hatcher-NetBoot"),
-            ["WIFI" if workflow.config.wifi else "ETHERNET"],
+            ["WIFI" if wifi else "ETHERNET"],
         )
     else:
         if network.gateway:
