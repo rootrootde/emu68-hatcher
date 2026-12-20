@@ -23,6 +23,11 @@ install:
   to: Programs/Amigram/
 - from: Amigram/Amigram.info
   to: Programs/Amigram/
+  # shipped as a project icon (do_Type 4); the menu's Workbench launch needs a tool icon
+  patch:
+  - offset: 48
+    expect: 0x04
+    value: 0x03
 - from: Amigram/Catalogs
   to: Programs/Amigram/
 - from: Amigram/Skins

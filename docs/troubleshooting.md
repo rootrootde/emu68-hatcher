@@ -38,7 +38,7 @@ needs its matching ADF.
 
 ## AmigaOS / Workbench
 
-**Network → Network Settings** and the **Network Settings** icon in **SYS:Utilities**
+**System → Network Settings** and the **Network Settings** icon in **SYS:Utilities**
 open the Hatcher Prefs window (**C:Hatcher-Prefs**). Connect, disconnect and the
 settings are all in that window. The old ARexx scripts stay in **S:** for the Shell:
 

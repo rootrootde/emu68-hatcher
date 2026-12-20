@@ -80,7 +80,7 @@ Bundled / downloaded at build time:
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-The Windows installers and the **Emu68 Hatcher.exe** inside them are signed. Both are built by the release workflow of this repository, and each signing request is approved by hand.
+The Windows installers and the **Emu68 Hatcher.exe** inside them are not signed yet; signing through SignPath is being set up. Both are built by the release workflow of this repository, and each signing request is approved by hand.
 
 - Authors and reviewers: [rootrootde](https://github.com/rootrootde)
 - Approvers: [rootrootde](https://github.com/rootrootde)
