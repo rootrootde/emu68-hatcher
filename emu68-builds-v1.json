@@ -2095,7 +2095,7 @@
         ]
       }
     ],
-    "revision": 1797779778,
+    "revision": 1797789400,
     "schema_version": 1,
     "settings": [
       {
@@ -2390,11 +2390,11 @@
         "values": null
       }
     ],
-    "source_commit": "f8c57f7685c86cf43ef7bbb3eba259261ec76a57"
+    "source_commit": "159cdea2e8f03683297afdfe637f73cd8fe24f65"
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "MkL88Q+LxAC+wvE8z9UrpWkLAGWkVwHNtYgyR7ndhCZ8Rh7h9p1ps7d+smYs/6SzzVK3AmLJ1EzTOdnL+PueAw=="
+    "value": "R7bC8cHj7LBLV5EOHDjIW6zy5j4qB0V3KhRHuYgkemPRARfLlnFtMLl+MZeJXNqh0DZQg7O7OfDMjolrppcJBg=="
   }
 }
