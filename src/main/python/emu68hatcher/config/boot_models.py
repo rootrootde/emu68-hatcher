@@ -59,6 +59,9 @@ class ConfigTxtSettings(BaseModel):
     arm_boost_pi4: bool = True
     force_hdmi: bool = True
     antenna: AntennaMode = AntennaMode.DEFAULT
+    pcie: bool = True
+    pcie_gen3: bool = True
+    hdmi_dvi: bool = False
     framethrower: bool = False
     unicam_device: UnicamDevice = UnicamDevice.FRAMETHROWER
     framethrower_start_on_boot: bool = True

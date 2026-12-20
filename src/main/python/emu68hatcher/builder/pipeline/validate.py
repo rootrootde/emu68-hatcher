@@ -69,7 +69,7 @@ def stage_validate(workflow: BuildWorkflow, _previous=None) -> ValidatedInputs:
         # an HDMI mode the package cannot force stops here, not at configure
         from emu68hatcher.builder.pipeline.configure_boot import vc5_hdmi_overlay
 
-        vc5_hdmi_overlay(workflow.config.display)
+        vc5_hdmi_overlay(workflow.config.display, workflow.config.emu68_boot.config_txt.hdmi_dvi)
     if roadshow_path:
         workflow.logger.info(f"Roadshow archive accepted ({roadshow_kind}): {roadshow_path}")
     if picasso96_path:

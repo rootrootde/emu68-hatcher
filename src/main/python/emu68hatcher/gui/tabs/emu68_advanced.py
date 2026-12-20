@@ -58,10 +58,15 @@ class AdvancedBootSettings:
             self.compatibility_group,
             self.manual_overrides_group,
         )
+        self._override_tooltips = (
+            self.extra_config_edit.toolTip(),
+            self.extra_cmdline_edit.toolTip(),
+        )
+        self.set_release_visibility(emu68_version)
 
     def _create_boot_group(self) -> QGroupBox:
         boot_group = QGroupBox("Boot and firmware defaults")
-        boot_form = form_layout(boot_group, top=True)
+        boot_form = self.boot_form = form_layout(boot_group, top=True)
         labels: list[QLabel] = []
 
         self.boot_delay_spin = QSpinBox()
@@ -223,7 +228,7 @@ class AdvancedBootSettings:
 
         self.cpu_left_fields = QWidget()
         labels: list[QLabel] = []
-        left_form = form_layout(self.cpu_left_fields, top=True)
+        left_form = self.cpu_left_form = form_layout(self.cpu_left_fields, top=True)
         self.cpu_right_fields = QWidget()
         right_form = form_layout(self.cpu_right_fields, top=True)
 
@@ -549,6 +554,27 @@ class AdvancedBootSettings:
         select_combo_by_data(self.storage_timing_combo, mode)
         self._syncing_storage_timing = False
 
+    def set_release_visibility(self, version: Emu68Version):
+        """show only the rows that apply to the release; PiStorm5 keeps boot delay and Total RAM"""
+        pistorm5 = version == Emu68Version.PISTORM5
+        for form in (self.boot_form, self.cpu_left_form):
+            for row in range(1, form.rowCount()):
+                form.setRowVisible(row, not pistorm5)
+        self.cpu_right_fields.setVisible(not pistorm5)
+        self.boot_form.labelForField(self.boot_delay_spin).setText(
+            "Boot delay:" if pistorm5 else "start.elf delay:"
+        )
+        self.hidden_groups = (self.storage_group, self.compatibility_group) if pistorm5 else ()
+        config_tip, cmdline_tip = self._override_tooltips
+        if pistorm5:
+            config_tip = (
+                "Lines are appended to the config.txt of the package. "
+                "A dtparam line there applies to the overlay loaded last."
+            )
+            cmdline_tip = "Tokens are appended to the cmdline.txt of the package."
+        self.extra_config_edit.setToolTip(config_tip)
+        self.extra_cmdline_edit.setToolTip(cmdline_tip)
+
     def set_release_defaults(
         self,
         version: Emu68Version,
@@ -559,6 +585,7 @@ class AdvancedBootSettings:
         bus_test: str,
     ):
         self.emu68_version = version
+        self.set_release_visibility(version)
         set_release_default(self.avoid_warnings_combo, warning)
         set_release_default(self.memory_limit_combo, memory, f"{memory} MB")
         set_release_default(self.gpu_memory_combo, gpu, f"{gpu} MB")

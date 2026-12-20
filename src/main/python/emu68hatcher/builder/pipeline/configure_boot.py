@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from emu68hatcher.builder.errors import BuildError
 from emu68hatcher.builder.staging.scripts.generator import generate_boot_partition_files
 from emu68hatcher.builder.state import CreatedImage
+from emu68hatcher.config.boot_models import AntennaMode, Emu68BootSettings
 from emu68hatcher.config.constants import USB_STACKS
 from emu68hatcher.config.defaults import EMU68_BOOT_PARTITION_NAME
 from emu68hatcher.config.display_models import DisplayConfig
@@ -38,6 +39,8 @@ _VC5_HDMI_SIZES = frozenset(
     }
 )
 
+_HATCHER_MARK = "# Set by Emu68 Hatcher"
+
 
 def configure_boot_partition(workflow: BuildWorkflow, image: CreatedImage) -> None:
     """copy Emu68 boot files, ROM, and generate config.txt/cmdline.txt."""
@@ -61,7 +64,7 @@ def configure_boot_partition(workflow: BuildWorkflow, image: CreatedImage) -> No
         workflow._milestone("Generating Emu68 boot config")
         _generate_boot_config(workflow, image, rom_filename)
     elif workflow.config.emu68_version == Emu68Version.PISTORM5:
-        _force_vc5_hdmi(workflow, emu68_boot_staging)
+        _apply_pistorm5_settings(workflow, emu68_boot_staging)
 
     # marker file so anyone inspecting the SD card knows which tool built it
     _write_hatcher_marker(emu68_boot_staging)
@@ -184,10 +187,10 @@ def _own_config_rom_name(emu68_boot_staging: Path) -> str:
     return names[0]
 
 
-def vc5_hdmi_overlay(display: DisplayConfig) -> str | None:
-    """config.txt line that forces the HDMI mode on a Pi 5; None for Automatic"""
+def vc5_hdmi_overlay(display: DisplayConfig, dvi: bool = False) -> str | None:
+    """config.txt line that forces the HDMI mode or DVI on a Pi 5; None if neither"""
     if display.hdmi_mode == "Auto":
-        return None
+        return "dtoverlay=vc5-hdmi,dvi=1" if dvi else None
     try:
         if display.hdmi_mode == "Custom":
             size = (display.custom.width, display.custom.height)
@@ -204,23 +207,98 @@ def vc5_hdmi_overlay(display: DisplayConfig) -> str | None:
             "PiStorm5 cannot output the HDMI mode chosen under Display. Pick Automatic or "
             f"one of {sizes} at 50 or 60 Hz."
         )
-    return f"dtoverlay=vc5-hdmi,width={size[0]},height={size[1]},refresh={refresh}"
+    line = f"dtoverlay=vc5-hdmi,width={size[0]},height={size[1]},refresh={refresh}"
+    return line + ",dvi=1" if dvi else line
 
 
-def _force_vc5_hdmi(workflow: BuildWorkflow, emu68_boot_staging: Path) -> None:
-    """append the HDMI mode of the Display tab to the package's config.txt"""
-    line = vc5_hdmi_overlay(workflow.config.display)
-    if line is None:
-        return
-    if not (emu68_boot_staging / "overlays" / "vc5-hdmi.dtbo").is_file():
+def pistorm5_boot_files(
+    config_text: str, cmdline_text: str, boot: Emu68BootSettings, display: DisplayConfig
+) -> dict[str, str]:
+    """the PiStorm5 package's config.txt and cmdline.txt with the boot settings applied"""
+    settings = boot.config_txt
+    overlay = vc5_hdmi_overlay(display, settings.hdmi_dvi)
+    lines = config_text.splitlines()
+    base: list[str] = []
+
+    def active(key: str) -> list[int]:
+        return [
+            i
+            for i, line in enumerate(lines)
+            if (text := line.strip())
+            and not text.startswith("#")
+            and (text == key or text.startswith(f"{key}="))
+        ]
+
+    def put(key: str, value: int) -> None:
+        found = active(key)
+        for i in found:
+            lines[i] = f"{key}={value}"
+        if not found:
+            base.append(f"{key}={value}")
+
+    def comment_out(key: str) -> None:
+        for i in active(key):
+            lines[i] = f"#{lines[i]}"
+
+    put("boot_delay", settings.boot_delay)
+    if settings.memory_limit_mb == 0:
+        comment_out("total_mem")
+    elif settings.memory_limit_mb is not None:
+        put("total_mem", settings.memory_limit_mb)
+    if not settings.pcie:
+        comment_out("dtparam=pciex1")
+        comment_out("dtparam=pciex1_gen")
+    else:
+        if not active("dtparam=pciex1"):
+            base.append("dtparam=pciex1")
+        if not settings.pcie_gen3:
+            comment_out("dtparam=pciex1_gen")
+        elif not active("dtparam=pciex1_gen"):
+            base.append("dtparam=pciex1_gen=3")
+    if settings.antenna == AntennaMode.INTERNAL:
+        base.append("dtparam=ant1")
+    elif settings.antenna == AntennaMode.EXTERNAL:
+        base.append("dtparam=ant2")
+
+    if base:
+        # a dtparam binds to the overlay loaded last, so base parameters go before the first one
+        overlays = [i for i, line in enumerate(lines) if line.strip().startswith("dtoverlay=")]
+        at = overlays[0] if overlays else len(lines)
+        # stay above the comment lines that belong to that overlay
+        while overlays and at and lines[at - 1].lstrip().startswith("#"):
+            at -= 1
+        lines[at:at] = [_HATCHER_MARK, *base, *([""] if overlays else [])]
+    end = ([overlay] if overlay else []) + settings.extra_lines
+    if end:
+        lines += ["", _HATCHER_MARK, *end]
+
+    config = "\n".join(lines) + ("\n" if config_text.endswith(("\n", "\r")) else "")
+    cmdline = " ".join(cmdline_text.split() + boot.cmdline_txt.extra_tokens) + "\n"
+    return {"config.txt": config, "cmdline.txt": cmdline}
+
+
+def _apply_pistorm5_settings(workflow: BuildWorkflow, emu68_boot_staging: Path) -> None:
+    """write the boot settings into the package's config.txt and cmdline.txt"""
+    boot, display = workflow.config.emu68_boot, workflow.config.display
+    if (
+        vc5_hdmi_overlay(display, boot.config_txt.hdmi_dvi) is not None
+        and not (emu68_boot_staging / "overlays" / "vc5-hdmi.dtbo").is_file()
+    ):
         raise BuildError(
             "The PiStorm5 boot archive has no overlays/vc5-hdmi.dtbo, so the HDMI mode "
-            "cannot be set. Pick Automatic under Display."
+            "and DVI output cannot be set. Pick Automatic under Display and turn DVI mode off."
         )
-    # without this line Emu68 waits for the monitor's hotplug and EDID and may stay dark
-    with (emu68_boot_staging / "config.txt").open("a", encoding="utf-8", newline="\n") as file:
-        file.write(f"\n# HDMI mode set by Emu68 Hatcher\n{line}\n")
-    workflow.logger.info(f"config.txt: {line}")
+    texts = {}
+    for name in ("config.txt", "cmdline.txt"):
+        path = emu68_boot_staging / name
+        texts[name] = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+    files = pistorm5_boot_files(texts["config.txt"], texts["cmdline.txt"], boot, display)
+    for name, text in files.items():
+        (emu68_boot_staging / name).write_text(text, encoding="utf-8", newline="\n")
+        old = set(texts[name].splitlines()) | {"", _HATCHER_MARK}
+        for line in text.splitlines():
+            if line not in old:
+                workflow.logger.info(f"{name}: {line}")
 
 
 def _generate_boot_config(

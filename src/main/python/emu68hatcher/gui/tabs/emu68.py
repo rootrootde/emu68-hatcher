@@ -3,6 +3,7 @@
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QButtonGroup,
+    QCheckBox,
     QComboBox,
     QGroupBox,
     QHBoxLayout,
@@ -104,10 +105,8 @@ class Emu68Tab(QWidget):
             spin.setMinimumWidth(92)
 
     def _set_advanced_visible(self, visible: bool):
-        # PiStorm5 boots its own config.txt, so none of these settings apply
-        visible = visible and self.emu68_version != Emu68Version.PISTORM5
         for widget in self._advanced_widgets:
-            widget.setVisible(visible)
+            widget.setVisible(visible and widget not in self.advanced.hidden_groups)
         self.advanced_button.setText(
             "Hide advanced settings" if visible else "Show advanced settings"
         )
@@ -133,7 +132,7 @@ class Emu68Tab(QWidget):
         layout.addWidget(self.release_radio_pistorm5)
         self.pistorm5_hint = QLabel(
             "Needs a bootloader EEPROM from 2025-01 or newer. "
-            "Boot settings come from the package; only the HDMI mode under Display is added."
+            "The settings below are applied to the config.txt of the package."
         )
         self.pistorm5_hint.setWordWrap(True)
         self.pistorm5_hint.setProperty("tone", "muted")
@@ -142,7 +141,7 @@ class Emu68Tab(QWidget):
 
     def _create_hardware_group(self) -> QGroupBox:
         hardware_group = QGroupBox("Hardware")
-        form = form_layout(hardware_group, top=True)
+        form = self.hardware_form = form_layout(hardware_group, top=True)
         labels: list[QLabel] = []
 
         self.antenna_combo = QComboBox()
@@ -151,9 +150,9 @@ class Emu68Tab(QWidget):
         self.antenna_combo.addItem("External (ant2)", "external")
         add_form_row(
             form,
-            "CM4 antenna:",
+            "CM4/CM5 antenna:",
             self.antenna_combo,
-            "Selects the internal antenna or external connector on CM4 boards.",
+            "Selects the internal antenna or external connector on CM4 and CM5 boards.",
             labels=labels,
         )
 
@@ -169,6 +168,36 @@ class Emu68Tab(QWidget):
             labels=labels,
         )
 
+        self.pcie_check = QCheckBox("Enabled")
+        self.pcie_check.setChecked(True)
+        add_form_row(
+            form,
+            "PCIe slot:",
+            self.pcie_check,
+            "Enables the PCIe x1 slot, for NVMe drives.",
+            labels=labels,
+        )
+
+        self.pcie_gen3_check = QCheckBox("Gen 3")
+        self.pcie_gen3_check.setChecked(True)
+        self.pcie_check.toggled.connect(self.pcie_gen3_check.setEnabled)
+        add_form_row(
+            form,
+            "PCIe speed:",
+            self.pcie_gen3_check,
+            "Turn off when the adapter or cable is only rated for Gen 2.",
+            labels=labels,
+        )
+
+        self.hdmi_dvi_check = QCheckBox("DVI mode")
+        add_form_row(
+            form,
+            "HDMI signal:",
+            self.hdmi_dvi_check,
+            "Sends a plain DVI signal for DVI monitors and HDMI-to-DVI adapters.",
+            labels=labels,
+        )
+
         return hardware_group
 
     def set_emu68_version(self, version: Emu68Version | str):
@@ -181,9 +210,9 @@ class Emu68Tab(QWidget):
             self.release_radio_stable.setChecked(True)
         pistorm5 = self.emu68_version == Emu68Version.PISTORM5
         self.pistorm5_hint.setVisible(pistorm5)
-        self.hardware_group.setVisible(not pistorm5)
-        self.advanced_button.setVisible(not pistorm5)
-        self._set_advanced_visible(self.advanced_button.isChecked())
+        self.hardware_form.setRowVisible(self.storage_timing_combo, not pistorm5)
+        for check in (self.pcie_check, self.pcie_gen3_check, self.hdmi_dvi_check):
+            self.hardware_form.setRowVisible(check, pistorm5)
 
         if self.emu68_version == Emu68Version.V1_1_0_BETA_1:
             defaults = (2, 0, 0, "disabled", "internal", "disabled")
@@ -196,6 +225,7 @@ class Emu68Tab(QWidget):
         )
         set_release_default(self.antenna_combo, antenna)
         self.advanced.update_custom_fields()
+        self._set_advanced_visible(self.advanced_button.isChecked())
         self.emu68_version_changed.emit(self.emu68_version.value)
 
     def get_emu68_version(self) -> Emu68Version:
@@ -209,8 +239,18 @@ class Emu68Tab(QWidget):
         self.set_emu68_version(self.get_emu68_version())
 
     def get_settings(self) -> dict:
-        return self.advanced.get_settings(antenna=self.antenna_combo.currentData())
+        settings = self.advanced.get_settings(antenna=self.antenna_combo.currentData())
+        settings["config_txt"].update(
+            pcie=self.pcie_check.isChecked(),
+            pcie_gen3=self.pcie_gen3_check.isChecked(),
+            hdmi_dvi=self.hdmi_dvi_check.isChecked(),
+        )
+        return settings
 
     def set_settings(self, settings: Emu68BootSettings):
-        select_combo_by_data(self.antenna_combo, settings.config_txt.antenna.value)
+        config = settings.config_txt
+        select_combo_by_data(self.antenna_combo, config.antenna.value)
+        self.pcie_check.setChecked(config.pcie)
+        self.pcie_gen3_check.setChecked(config.pcie_gen3)
+        self.hdmi_dvi_check.setChecked(config.hdmi_dvi)
         self.advanced.set_settings(settings)

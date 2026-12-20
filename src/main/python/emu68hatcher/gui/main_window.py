@@ -1,6 +1,7 @@
 """Main window with six freely accessible work areas."""
 
 import sys
+import zipfile
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QObject, Qt, QTimer
@@ -27,10 +28,12 @@ from PySide6.QtWidgets import (
 
 from emu68hatcher import __version__
 from emu68hatcher.builder.host.disk_info import normalise_device
+from emu68hatcher.builder.host.download_catalog import get_emu68_boot_files
+from emu68hatcher.builder.pipeline.configure_boot import pistorm5_boot_files
 from emu68hatcher.builder.staging.scripts.generator import render_boot_partition_files
 from emu68hatcher.config.boot_models import Emu68BootSettings
 from emu68hatcher.config.constants import USB_STACKS
-from emu68hatcher.config.display_models import CustomScreenMode
+from emu68hatcher.config.display_models import CustomScreenMode, DisplayConfig
 from emu68hatcher.config.loader import read_config, save_config
 from emu68hatcher.config.schema import OutputType
 from emu68hatcher.data.emu68_releases import card_release
@@ -64,6 +67,7 @@ from emu68hatcher.gui.work_areas import (
     scroll_page,
     scroll_to,
 )
+from emu68hatcher.utils.paths import get_downloads_dir
 
 
 class MainWindow(QMainWindow):
@@ -467,16 +471,57 @@ class MainWindow(QMainWindow):
         settings["config_txt"].update(self.display_tab.get_emu68_boot_settings())
         return Emu68BootSettings.model_validate(settings)
 
+    def _render_own_config_preview(self) -> dict[str, str] | None:
+        """the package's boot files with the settings applied; None without a cached zip"""
+        version = self.emu68_tab.get_emu68_version().value
+        item = next(item for item in get_emu68_boot_files(version) if item.name == "emu68_boot")
+        path = get_downloads_dir() / item.name / item.filename
+        if not path.is_file():
+            return None
+        with zipfile.ZipFile(path) as archive:
+            names = set(archive.namelist())
+            texts = {
+                name: archive.read(name).decode("utf-8", errors="replace") if name in names else ""
+                for name in ("config.txt", "cmdline.txt")
+            }
+        display = self.display_tab.get_config()
+        hdmi_mode = display.get("hdmi_mode", "1280*720-50")
+        custom = (
+            {
+                key: display[key]
+                for key in (
+                    "width",
+                    "height",
+                    "framerate",
+                    "aspect_ratio",
+                    "margins",
+                    "interlace",
+                    "reduced_blanking",
+                )
+            }
+            if hdmi_mode == "Custom"
+            else None
+        )
+        return pistorm5_boot_files(
+            texts["config.txt"],
+            texts["cmdline.txt"],
+            self._collect_emu68_boot_settings(),
+            DisplayConfig(hdmi_mode=hdmi_mode, custom=custom),
+        )
+
     def _refresh_boot_files_preview(self):
         release = card_release(self.emu68_tab.get_emu68_version().value)
-        if release.config is not None:
-            self.boot_preview.set_error(
-                f"{release.name} boots with config.txt and cmdline.txt from its package. "
-                "Only the HDMI mode under Display is added to config.txt."
-            )
-            return
         try:
-            self.boot_preview.set_files(self._render_boot_files_preview())
+            if release.config is None:
+                files = self._render_boot_files_preview()
+            elif (files := self._render_own_config_preview()) is None:
+                self.boot_preview.set_error(
+                    f"{release.name} boots with config.txt and cmdline.txt from its package. "
+                    "Hatcher applies the settings of this tab and the HDMI mode under Display "
+                    "during the build; the preview needs the package in the download cache."
+                )
+                return
+            self.boot_preview.set_files(files)
         except Exception as error:
             self.boot_preview.set_error(f"Preview unavailable:\n{validation_message(error)}")
 
