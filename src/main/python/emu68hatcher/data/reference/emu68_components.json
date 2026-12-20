@@ -281,12 +281,12 @@
     {
       "always": true,
       "archive": {
-        "filename": "Pistorm32lite-BCM2712-v0.2.4-beta-amiga.lha",
+        "filename": "Pistorm32lite-BCM2712-v0.2.5-beta-amiga.lha",
         "kind": "lha",
         "md5": "e354b23db6df7df991c1fa0d3fe26bc6",
         "sha256": "56050ab2c8adfde4ea9bbefcc5f2728197a24448b73586311434e748f193710f",
         "size": 7118020,
-        "url": "https://github.com/captain-amygdala/Pistorm32lite-bcm2712-betatest/releases/download/v0.2.4-beta/Pistorm32lite-BCM2712-v0.2.4-beta-amiga.lha"
+        "url": "https://github.com/captain-amygdala/Pistorm32lite-bcm2712-betatest/releases/download/v0.2.5-beta/Pistorm32lite-BCM2712-v0.2.5-beta-amiga.lha"
       },
       "files": [
         {
@@ -496,19 +496,19 @@
       ],
       "id": "pistorm5_drivers",
       "requires": [],
-      "upstream_version": "0.2.4-beta"
+      "upstream_version": "0.2.5-beta"
     }
   ],
   "pistorm5-0.2.4-beta": [
     {
       "always": true,
       "archive": {
-        "filename": "Pistorm32lite-BCM2712-v0.2.4-beta-amiga.lha",
+        "filename": "Pistorm32lite-BCM2712-v0.2.5-beta-amiga.lha",
         "kind": "lha",
         "md5": "e354b23db6df7df991c1fa0d3fe26bc6",
         "sha256": "56050ab2c8adfde4ea9bbefcc5f2728197a24448b73586311434e748f193710f",
         "size": 7118020,
-        "url": "https://github.com/captain-amygdala/Pistorm32lite-bcm2712-betatest/releases/download/v0.2.4-beta/Pistorm32lite-BCM2712-v0.2.4-beta-amiga.lha"
+        "url": "https://github.com/captain-amygdala/Pistorm32lite-bcm2712-betatest/releases/download/v0.2.5-beta/Pistorm32lite-BCM2712-v0.2.5-beta-amiga.lha"
       },
       "files": [
         {
@@ -718,7 +718,229 @@
       ],
       "id": "pistorm5_drivers",
       "requires": [],
-      "upstream_version": "0.2.4-beta"
+      "upstream_version": "0.2.5-beta"
+    }
+  ],
+  "pistorm5-0.2.5-beta": [
+    {
+      "always": true,
+      "archive": {
+        "filename": "Pistorm32lite-BCM2712-v0.2.5-beta-amiga.lha",
+        "kind": "lha",
+        "md5": "e354b23db6df7df991c1fa0d3fe26bc6",
+        "sha256": "56050ab2c8adfde4ea9bbefcc5f2728197a24448b73586311434e748f193710f",
+        "size": 7118020,
+        "url": "https://github.com/captain-amygdala/Pistorm32lite-bcm2712-betatest/releases/download/v0.2.5-beta/Pistorm32lite-BCM2712-v0.2.5-beta-amiga.lha"
+      },
+      "files": [
+        {
+          "member": "C/BCM2712Fan",
+          "sha256": "3a6e549c46bf4b88498d248a57372648ce368073a5dc8b4aff10cb179572419c",
+          "size": 4016,
+          "to": "C/BCM2712Fan"
+        },
+        {
+          "member": "C/Pi5Diag",
+          "sha256": "76c14f51747016277365ea2d7650bb1c9c0580eae44c6b030108a526a0f397a3",
+          "size": 20280,
+          "to": "C/Pi5Diag"
+        },
+        {
+          "member": "C/WiFiCTL",
+          "sha256": "59b491c9c80199073ccade2d119739f3a7c70502f68e6679f504d249b35f02c1",
+          "size": 21636,
+          "to": "C/WiFiCTL"
+        },
+        {
+          "member": "C/nvmeadm",
+          "sha256": "f5867e1b49fe198858f2e8b2994c49ae9e71a29972cb4367237867703ebc1823",
+          "size": 38484,
+          "to": "C/nvmeadm"
+        },
+        {
+          "member": "C/nvmeinfo",
+          "sha256": "522c1a56507587b802e0de9fc1867250144e1a7436abad7686cc507ceb8942c3",
+          "size": 7356,
+          "to": "C/nvmeinfo"
+        },
+        {
+          "member": "Devs/Firmware/brcmfmac43430-sdio.txt",
+          "sha256": "fc3949a4c32f07c18308e7e145c7615be314158e7d714a80e04e4791f16495f9",
+          "size": 1121,
+          "to": "Devs/Firmware/brcmfmac43430-sdio.txt"
+        },
+        {
+          "member": "Devs/Firmware/brcmfmac43436-sdio.bin",
+          "sha256": "510a7dd1e056199b309425548ee0bd846993a1837ac7fa1e4d3e641f05a1327a",
+          "size": 416101,
+          "to": "Devs/Firmware/brcmfmac43436-sdio.bin"
+        },
+        {
+          "member": "Devs/Firmware/brcmfmac43436-sdio.clm_blob",
+          "sha256": "fce7cbb62ffa6a5a65ca97b13f6fbf28d06c02d986c2072d65bf72164755fc34",
+          "size": 11209,
+          "to": "Devs/Firmware/brcmfmac43436-sdio.clm_blob"
+        },
+        {
+          "member": "Devs/Firmware/brcmfmac43436-sdio.txt",
+          "sha256": "4cda90facd8844cff60d80b34b24ecbae76adb9a62508a109461b8bf42b478d1",
+          "size": 1706,
+          "to": "Devs/Firmware/brcmfmac43436-sdio.txt"
+        },
+        {
+          "member": "Devs/Firmware/brcmfmac43436s-sdio.bin",
+          "sha256": "68b9bcc9855d91733cd44c21de4cb507c91b0d32d838c0696def5eb96c99e2de",
+          "size": 442211,
+          "to": "Devs/Firmware/brcmfmac43436s-sdio.bin"
+        },
+        {
+          "member": "Devs/Firmware/brcmfmac43436s-sdio.txt",
+          "sha256": "37a8b85a5a9742761101b764a07bc4d0c8b09f2e180eaea3b503a834277ad595",
+          "size": 1185,
+          "to": "Devs/Firmware/brcmfmac43436s-sdio.txt"
+        },
+        {
+          "member": "Devs/Firmware/brcmfmac43455-sdio.txt",
+          "sha256": "ca709be81a78bdb6932936374f39943acbd7af07fae6151011127599a3ce9e3d",
+          "size": 2074,
+          "to": "Devs/Firmware/brcmfmac43455-sdio.txt"
+        },
+        {
+          "member": "Devs/Firmware/brcmfmac43456-sdio.bin",
+          "sha256": "ddf83f2100885b166be52d21c8966db164fdd4e1d816aca2acc67ee9cc28d726",
+          "size": 495898,
+          "to": "Devs/Firmware/brcmfmac43456-sdio.bin"
+        },
+        {
+          "member": "Devs/Firmware/brcmfmac43456-sdio.clm_blob",
+          "sha256": "2dbd7d22fc9af0eb560ceab45b19646d211bc7b34a1dd00c6bfac5dd6ba25e8a",
+          "size": 7163,
+          "to": "Devs/Firmware/brcmfmac43456-sdio.clm_blob"
+        },
+        {
+          "member": "Devs/Firmware/brcmfmac43456-sdio.txt",
+          "sha256": "44e0bb322dc1f39a4b0a89f30ffdd28bc93f7d7aaf534d06d229fe56f6198194",
+          "size": 2053,
+          "to": "Devs/Firmware/brcmfmac43456-sdio.txt"
+        },
+        {
+          "member": "Devs/Firmware/cyfmac43430-sdio.bin",
+          "sha256": "0717f8e798f3962230e76e9d840385ba127a38d31d6a55acd5c97cf53e4acc9d",
+          "size": 399344,
+          "to": "Devs/Firmware/cyfmac43430-sdio.bin"
+        },
+        {
+          "member": "Devs/Firmware/cyfmac43430-sdio.clm_blob",
+          "sha256": "3376b9c9b32d16bf762e21c7fafb665365070ae240d092498d0d1987c22022aa",
+          "size": 4733,
+          "to": "Devs/Firmware/cyfmac43430-sdio.clm_blob"
+        },
+        {
+          "member": "Devs/Firmware/cyfmac43455-sdio.bin",
+          "sha256": "d408faa9d0d5b1a2f9912dcea53ab0be48217288e398406d117f0edafe7c3edd",
+          "size": 643651,
+          "to": "Devs/Firmware/cyfmac43455-sdio.bin"
+        },
+        {
+          "member": "Devs/Firmware/cyfmac43455-sdio.clm_blob",
+          "sha256": "9823842cae9fb9a5dd1e5fb31f595516ec7deee341354bef30bb3026eee29cc1",
+          "size": 2676,
+          "to": "Devs/Firmware/cyfmac43455-sdio.clm_blob"
+        },
+        {
+          "member": "Devs/Firmware/cyfmac43455-sdio.txt",
+          "sha256": "ca709be81a78bdb6932936374f39943acbd7af07fae6151011127599a3ce9e3d",
+          "size": 2074,
+          "to": "Devs/Firmware/cyfmac43455-sdio.txt"
+        },
+        {
+          "member": "Devs/Monitors/VideoCore5.info",
+          "sha256": "7c1560ce1ded41ed8c52ff5269cc86ef466bba20802bed01bb8a54a53385cf45",
+          "size": 526,
+          "to": "Devs/Monitors/VideoCore5.info"
+        },
+        {
+          "member": "Devs/NetInterfaces/RP1ETH",
+          "sha256": "03db2fb62e574bdac0e4d7d2deef3d033727b859db352e5d6ceb34bb6b5ae7a1",
+          "size": 57,
+          "to": "Devs/NetInterfaces/genet"
+        },
+        {
+          "member": "Devs/Networks/rp1eth.device",
+          "sha256": "48ba707d36d158287ee7b741a0d601d36b3cb87004002fc9234cd816afb9706d",
+          "size": 20136,
+          "to": "Devs/Networks/rp1eth.device"
+        },
+        {
+          "member": "Devs/Networks/wifipi.device",
+          "sha256": "f5226ec71cbc885abba403439db4e37f70a07eda95ca148231b815cc5cb39c87",
+          "size": 59520,
+          "to": "Devs/Networks/wifipi.device"
+        },
+        {
+          "member": "Devs/USBHardware/dwc2usb.device",
+          "sha256": "44030e34e4aeaad5b15e2078791e84f234d0aba9817edbd756666ceb01dd36bb",
+          "size": 73296,
+          "to": "Devs/USBHardware/dwc2usb.device"
+        },
+        {
+          "member": "Devs/USBHardware/xhci.device",
+          "sha256": "776b02ce6730e892f339acc3acfc83a383b924257f754e748673c4e425571db5",
+          "size": 120720,
+          "to": "Devs/USBHardware/xhci.device"
+        },
+        {
+          "member": "Devs/nvme.device",
+          "sha256": "2950cf1d228006b3b1808958895144bb8f966c89fb1b7c223a55d8e5929c9932",
+          "size": 62688,
+          "to": "Devs/nvme.device"
+        },
+        {
+          "member": "Libs/Picasso96/VideoCore5.card",
+          "sha256": "e19eb0febec94436d3aa3287959787049476f65a4c65b0756087ed3d77981f2d",
+          "size": 6376,
+          "to": "Libs/Picasso96/VideoCore5.card"
+        },
+        {
+          "member": "Libs/bcmpcie.library",
+          "sha256": "2aa6b49ba1aa9f7fa8bd908b641618d4014b85e4679c143754aba95b53cf6931",
+          "size": 45236,
+          "to": "Libs/bcmpcie.library"
+        },
+        {
+          "member": "Libs/gic400.library",
+          "sha256": "bf64de283773546512bb4f4cc93aa714d2f9bea29307870e788de3b30df34929",
+          "size": 17436,
+          "to": "Libs/gic400.library"
+        },
+        {
+          "member": "Libs/ogles2.library",
+          "sha256": "362572409669f4a86e8c7810681ad34aca4f2ccb3b8be37a0492b7bf528e99e3",
+          "size": 624,
+          "to": "Libs/ogles2.library"
+        },
+        {
+          "member": "Libs/ogles3.library",
+          "sha256": "119cc5072688e94c1ec94941e14ed3d63ed64780bf0ab32fd4f6db50770f8e31",
+          "size": 624728,
+          "to": "Libs/ogles3.library"
+        },
+        {
+          "member": "Libs/openpci.library",
+          "sha256": "3c6273ca3871553321392e3869d8273e595a773c42f60591592eaa333e5e7a46",
+          "size": 1052,
+          "to": "Libs/openpci.library"
+        },
+        {
+          "member": "Libs/v3dglslc3",
+          "sha256": "7347eb7d4498669f42274e1830c0990e8e2b1af9c82c45d7c28eb8d398175ead",
+          "size": 19042120,
+          "to": "Libs/v3dglslc3"
+        }
+      ],
+      "id": "pistorm5_drivers",
+      "requires": [],
+      "upstream_version": "0.2.5-beta"
     }
   ],
   "rgb2rtg-0.81": [

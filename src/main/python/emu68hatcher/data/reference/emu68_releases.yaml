@@ -8,7 +8,7 @@
 #   kind      zip = boot archive extracted onto the FAT partition
 #             raw = single file copied as-is (VideoCore.card)
 #   url/size/sha256  exact GitHub release asset. All values below were computed
-#             from downloaded bytes on 2026-10-09 (PiStorm5: 2026-12-19) and match the sha256 digest
+#             from downloaded bytes on 2026-10-09 (PiStorm5: 2026-12-19, 0.2.5-beta: 2026-12-20) and match the sha256 digest
 #             GitHub reports for the asset. Use null for anything not checked
 #             that way - never fill in a guess.
 # dialect: which config.txt/cmdline.txt layout the builder writes for the release
@@ -26,9 +26,11 @@
 #
 # Fork releases (channel: fork) are complete builds of their own repository that the card
 # build can use too. They carry name, for and config: own: true (keys as for variants below):
-# config.txt and cmdline.txt come unchanged from the boot zip, so the dialect needs no
-# profile. Forks of one name may share a compat; the card build takes the last one listed,
-# and an older entry stays because cards report their build by id.
+# the card build applies the boot settings and the HDMI mode to the zip's config.txt and
+# appends the extra tokens to cmdline.txt; Emu68 Manager takes both files from the zip
+# as they are, so the dialect needs no profile. Forks of one name may share a compat; the
+# card build takes the last one listed, and an older entry stays because cards report
+# their build by id.
 #
 # variants: forks of Emu68 that only Emu68 Manager installs; the card build never reads them.
 #   The export makes each one a complete build from its base release (tag, kernels, profile,
@@ -162,6 +164,34 @@ releases:
         url: https://github.com/captain-amygdala/Pistorm32lite-bcm2712-betatest/releases/download/v0.2.4-beta/Pistorm32lite-BCM2712-v0.2.4-beta-sd_card.zip
         size: 1202262
         sha256: 076921d41c05502cefe65d0e54b2b6b259b4f103748a274741ae034fac8c4319
+    kernels:
+      modern: Emu68-pistorm5.gz
+      classic: Emu68-pistorm5.gz
+      pistorm16: Emu68-pistorm5.gz
+    components:
+      - pistorm5_drivers
+
+  - id: pistorm5-0.2.5-beta
+    name: PiStorm5
+    repository: captain-amygdala/Pistorm32lite-bcm2712-betatest
+    version: "0.2.5-beta"
+    tag: v0.2.5-beta
+    channel: fork
+    compat: pistorm5
+    dialect: pistorm5
+    sfs: true
+    for:
+      pi: ["5"]
+      text: PiStorm32-lite with Raspberry Pi 5 or CM5
+    config:
+      own: true
+    assets:
+      - role: emu68_boot
+        kind: zip
+        filename: Pistorm32lite-BCM2712-v0.2.5-beta-sd_card.zip
+        url: https://github.com/captain-amygdala/Pistorm32lite-bcm2712-betatest/releases/download/v0.2.5-beta/Pistorm32lite-BCM2712-v0.2.5-beta-sd_card.zip
+        size: 1201875
+        sha256: 29bec9b9d39f978b43144de9bf8061770abb2c94036fa5354848b4ba66eb395f
     kernels:
       modern: Emu68-pistorm5.gz
       classic: Emu68-pistorm5.gz
