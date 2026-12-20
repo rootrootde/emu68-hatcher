@@ -44,8 +44,10 @@ not offered for this release, because the package has no way to set them.
 Limits for now:
 
 - WiFi starts at boot from **S:wpa_supplicant.conf**, which the build writes
-  when a network name is set under **Network**. The Network Settings window on
-  the Amiga cannot switch WiFi yet.
+  when a network name is set under **Network**. Like Ethernet it stays off
+  until **Connect at boot** is switched on in the Network Settings window on
+  the Amiga; with lwip-amiga, which holds one interface at a time, it must
+  also be set to WiFi. The window cannot switch WiFi on or off yet.
 - No USB stack is set up. The USB drivers are on the card.
 - No MiamiDX.
 

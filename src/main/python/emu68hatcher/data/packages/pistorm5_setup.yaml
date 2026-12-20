@@ -22,10 +22,21 @@ install:
 - from: Tools/VC5Diag.info
   to: Tools/
 # S:wpa_supplicant.conf exists only when the card build was given WiFi settings
+# S:Network-disabled (written by the build) keeps WiFi off at boot like every other interface.
+# lwip holds one interface, so with ENVARC:Hatcher-NetBoot (lwip only) only the choice WIFI adds it
 scripts:
 - name: PiStorm5 WiFi
   content: |
     If EXISTS S:wpa_supplicant.conf
       C:WiFiCTL CONFIG S:wpa_supplicant.conf QUIET
-      C:AddNetInterface >NIL: DEVS:NetInterfaces/wifipi TIMEOUT=50
+      If NOT EXISTS S:Network-disabled
+        If EXISTS ENVARC:Hatcher-NetBoot
+          Search >NIL: ENVARC:Hatcher-NetBoot WIFI QUIET
+          If NOT WARN
+            C:AddNetInterface >NIL: DEVS:NetInterfaces/wifipi TIMEOUT=50
+          EndIf
+        Else
+          C:AddNetInterface >NIL: DEVS:NetInterfaces/wifipi TIMEOUT=50
+        EndIf
+      EndIf
     EndIf
