@@ -4540,7 +4540,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Amelinium.lha",
-              "hash": "192B1CBEC789621044E215C7875106EC",
+              "hash": "1ED41AB39C35CFC30739479F984A86E7",
               "path": null,
               "repo": null,
               "source": "web",
@@ -4623,7 +4623,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "2.0.4",
+            "upstream_version": "2.0.6",
             "versions": [
               "3.1",
               "3.2",
@@ -8175,12 +8175,12 @@
             "description": "FAT12/16/32 filesystem handler",
             "download": {
               "check_latest_release": true,
-              "filename": "fat95.v20261201.lha",
-              "hash": "444734D6F57B214673A751F6FCC80D79",
+              "filename": "fat95.v20261218.lha",
+              "hash": "156EABA8FCF18C431F0575057B31E7BF",
               "path": null,
               "repo": "pulchart/fat95",
               "source": "github",
-              "tag": "v20261201",
+              "tag": "v20261218",
               "url": null
             },
             "emu68_versions": null,
@@ -8217,7 +8217,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "20261201",
+            "upstream_version": "20261218",
             "versions": [
               "3.1",
               "3.2",
@@ -9776,9 +9776,9 @@
             "description": "WHDLoad game launcher",
             "download": {
               "check_latest_release": true,
-              "filename": "iGame.lha",
-              "hash": "65b2e3a667c4e43639869e8e13ed0833",
-              "path": "util/misc/iGame.lha",
+              "filename": "igame.lha",
+              "hash": "52512C8FDA0F19CB355E362E30424C4C",
+              "path": "util/misc/igame.lha",
               "repo": null,
               "source": "aminet",
               "tag": null,
@@ -9789,7 +9789,7 @@
             "group": "Games",
             "install": [
               {
-                "from": "iGame-v2.6.1.info",
+                "from": "iGame-v3.0.0.info",
                 "patch": [],
                 "recursive": false,
                 "rename": "iGame.info",
@@ -9798,7 +9798,7 @@
                 "xor": null
               },
               {
-                "from": "iGame-v2.6.1/iGame",
+                "from": "iGame-v3.0.0/iGame",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9807,7 +9807,7 @@
                 "xor": null
               },
               {
-                "from": "iGame-v2.6.1/iGame.info",
+                "from": "iGame-v3.0.0/iGame.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9816,7 +9816,7 @@
                 "xor": null
               },
               {
-                "from": "iGame-v2.6.1/iGame.guide",
+                "from": "iGame-v3.0.0/iGame.guide",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9825,7 +9825,7 @@
                 "xor": null
               },
               {
-                "from": "iGame-v2.6.1/iGame.guide.info",
+                "from": "iGame-v3.0.0/iGame.guide.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9834,7 +9834,7 @@
                 "xor": null
               },
               {
-                "from": "iGame-v2.6.1/genres",
+                "from": "iGame-v3.0.0/genres",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9843,7 +9843,7 @@
                 "xor": null
               },
               {
-                "from": "iGame-v2.6.1/igame.iff",
+                "from": "iGame-v3.0.0/igame.iff",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9852,7 +9852,7 @@
                 "xor": null
               },
               {
-                "from": "iGame-v2.6.1/logo.iff",
+                "from": "iGame-v3.0.0/logo.iff",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9861,7 +9861,7 @@
                 "xor": null
               },
               {
-                "from": "iGame-v2.6.1/catalogs",
+                "from": "iGame-v3.0.0/catalogs",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -9891,7 +9891,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "2.6.1",
+            "upstream_version": "3.0.0",
             "versions": [
               "3.1",
               "3.2",
@@ -18687,8 +18687,8 @@
             ]
           }
         },
-        "revision": 11,
-        "source_commit": "a52c42b9ea338af00b3b4b333cbc464f28420879"
+        "revision": 12,
+        "source_commit": "eeca4c04ddd112655a329151478cddf5891eac81"
       }
     ],
     "hatcher": {
@@ -18733,12 +18733,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
       "version": "1.6.0"
     },
-    "revision": 1797589517,
+    "revision": 1797761422,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "AHg9Y6RO3rM1Msdjg3DvHN3gDrRjAbJfoxm0F+cWUTe4SShoZ0GuBjiqydYaM9iG6J+KPzjv54BamGMpp+VDAA=="
+    "value": "UkfABn60iHfehZZEn5Xtkus2r/VDUw8bc5sLQJ7iMAZm7M6xNKa8eMK+pIJvzo4jq3boZ0CgHNJQ0nEHz3gDDg=="
   }
 }
