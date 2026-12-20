@@ -27,6 +27,17 @@ install:
   - offset: 0x11b1
     expect: 0x00
     value: 0xf6
+  # the adapter answers 30 to 390 us after the pulse; the stock wait of 90 beam steps takes 490 us
+  # on a CM5, so the read waits for three beam lines (130 to 190 us) on every board instead.
+  - offset: 0xb7f
+    expect: 0x59
+    value: 0x02
+  - offset: 0xb83
+    expect: 0x07
+    value: 0x06
+  - offset: 0xb87
+    expect: 0x07
+    value: 0x06
 
 # the vendor Installer emits Run" <>NIL:" (InstallerGen escaping artifact) and
 # wrong filename case; the script below uses the corrected form
