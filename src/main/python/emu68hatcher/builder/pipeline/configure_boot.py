@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 from emu68hatcher.builder.errors import BuildError
 from emu68hatcher.builder.staging.scripts.generator import generate_boot_partition_files
 from emu68hatcher.builder.state import CreatedImage
-from emu68hatcher.config.boot_models import AntennaMode, Emu68BootSettings
+from emu68hatcher.config.boot_models import AntennaMode, Emu68BootSettings, ReleaseToggle
 from emu68hatcher.config.constants import USB_STACKS
 from emu68hatcher.config.defaults import EMU68_BOOT_PARTITION_NAME
 from emu68hatcher.config.display_models import DisplayConfig
@@ -245,6 +245,12 @@ def pistorm5_boot_files(
         comment_out("total_mem")
     elif settings.memory_limit_mb is not None:
         put("total_mem", settings.memory_limit_mb)
+    if settings.cpu_turbo == ReleaseToggle.ENABLED:
+        put("arm_freq", settings.arm_freq_mhz)
+        if settings.gpu_freq_mhz is not None:
+            put("gpu_freq", settings.gpu_freq_mhz)
+        if settings.over_voltage_delta_uv > 0:
+            put("over_voltage_delta", settings.over_voltage_delta_uv)
     if not settings.pcie:
         comment_out("dtparam=pciex1")
         comment_out("dtparam=pciex1_gen")

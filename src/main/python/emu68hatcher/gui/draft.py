@@ -73,22 +73,30 @@ def restore_draft(controller, draft):
     from shiboken6 import isValid
 
     window = controller.window
-    for widget, value in draft["values"]:
-        if not isValid(widget):
-            continue
-        if isinstance(widget, QComboBox):
-            index = widget.findData(value[0]) if value[0] is not None else widget.findText(value[1])
-            # a release default entry changes its text with the release
-            widget.setCurrentIndex(index if index >= 0 else value[2])
-        elif isinstance(widget, QSpinBox):
-            widget.setValue(value)
-        elif isinstance(widget, QLineEdit):
-            widget.setText(value)
-        elif isinstance(widget, QPlainTextEdit):
-            widget.setPlainText(value)
-        else:
-            widget.setChecked(value)
+
+    def put_values():
+        for widget, value in draft["values"]:
+            if not isValid(widget):
+                continue
+            if isinstance(widget, QComboBox):
+                index = (
+                    widget.findData(value[0]) if value[0] is not None else widget.findText(value[1])
+                )
+                # a release default entry changes its text with the release
+                widget.setCurrentIndex(index if index >= 0 else value[2])
+            elif isinstance(widget, QSpinBox):
+                widget.setValue(value)
+            elif isinstance(widget, QLineEdit):
+                widget.setText(value)
+            elif isinstance(widget, QPlainTextEdit):
+                widget.setPlainText(value)
+            else:
+                widget.setChecked(value)
+
+    put_values()
     window.emu68_tab.set_emu68_version(window.emu68_tab.get_emu68_version())
+    # a release change resets the clock fields and their ranges, so the values go in again
+    put_values()
     window.network_tab._update_net_visibility()
     window.output_tab._on_mode_changed()
     window.kickstart_tab.asset_panel.directories = draft["directories"]

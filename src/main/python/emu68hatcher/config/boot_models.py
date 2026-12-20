@@ -54,8 +54,10 @@ class ConfigTxtSettings(BaseModel):
     memory_limit_mb: int | None = Field(default=None, ge=0, le=8192)
     gpu_memory_mb: int | None = Field(default=None, ge=0, le=512)
     cpu_turbo: ReleaseToggle = ReleaseToggle.DEFAULT
-    arm_freq_mhz: int = Field(default=1800, ge=600, le=2400)
+    arm_freq_mhz: int = Field(default=1800, ge=600, le=3200)
     over_voltage: int = Field(default=4, ge=-16, le=8)
+    gpu_freq_mhz: int | None = Field(default=None, ge=250, le=1200)
+    over_voltage_delta_uv: int = Field(default=0, ge=0, le=100000)
     arm_boost_pi4: bool = True
     force_hdmi: bool = True
     antenna: AntennaMode = AntennaMode.DEFAULT

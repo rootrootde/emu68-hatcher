@@ -5,6 +5,7 @@ from collections.abc import Callable
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
+    QFormLayout,
     QGridLayout,
     QGroupBox,
     QHBoxLayout,
@@ -44,6 +45,7 @@ class AdvancedBootSettings:
         self.emu68_version = emu68_version
         self._on_custom_timing = on_custom_timing
         self._syncing_storage_timing = False
+        self._pistorm5_ranges: bool | None = None
         storage_timing_combo.currentIndexChanged.connect(self.apply_storage_timing_selection)
 
         self.boot_group = self._create_boot_group()
@@ -230,7 +232,7 @@ class AdvancedBootSettings:
         labels: list[QLabel] = []
         left_form = self.cpu_left_form = form_layout(self.cpu_left_fields, top=True)
         self.cpu_right_fields = QWidget()
-        right_form = form_layout(self.cpu_right_fields, top=True)
+        right_form = self.cpu_right_form = form_layout(self.cpu_right_fields, top=True)
 
         self.memory_limit_combo = QComboBox()
         self.memory_limit_combo.addItem("Release default", None)
@@ -343,6 +345,36 @@ class AdvancedBootSettings:
             labels=labels,
         )
 
+        self.over_voltage_delta_spin = QSpinBox()
+        self.over_voltage_delta_spin.setRange(0, 100000)
+        self.over_voltage_delta_spin.setSingleStep(5000)
+        self.over_voltage_delta_spin.setSuffix(" µV")
+        add_form_row(
+            right_form,
+            "Voltage offset:",
+            self.over_voltage_delta_spin,
+            "Adds this offset in microvolts to the core voltage the firmware chooses.",
+            labels=labels,
+        )
+
+        self.gpu_freq_combo = QComboBox()
+        self.gpu_freq_combo.addItem("Firmware default", "default")
+        self.gpu_freq_combo.addItem("Custom", "custom")
+        self.gpu_freq_combo.currentIndexChanged.connect(self.update_custom_fields)
+        self.gpu_freq_spin = QSpinBox()
+        self.gpu_freq_spin.setRange(250, 1000)
+        self.gpu_freq_spin.setValue(500)
+        self.gpu_freq_spin.setSuffix(" MHz")
+        gpu_freq_field = paired_field(self.gpu_freq_combo, self.gpu_freq_spin)
+        add_form_row(
+            right_form,
+            "GPU frequency:",
+            gpu_freq_field,
+            "Sets the VideoCore core, V3D, ISP, H.264 and HEVC clocks together. "
+            "Use it instead of core_freq.",
+            labels=labels,
+        )
+
         self.z2_ram_combo = QComboBox()
         self.z2_ram_combo.addItem("Default", None)
         for size in (0, 1, 2, 4, 8):
@@ -367,6 +399,36 @@ class AdvancedBootSettings:
             "Sets the VC4 memory reported to P96. This is separate from GPU memory.",
             labels=labels,
         )
+
+        pistorm5_tips = (
+            (
+                left_form,
+                self.cpu_turbo_combo,
+                "Writes the ARM and GPU frequency and the voltage offset to config.txt "
+                "when enabled.",
+            ),
+            (
+                right_form,
+                self.arm_freq_spin,
+                "Sets the ARM clock. Without it a Pi 5 or CM5 runs at 2400 MHz.",
+            ),
+            (
+                right_form,
+                gpu_freq_field,
+                "Sets the core and V3D clocks together. Without it a CM5 measured 910 MHz core "
+                "and 1150 MHz V3D, so a value below 1150 slows V3D down.",
+            ),
+        )
+        self._cpu_tooltips = [
+            (form, field, field.toolTip(), tip) for form, field, tip in pistorm5_tips
+        ]
+        self._pistorm5_cpu_fields = {
+            self.memory_limit_combo.parentWidget(),
+            self.cpu_turbo_combo,
+            self.arm_freq_spin,
+            gpu_freq_field,
+            self.over_voltage_delta_spin,
+        }
 
         self.cpu_layout.addWidget(self.cpu_left_fields, 0, 0)
         self.cpu_layout.addWidget(self.cpu_right_fields, 1, 0)
@@ -555,12 +617,31 @@ class AdvancedBootSettings:
         self._syncing_storage_timing = False
 
     def set_release_visibility(self, version: Emu68Version):
-        """show only the rows that apply to the release; PiStorm5 keeps boot delay and Total RAM"""
+        """show only the rows that apply to the release; PiStorm5 keeps boot delay, RAM and clocks"""
         pistorm5 = version == Emu68Version.PISTORM5
-        for form in (self.boot_form, self.cpu_left_form):
-            for row in range(1, form.rowCount()):
-                form.setRowVisible(row, not pistorm5)
-        self.cpu_right_fields.setVisible(not pistorm5)
+        for row in range(1, self.boot_form.rowCount()):
+            self.boot_form.setRowVisible(row, not pistorm5)
+        for form in (self.cpu_left_form, self.cpu_right_form):
+            for row in range(form.rowCount()):
+                field = form.itemAt(row, QFormLayout.ItemRole.FieldRole).widget()
+                if pistorm5:
+                    form.setRowVisible(row, field in self._pistorm5_cpu_fields)
+                else:
+                    form.setRowVisible(row, field is not self.over_voltage_delta_spin)
+        for form, field, default_tip, pistorm5_tip in self._cpu_tooltips:
+            tip = pistorm5_tip if pistorm5 else default_tip
+            for item in (form.labelForField(field), field, *field.findChildren(QWidget)):
+                item.setToolTip(tip)
+                item.setAccessibleDescription(tip)
+        self.arm_freq_spin.setRange(*((1500, 3200) if pistorm5 else (600, 2400)))
+        self.gpu_freq_spin.setRange(*((500, 1200) if pistorm5 else (250, 1000)))
+        if pistorm5 != self._pistorm5_ranges:
+            self._pistorm5_ranges = pistorm5
+            self.arm_freq_spin.setValue(2400 if pistorm5 else 1800)
+            self.gpu_freq_spin.setValue(910 if pistorm5 else 500)
+            select_combo_by_data(self.gpu_freq_combo, "default")
+            # tuning chosen for one board family must not reach the other
+            select_combo_by_data(self.cpu_turbo_combo, "default")
         self.boot_form.labelForField(self.boot_delay_spin).setText(
             "Boot delay:" if pistorm5 else "start.elf delay:"
         )
@@ -598,6 +679,9 @@ class AdvancedBootSettings:
         cpu_custom = self.cpu_turbo_combo.currentData() == "enabled"
         self.arm_freq_spin.setEnabled(cpu_custom)
         self.over_voltage_spin.setEnabled(cpu_custom)
+        self.over_voltage_delta_spin.setEnabled(cpu_custom)
+        self.gpu_freq_combo.setEnabled(cpu_custom)
+        self.gpu_freq_spin.setEnabled(cpu_custom and self.gpu_freq_combo.currentData() == "custom")
         self.sd_clock_spin.setEnabled(not self.sd_low_speed_check.isChecked())
         self.emmc_clock_spin.setEnabled(not self.emmc_low_speed_check.isChecked())
         self.chip_distance_spin.setEnabled(self.chip_slowdown_check.isChecked())
@@ -627,6 +711,12 @@ class AdvancedBootSettings:
                 "cpu_turbo": self.cpu_turbo_combo.currentData(),
                 "arm_freq_mhz": self.arm_freq_spin.value(),
                 "over_voltage": self.over_voltage_spin.value(),
+                "over_voltage_delta_uv": self.over_voltage_delta_spin.value(),
+                "gpu_freq_mhz": (
+                    self.gpu_freq_spin.value()
+                    if self.gpu_freq_combo.currentData() == "custom"
+                    else None
+                ),
                 "arm_boost_pi4": self.arm_boost_check.isChecked(),
                 "antenna": antenna,
                 "extra_lines": self.extra_config_edit.toPlainText().splitlines(),
@@ -678,6 +768,12 @@ class AdvancedBootSettings:
         select_combo_by_data(self.cpu_turbo_combo, config.cpu_turbo.value)
         self.arm_freq_spin.setValue(config.arm_freq_mhz)
         self.over_voltage_spin.setValue(config.over_voltage)
+        self.over_voltage_delta_spin.setValue(config.over_voltage_delta_uv)
+        if config.gpu_freq_mhz is None:
+            select_combo_by_data(self.gpu_freq_combo, "default")
+        else:
+            select_combo_by_data(self.gpu_freq_combo, "custom")
+            self.gpu_freq_spin.setValue(config.gpu_freq_mhz)
         self.arm_boost_check.setChecked(config.arm_boost_pi4)
         self.extra_config_edit.setPlainText("\n".join(config.extra_lines))
 

@@ -33,12 +33,15 @@ package. The card boots only on a Pi 5 or CM5, and the bootloader EEPROM must
 be from 2025-01 or newer. The build starts from the **config.txt** and
 **cmdline.txt** of the package and writes these settings into them:
 **CM4/CM5 antenna**, **PCIe slot**, **PCIe speed**, **HDMI signal**, **Boot
-delay**, **Total RAM**, the extra **config.txt** lines and **cmdline.txt**
-tokens under **Manual overrides**, and the HDMI mode under **Display**. With
-**Automatic** the monitor decides, and a monitor that does not report itself
-at power-on then stays dark. The other Emu68 options (storage timing, CPU tuning, the
-Emu68 compatibility switches, the bus test) are not offered for this release,
-because the package has no way to set them. Limits for now:
+delay**, **Total RAM**, **CPU tuning** with **ARM frequency**, **GPU
+frequency** and **Voltage offset**, the extra **config.txt** lines and
+**cmdline.txt** tokens under **Manual overrides**, and the HDMI mode under
+**Display**. With **Automatic** the monitor decides, and a monitor that does
+not report itself at power-on then stays dark. Without **GPU frequency** the
+3D clock ran at 1150 MHz on a CM5, so a lower value slows it down. The other Emu68
+options (storage timing, the Emu68 compatibility switches, the bus test) are
+not offered for this release, because the package has no way to set them.
+Limits for now:
 
 - WiFi starts at boot from **S:wpa_supplicant.conf**, which the build writes
   when a network name is set under **Network**. The Network Settings window on

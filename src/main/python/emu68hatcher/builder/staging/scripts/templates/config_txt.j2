@@ -48,6 +48,10 @@ force_turbo=1
 over_voltage={{ over_voltage }}
 # Sets the ARM processor clock in megahertz.
 arm_freq={{ arm_freq_mhz }}
+{% if gpu_freq_mhz %}
+# Sets the VideoCore core, V3D, ISP and codec clocks together in megahertz.
+gpu_freq={{ gpu_freq_mhz }}
+{% endif %}
 {% endif %}
 {% endif %}
 

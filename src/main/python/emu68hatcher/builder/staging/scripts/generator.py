@@ -165,6 +165,7 @@ def _config_values(settings: Emu68BootSettings, emu68_version: str) -> dict:
         ),
         "cpu_turbo": turbo,
         "arm_freq_mhz": config.arm_freq_mhz,
+        "gpu_freq_mhz": config.gpu_freq_mhz,
         "over_voltage": config.over_voltage,
         "arm_boost_pi4": config.arm_boost_pi4,
         "force_hdmi": config.force_hdmi,
