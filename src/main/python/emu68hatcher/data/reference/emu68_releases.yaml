@@ -296,3 +296,107 @@ variants:
         - "C:rgb2rtg UNMENU"
         - "C:rgb2rtg UNINSTALL MONITOR"
         - "C:rgb2rtg UNINSTALL AHI"
+
+  - id: rgb2rtg-0.92
+    name: RGB2RTG
+    version: "0.92"
+    channel: fork
+    base: "1.1.0-beta.1"
+    for:
+      pi: ["4"]
+      text: A1200 with PiStorm32-lite and a Raspberry Pi 4 or CM4
+    config:
+      kernel: kernel/Emu68-rgb2rtg.gz
+      was: "#RGB2RTG-WAS:"
+      blocks:
+        - ["# RGB2RTG begin", "# RGB2RTG end"]
+        - ["# RGB2RTG last begin", "# RGB2RTG last end"]
+      text: |
+        [gpio4=0]
+        # RGB2RTG - Uninstall restores the #RGB2RTG-WAS: line
+        kernel=kernel/Emu68-rgb2rtg.gz
+        #RGB2RTG-WAS: kernel=Emu68-pistorm.gz
+        [all]
+        [gpio24=0]
+        # RGB2RTG - Uninstall restores the #RGB2RTG-WAS: line
+        kernel=kernel/Emu68-rgb2rtg.gz
+        #RGB2RTG-WAS: kernel=Emu68-pistorm.gz
+        [all]
+        # RGB2RTG begin
+        dtoverlay=unicam,boot
+        dtoverlay=rgb2rtg-vram
+        hdmi_group=1
+        hdmi_mode=31
+        hdmi_force_mode=1
+        hdmi_pixel_encoding=2
+        dtoverlay=pal
+        [pi3]
+        temp_soft_limit=70
+        [all]
+        force_turbo=1
+        # RGB2RTG end
+        # RGB2RTG last begin
+        # A PiStorm32-lite in stealth mode boots the RGB2RTG kernel whatever GPIO 17 reads.
+        [all]
+        [gpio4=0]
+        kernel=kernel/Emu68-rgb2rtg.gz
+        initramfs ps32lite-stealth-firmware.gz
+        [all]
+        # RGB2RTG last end
+      remove_hint: Execute SYS:Emu68-Hatcher/RGB2RTG/Recover
+    assets:
+      - role: variant_boot
+        kind: zip
+        filename: rgb2rtg-0.92-boot.zip
+        url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/6055558fd6f2ad10631ae95f8bda4d98-rgb2rtg-0.92-boot.zip
+        size: 1167536
+        sha256: 96c077cf6736e0cdc43ff2b5820ee0d829ac3d553891cac6e46850e7bea4332d
+      - role: emu68_videocore
+        kind: raw
+        filename: rgb2rtg-0.92-VideoCore.card
+        url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/2fb6876fe84cf6ed0776324970d7e459-rgb2rtg-0.92-VideoCore.card
+        size: 49564
+        sha256: b02156fb78154056166fab644e40e8136b311e7cfbaace59387b8e2bdc040bcc
+    components:
+      - id: rgb2rtg
+        always: true
+        upstream_version: "0.92"
+        requires: []
+        archive:
+          filename: rgb2rtg-0.92-sys.zip
+          url: https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/7ccb5ced90bd2381a44eb1988c67e948-rgb2rtg-0.92-sys.zip
+          kind: zip
+          size: 354705
+          md5: 7ccb5ced90bd2381a44eb1988c67e948
+          sha256: 774dbe49b976cbdb7feacc15669ad042b6268f3711ae594bfd9e998fbf3a7cf4
+        files:
+          - member: C/rgb2rtg
+            to: C/rgb2rtg
+            size: 469276
+            sha256: d6f770d8998df14339405acb1f8e250de6f721e88462dab5a633e36b886f292e
+          - member: Devs/AHI/rgb2rtg-hdmi.audio
+            to: Devs/AHI/rgb2rtg-hdmi.audio
+            size: 6164
+            sha256: c7290b23ed156023e6ba66a8fa1df5274c88f72fca9413fb67f9320fa10f8926
+          - member: Devs/AudioModes/RGB2RTG-HDMI
+            to: Devs/AudioModes/RGB2RTG-HDMI
+            size: 458
+            sha256: bc407634e3517f114be3aed75000a7dd596fb28278b4239810146caf80cd2280
+          - member: Utilities/RGB2RTG-SoundMonitor
+            to: Utilities/RGB2RTG-SoundMonitor
+            size: 3572
+            sha256: 5c3334a6063e7ba138317a931f953819c98d8df3864e5942e0882c261e03f028
+          - member: Utilities/RGB2RTG-Controller
+            to: Utilities/RGB2RTG-Controller
+            size: 231580
+            sha256: 601d9e070b6f4bbfee365f4450bc487dd44aea808f4248dff0572599ced153fd
+    commands:
+      installed:
+        - "C:rgb2rtg MENU"
+        - "C:rgb2rtg INSTALL MONITOR"
+        # 0.92: writes out what a PFS3 SYS: still holds before the power cycle
+        - "C:rgb2rtg INSTALL FLUSH"
+      removing:
+        - "C:rgb2rtg UNMENU"
+        - "C:rgb2rtg UNINSTALL MONITOR"
+        - "C:rgb2rtg UNINSTALL AHI"

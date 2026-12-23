@@ -170,7 +170,7 @@ files are packed from the upstream 7z with the pack script kept next to the mirr
 
 ```
 mkdir extract && bsdtar -xf RGB2RTG_A1200_v<version>.7z -C extract
-python3 -I pack.py extract/RGB2RTG_A1200 <version> <output dir>
+python3 -I pack.py extract <version> <output dir>
 ```
 
 Hatcher Prefs, Hatcher Updater and Emu68 Manager are packages like any other, pinned

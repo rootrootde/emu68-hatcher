@@ -1210,5 +1210,279 @@
       "requires": [],
       "upstream_version": "0.81"
     }
+  ],
+  "rgb2rtg-0.92": [
+    {
+      "archive": {
+        "filename": "Emu68-tools.zip",
+        "kind": "zip",
+        "md5": "505c72151d67988e415b330aa6e19a8c",
+        "sha256": "d8386650d9f6094a0b858fc62619c58188acf2037b98a55452a5331d29f6ec1a",
+        "size": 1753452,
+        "url": "https://github.com/michalsc/Emu68-tools/releases/download/v1.1/Emu68-tools.zip"
+      },
+      "files": [
+        {
+          "member": "Emu68Info/Emu68Info",
+          "sha256": "c7bf22c697de44a9d2054ed61b157552bf15d1bd6ef22322d5b65d5add7d561c",
+          "size": 60156,
+          "to": "C/EMU68INFO"
+        }
+      ],
+      "id": "emu68_core",
+      "requires": [],
+      "upstream_version": null
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.2.lha",
+        "kind": "lha",
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+      },
+      "files": [
+        {
+          "member": "LIBS/gic400.library",
+          "sha256": "3a95cd44ffda8b02d65fc05cdb4e561d5ac68561002c18c6e53d370c05d57403",
+          "size": 5296,
+          "to": "Libs/gic400.library"
+        },
+        {
+          "member": "LIBS/bcmpcie.library",
+          "sha256": "eca74a7191f16c8a97ed4dcb8d8ed7541b0b4206352cb956acf41041198ae94b",
+          "size": 39976,
+          "to": "Libs/bcmpcie.library"
+        }
+      ],
+      "id": "emu68_driver_libraries",
+      "requires": [],
+      "upstream_version": null
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.2.lha",
+        "kind": "lha",
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+      },
+      "files": [
+        {
+          "member": "DEVS/Networks/genet.device",
+          "sha256": "c7de026fdd4bbe23ded18e69ec9d9a1b8c178a3d761e9d7cfab347909e54cf2b",
+          "size": 49568,
+          "to": "Devs/Networks/genet.device"
+        },
+        {
+          "member": "C/genet-stats",
+          "sha256": "5bdce56c97fcc7231ff3fcd03065130742e0d2f057a937c8d78f55c75a38cb62",
+          "size": 13584,
+          "to": "C/genet-stats"
+        },
+        {
+          "member": "C/netdev-stats",
+          "sha256": "2258f831dd2ae6f3fd41d0011aaae909545027406632a7899dc0a0256aea9c24",
+          "size": 13040,
+          "to": "C/netdev-stats"
+        }
+      ],
+      "id": "emu68_ethernet",
+      "requires": [
+        "emu68_driver_libraries"
+      ],
+      "upstream_version": "5.1"
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.2.lha",
+        "kind": "lha",
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+      },
+      "files": [
+        {
+          "member": "DEVS/USBHardware/xhci-legacy.device",
+          "sha256": "05bff4f157e6dcfae9226d7dbb6f0e5531fad24fa88171e0751fb39d35dff707",
+          "size": 73528,
+          "to": "Devs/USBHardware/xhci-legacy.device"
+        }
+      ],
+      "id": "emu68_usb",
+      "requires": [
+        "emu68_driver_libraries"
+      ],
+      "upstream_version": "5.10"
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.2.lha",
+        "kind": "lha",
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+      },
+      "files": [
+        {
+          "member": "DEVS/USBHardware/xhci.device",
+          "sha256": "f357c75b0a9e7ed616e5d2b991558434171ddf8a541b9b2bd427e78be895d3bf",
+          "size": 81728,
+          "to": "Devs/USBHardware/xhci.device"
+        }
+      ],
+      "id": "emu68_usb_neptune",
+      "requires": [
+        "emu68_driver_libraries"
+      ],
+      "upstream_version": "6.8"
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.2.lha",
+        "kind": "lha",
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+      },
+      "files": [
+        {
+          "member": "DEVS/nvme.device",
+          "sha256": "7855dfe45f1c68c2ff8f3901209b98b7fe9a765d70dd32fd49b6f61429119341",
+          "size": 92388,
+          "to": "Devs/nvme.device"
+        },
+        {
+          "member": "C/nvmeinfo",
+          "sha256": "0726237e7224a9e49a4103e4ef5af44d532117c9e9cfebd7f51380d6bec6bfbb",
+          "size": 7296,
+          "to": "C/nvmeinfo"
+        },
+        {
+          "member": "C/nvmeadm",
+          "sha256": "0d1c960b84152aae8eb0d38ad4d7896194e4c8881b769c7c807b49f25c4df085",
+          "size": 39456,
+          "to": "C/nvmeadm"
+        }
+      ],
+      "id": "emu68_nvme",
+      "requires": [
+        "emu68_driver_libraries"
+      ],
+      "upstream_version": "1.10"
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.2.lha",
+        "kind": "lha",
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+      },
+      "files": [
+        {
+          "member": "LIBS/openpci.library",
+          "sha256": "79ebf9df816bf330acd8e7193a0ae7ece40ebea3cc0f8ce6e521ac040fb1ce2f",
+          "size": 1048,
+          "to": "Libs/openpci.library"
+        },
+        {
+          "member": "C/lspci",
+          "sha256": "c42cf88a193453114367a2269c1b56f2be4215607c40b6e4360f22ce2ffa1721",
+          "size": 9940,
+          "to": "C/lspci"
+        },
+        {
+          "member": "C/emu68check",
+          "sha256": "0fa002e3e49f31817c94d7391c165e808615073d19c0f18d9c118a8da49a9069",
+          "size": 3388,
+          "to": "C/emu68check"
+        }
+      ],
+      "id": "emu68_pci_tools",
+      "requires": [
+        "emu68_driver_libraries"
+      ],
+      "upstream_version": null
+    },
+    {
+      "archive": {
+        "filename": "emu68-drivers-2.4.2.lha",
+        "kind": "lha",
+        "md5": "1ef9bb59f7a606797a4bd0fcf0f582fa",
+        "sha256": "313870030427aaea8bfe33bf71ae8c15ea86931ea35ae74a6b8b772e69eeb6a2",
+        "size": 822189,
+        "url": "https://github.com/rondoval/emu68-driver-stack/releases/download/v2.4.2/emu68-drivers-2.4.2.lha"
+      },
+      "files": [
+        {
+          "member": "DEVS/vchiq.device",
+          "sha256": "7f11bee33225125f445b50cfc412771d6955322622c092afd094d51f87646e22",
+          "size": 24860,
+          "to": "Devs/vchiq.device"
+        },
+        {
+          "member": "C/VCHIQInfo",
+          "sha256": "c05e5091c60660e095b3360aaf6d6777ef701390a875b92b9667da9c49ddb3dd",
+          "size": 11720,
+          "to": "C/VCHIQInfo"
+        }
+      ],
+      "id": "emu68_vchiq",
+      "requires": [],
+      "upstream_version": "0.8"
+    },
+    {
+      "always": true,
+      "archive": {
+        "filename": "rgb2rtg-0.92-sys.zip",
+        "kind": "zip",
+        "md5": "7ccb5ced90bd2381a44eb1988c67e948",
+        "sha256": "774dbe49b976cbdb7feacc15669ad042b6268f3711ae594bfd9e998fbf3a7cf4",
+        "size": 354705,
+        "url": "https://github.com/rootrootde/emu68-hatcher-archives/releases/download/archives/7ccb5ced90bd2381a44eb1988c67e948-rgb2rtg-0.92-sys.zip"
+      },
+      "files": [
+        {
+          "member": "C/rgb2rtg",
+          "sha256": "d6f770d8998df14339405acb1f8e250de6f721e88462dab5a633e36b886f292e",
+          "size": 469276,
+          "to": "C/rgb2rtg"
+        },
+        {
+          "member": "Devs/AHI/rgb2rtg-hdmi.audio",
+          "sha256": "c7290b23ed156023e6ba66a8fa1df5274c88f72fca9413fb67f9320fa10f8926",
+          "size": 6164,
+          "to": "Devs/AHI/rgb2rtg-hdmi.audio"
+        },
+        {
+          "member": "Devs/AudioModes/RGB2RTG-HDMI",
+          "sha256": "bc407634e3517f114be3aed75000a7dd596fb28278b4239810146caf80cd2280",
+          "size": 458,
+          "to": "Devs/AudioModes/RGB2RTG-HDMI"
+        },
+        {
+          "member": "Utilities/RGB2RTG-SoundMonitor",
+          "sha256": "5c3334a6063e7ba138317a931f953819c98d8df3864e5942e0882c261e03f028",
+          "size": 3572,
+          "to": "Utilities/RGB2RTG-SoundMonitor"
+        },
+        {
+          "member": "Utilities/RGB2RTG-Controller",
+          "sha256": "601d9e070b6f4bbfee365f4450bc487dd44aea808f4248dff0572599ced153fd",
+          "size": 231580,
+          "to": "Utilities/RGB2RTG-Controller"
+        }
+      ],
+      "id": "rgb2rtg",
+      "requires": [],
+      "upstream_version": "0.92"
+    }
   ]
 }
