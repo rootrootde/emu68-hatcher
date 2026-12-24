@@ -2,7 +2,7 @@ name: amigram
 friendly_name: Amigram
 group: Internet
 description: 'Telegram client'
-upstream_version: '0.9'
+upstream_version: '1.0'
 versions:
 - '3.1'
 - '3.2'
@@ -13,7 +13,7 @@ default: false
 download:
   source: aminet
   path: comm/tcp/Amigram.lha
-  hash: 96d795c2d84df9d017060982b636beac
+  hash: 4b8451482a7124bbb0282b78d89b28cf
   filename: Amigram.lha
 # Amigram-TUI is an empty file in this archive, so it and its icon are left out
 install:
@@ -35,6 +35,9 @@ install:
 - from: Amigram/sounds
   to: Programs/Amigram/
 - from: Amigram/*.txt
+  to: Programs/Amigram/
+# opened by the Manual button in Help
+- from: Amigram/*.guide
   to: Programs/Amigram/
 - from: Amigram/LICENSE
   to: Programs/Amigram/
