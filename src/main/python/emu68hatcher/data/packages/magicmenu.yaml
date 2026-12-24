@@ -2,8 +2,8 @@ name: magicmenu
 friendly_name: MagicMenu
 bundle: magicmenu
 group: Commodities
-description: 'intuition menu enhancer 3.1 - pop-up, sticky and transparent menus'
-upstream_version: '3.1'
+description: 'intuition menu enhancer 3.2 - pop-up, sticky and transparent menus'
+upstream_version: '3.2'
 versions:
 - '3.1'
 - '3.2'
@@ -17,9 +17,9 @@ requires:
 download:
   source: github
   repo: AmiKit/MagicMenu
-  tag: v3.1
-  hash: 4539081FCE7789F11374B07F99915AE1
-  filename: MagicMenu_3.1.lha
+  tag: v3.2
+  hash: F1D09E018E3A088FBF78A5ADAEB3C304
+  filename: MagicMenu_3.2.lha
 # the archive mirrors the destinations (WBStartup/, Prefs/, Catalogs/); the
 # install script only adds the icon-set choice and the LOCALE: copies.
 # DualPNG icons (the 3.1 default set): PowerIcons-style plain PNG files -
