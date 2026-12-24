@@ -2,7 +2,7 @@ name: mintvid
 friendly_name: MintVID
 group: Tools
 description: 'video player for files, streams, IPTV and YouTube, with the PiStorm VideoCore player'
-upstream_version: '1.5.0'
+upstream_version: '1.6.0'
 # no 3.1: the menu entry starts the ReAction window, 3.1 has only MintVID-GT to offer
 versions:
 - '3.2'
@@ -16,7 +16,7 @@ requires:
 download:
   source: aminet
   path: gfx/show/MintVID.lha
-  hash: 034837f9f950978b43ccbf8c6dc9140d
+  hash: 70f992a54fa930efa5d376569255a838
   filename: MintVID.lha
 # MintVID040 is the drawer the readme names for Emu68 and the only one with mrberry
 install:
