@@ -264,6 +264,7 @@ class _TableRelease(BaseModel):
     compat: str | None = Field(default=None, min_length=1)
     dialect: str = Field(pattern=_DIALECT.pattern)
     sfs: bool  # mounts SFS partitions
+    manager: bool = True  # False: card build only, left out of the Manager export
     assets: list[_TableAsset]
     kernels: dict[str, str]
     # driver packages Emu68 Manager installs with this build, locked in emu68_components.json
@@ -563,7 +564,7 @@ def builds_index_payload(revision: int, commit: str) -> dict:
             ],
         }
 
-    builds = [build(release) for release in table.releases]
+    builds = [build(release) for release in table.releases if release.manager]
     bases = {release.version: release for release in table.releases}
     for variant in table.variants:
         base = bases[variant.base]

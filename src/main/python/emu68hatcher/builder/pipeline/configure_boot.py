@@ -132,6 +132,14 @@ def _copy_emu68_boot_files(
         if kernels_copied == 0:
             raise BuildError(f"Emu68 archive {secondary_name} contained no kernel")
 
+    for asset in card_release(workflow.config.emu68_version.value).assets:
+        if asset.role == "emu68_kernel":
+            # a kernel released alone replaces the one from the boot zip
+            kernel = image.extracted.downloaded.downloaded_files["emu68_kernel"]
+            shutil.copy2(kernel, emu68_boot_staging / asset.filename)
+            boot_files_copied += 1
+            workflow.logger.info(f"Copied kernel over the archive's: {asset.filename}")
+
     workflow.logger.info(f"Total Emu68 boot files copied: {boot_files_copied}")
     if own_config:
         return
