@@ -115,6 +115,7 @@ class Emu68Version(str, Enum):
 
     V1_0_7 = "1.0.7"
     V1_1_0_BETA_1 = "1.1.0-beta.1"
+    V26_0 = "26.0"
     PISTORM5 = "pistorm5"
 
 
@@ -269,7 +270,7 @@ class BuildConfig(_ConfigModel):
 
     # boot
     emu68_version: Emu68Version = Field(
-        default=Emu68Version.V1_0_7,
+        default=Emu68Version.V26_0,
         description="upstream Emu68 release to bundle on the boot partition",
     )
     emu68_boot: Emu68BootSettings = Field(default_factory=Emu68BootSettings)
@@ -302,7 +303,7 @@ class BuildConfig(_ConfigModel):
             and self.emu68_boot.config_txt.unicam_device == UnicamDevice.C790
             and self.emu68_version == Emu68Version.V1_0_7
         ):
-            raise ValueError("C790 requires Emu68 1.1 or later")
+            raise ValueError("C790 requires Emu68 1.1.0-beta.1 or later")
         if (
             self.emu68_boot.config_txt.framethrower
             and self.display.workbench_mode == WorkbenchScreenMode.NATIVE

@@ -23,24 +23,27 @@ setting.
 
 **Hardware & Emu68:** select the Emu68 release and hardware settings. Boot,
 storage, CPU, compatibility and manual overrides are under **Show advanced
-settings**.
+settings**. Emu68 26.0 is preselected; 1.0.7 and 1.1.0-beta.1 can still be
+selected. Release 26.0 has no **Fast page zero** and **Limit ARM RAM to 2 GB**
+options and does not read **cmdline.txt**, so these fields are hidden for it.
 
 [![Hardware & Emu68](assets/screenshots/system-hardware.png)](assets/screenshots/system-hardware.png){ target="_blank" }
 
 **Raspberry Pi 5 and CM5 (experimental):** the release **PiStorm5** builds a
-card for a PiStorm32-lite with a Raspberry Pi 5 or CM5 from the PiStorm5 beta
-package. The card boots only on a Pi 5 or CM5, and the bootloader EEPROM must
-be from 2025-01 or newer. The build starts from the **config.txt** and
-**cmdline.txt** of the package and writes these settings into them:
+card for a PiStorm32-lite with a Raspberry Pi 5 or CM5 from the official Emu68
+26.0 archive, with the AmigaOS drivers from the PiStorm5 beta package
+1.0.1-beta. The card boots only on a Pi 5 or CM5, and the bootloader EEPROM must
+be from 2025-01 or newer. The build starts from the **config.txt** of the
+official archive and writes these settings into it:
 **CM4/CM5 antenna**, **PCIe slot**, **PCIe speed**, **HDMI signal**, **Boot
 delay**, **Total RAM**, **CPU tuning** with **ARM frequency**, **GPU
-frequency** and **Voltage offset**, the extra **config.txt** lines and
-**cmdline.txt** tokens under **Manual overrides**, and the HDMI mode under
-**Display**. With **Automatic** the monitor decides, and a monitor that does
-not report itself at power-on then stays dark. Without **GPU frequency** the
-3D clock ran at 1150 MHz on a CM5, so a lower value slows it down. The other Emu68
-options (storage timing, the Emu68 compatibility switches, the bus test) are
-not offered for this release, because the package has no way to set them.
+frequency** and **Voltage offset**, the extra **config.txt** lines under
+**Manual overrides**, and the HDMI mode under **Display**. With **Automatic**
+the monitor decides, and a monitor that does not report itself at power-on then
+stays dark. Without **GPU frequency** the 3D clock ran at 1150 MHz on a CM5, so
+a lower value slows it down. The archive has no **cmdline.txt**, so none is
+written. The other Emu68 options (storage timing, the Emu68 compatibility
+switches, the bus test) are not offered for this release.
 Limits for now:
 
 - WiFi starts at boot from **S:wpa_supplicant.conf**, which the build writes
@@ -61,11 +64,11 @@ the CD **.iso** and a Kickstart 3.1 ROM. Do not mount the ISO.
 **Network:** choose Roadshow, MiamiDX, lwip-amiga or None. The full
 Roadshow archive and the MiamiDX registration keys go here, as do DHCP or
 static addresses, routing, DNS and WiFi. lwip-amiga is the fast stack from the
-Emu68 driver stack: it needs AmigaOS 3.2 and Emu68 1.1, uses the netdev genet
-driver and brings up one interface at a time. No stack connects at boot by
-default; the Network Settings window on the Amiga connects and can turn on
-connect at boot (full Roadshow and lwip-amiga; lwip takes WiFi when a network
-name is set here, else Ethernet).
+Emu68 driver stack: it needs AmigaOS 3.2 and Emu68 26.0, 1.1.0-beta.1 or
+PiStorm5, uses the netdev genet driver and brings up one interface at a time.
+No stack connects at boot by default; the Network Settings window on the Amiga
+connects and can turn on connect at boot (full Roadshow and lwip-amiga; lwip
+takes WiFi when a network name is set here, else Ethernet).
 
 [![Network](assets/screenshots/system-network.png)](assets/screenshots/system-network.png){ target="_blank" }
 
@@ -75,8 +78,9 @@ Choose the HDMI output mode and the Workbench screen mode. **Force HDMI output
 without EDID**, on by default, keeps the HDMI output on when no monitor is
 detected at boot. Native Amiga mode leaves the Workbench screen mode to the
 ScreenMode window on first boot. Native-video capture (Framethrower or C790)
-needs a VideoCore Workbench mode; C790 also needs Emu68 1.1 or later. Use **Browse…** to
-supply your full **Picasso96.lha** instead of the free Aminet version.
+needs a VideoCore Workbench mode; C790 also needs Emu68 26.0 or 1.1.0-beta.1.
+Use **Browse…** to supply your full **Picasso96.lha** instead of the free
+Aminet version.
 
 Available icon sets follow the selected OS version and detected media. GlowIcons
 needs its matching ADF.
@@ -141,8 +145,8 @@ partitions no longer fit, the shortfall is shown and nothing is shrunk.
   fixed; change them in **AGS import** above.
 - **Filesystem:** PFS3 is the default and allows partitions up to 101 GB; FFS
   allows 4 GB. **SFS (experimental)** is Smart File System 1.279, downloaded
-  from Aminet during the build. It needs Emu68 1.1.0-beta.1 or later; older
-  versions hang at boot, so Hatcher refuses that combination. A single file
+  from Aminet during the build. It needs Emu68 26.0, 1.1.0-beta.1 or PiStorm5;
+  1.0.7 hangs at boot, so Hatcher refuses that combination. A single file
   must stay below 4 GB and a partition can be at most 127 GB. Writing SFS from
   the host is new in hst-imager and has been tested in an emulator, not yet
   widely on real hardware. AGS partitions always use PFS3.

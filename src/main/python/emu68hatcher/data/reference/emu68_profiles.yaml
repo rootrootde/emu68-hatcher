@@ -88,12 +88,21 @@ settings:
     group: compat
     type: bool
     label: Blitter waits
+  - id: swap_df0
+    group: compat
+    type: enum
+    values: ["none", "df1", "df2", "df3"]
+    label: Swap DF0 with
   - id: z2_ram_size_mb
     group: memory
     type: enum
     values: ["0", "1", "2", "4", "8"]
     label: Zorro II RAM (MB)
     help: Sets the Zorro II RAM expansion size.
+  - id: disable_zorro3
+    group: memory
+    type: bool
+    label: Disable Zorro III
   - id: limit_2g
     group: memory
     type: bool
@@ -111,6 +120,13 @@ settings:
     min: 1
     max: 512
     label: GPU memory (MB)
+  - id: vc4_memory_mb
+    group: memory
+    type: int
+    min: 0
+    max: 256
+    label: VC4 memory (MB)
+    help: Sets the VC4 memory reported to P96; must be an even number.
   - id: boot_delay
     group: boot
     type: int
@@ -195,6 +211,15 @@ profiles:
       - {s: framethrower_c, in: cmdline, key: unicam.c}
       - {s: no_fpu, in: cmdline, key: nofpu}
       - {s: limit_2g, in: cmdline, key: limit_2g}
+      - {s: disable_zorro3, in: cmdline, key: z3_disable}
+      - {s: vc4_memory_mb, in: cmdline, key: vc4.mem}
+      - s: swap_df0
+        in: cmdline
+        values:
+          "none": null
+          "df1": swap_df0_with_df1
+          "df2": swap_df0_with_df2
+          "df3": swap_df0_with_df3
       - {s: z2_ram_size_mb, in: cmdline, key: z2_ram_size}
       # buptest=<kb> is the switch and the size at once; there is no separate flag
       - {s: bus_test_size_kb, in: cmdline, key: buptest}
@@ -208,6 +233,15 @@ profiles:
   - id: 1.1-beta
     map:
       - {s: limit_2g, in: cmdline, key: limit_2g}
+      - {s: disable_zorro3, in: cmdline, key: z3_disable}
+      - {s: vc4_memory_mb, in: cmdline, key: vc4.mem}
+      - s: swap_df0
+        in: cmdline
+        values:
+          "none": null
+          "df1": swap_df0_with_df1
+          "df2": swap_df0_with_df2
+          "df3": swap_df0_with_df3
       - {s: boot_delay, in: config, key: boot_delay}
       - {s: sd_unit0, in: overlay, overlay: sdhc, key: unit0, sections: [pi3, pi02]}
       - {s: sd_low_speed, in: overlay, overlay: sdhc, key: low_speed, sections: [pi3, pi02]}
@@ -225,6 +259,46 @@ profiles:
       - {s: z2_ram_size_mb, in: overlay, overlay: z2ram, key: size}
       - {s: bus_test, in: overlay, overlay: diagnostic, key: buptest}
       - {s: bus_test_size_kb, in: overlay, overlay: diagnostic, key: bupsize, scale: 1024}
+      - {s: bus_test_iterations, in: overlay, overlay: diagnostic, key: bupiter}
+      - {s: framethrower, in: overlay, overlay: unicam}
+      - {s: framethrower_start_on_boot, in: overlay, overlay: unicam, key: boot}
+      - s: framethrower_scaling
+        in: overlay
+        overlay: unicam
+        values: {"none": null, "smooth": smooth, "integer": int}
+      - {s: framethrower_b, in: overlay, overlay: unicam, key: b}
+      - {s: framethrower_c, in: overlay, overlay: unicam, key: c}
+      - s: unicam_device
+        in: overlay
+        overlay: unicam
+        key: type
+        values: {"ft": null, "c790": c790}
+
+  # unlike 1.1-beta: no cmdline.txt, limit_2g or fast_page_zero, and bupsize is in KB
+  - id: "26"
+    map:
+      - {s: boot_delay, in: config, key: boot_delay}
+      - {s: sd_unit0, in: overlay, overlay: sdhc, key: unit0, sections: [pi3, pi02]}
+      - {s: sd_low_speed, in: overlay, overlay: sdhc, key: low_speed, sections: [pi3, pi02]}
+      - {s: sd_clock_mhz, in: overlay, overlay: sdhc, key: clock, sections: [pi3, pi02]}
+      - {s: emmc_unit0, in: overlay, overlay: emmc, key: unit0, sections: [pi4]}
+      - {s: emmc_low_speed, in: overlay, overlay: emmc, key: low_speed, sections: [pi4]}
+      - {s: emmc_clock_mhz, in: overlay, overlay: emmc, key: clock, sections: [pi4]}
+      - {s: no_fpu, in: overlay, overlay: emu68, key: no_fpu}
+      - {s: vbr_move, in: overlay, overlay: emu68, key: vbr_move}
+      - {s: chip_slowdown, in: overlay, overlay: emu68, key: SC}
+      - {s: chip_slowdown_distance, in: overlay, overlay: emu68, key: SCS}
+      - {s: dbf_slowdown, in: overlay, overlay: emu68, key: DBF}
+      - {s: blitwait, in: overlay, overlay: emu68, key: BW}
+      - {s: disable_zorro3, in: overlay, overlay: emu68, key: z3_disable}
+      - {s: z2_ram_size_mb, in: overlay, overlay: z2ram, key: size}
+      - {s: vc4_memory_mb, in: overlay, overlay: videocore, key: mem}
+      - s: swap_df0
+        in: overlay
+        overlay: swap_df0
+        values: {"none": null, "df1": with_df1, "df2": with_df2, "df3": with_df3}
+      - {s: bus_test, in: overlay, overlay: diagnostic, key: buptest}
+      - {s: bus_test_size_kb, in: overlay, overlay: diagnostic, key: bupsize}
       - {s: bus_test_iterations, in: overlay, overlay: diagnostic, key: bupiter}
       - {s: framethrower, in: overlay, overlay: unicam}
       - {s: framethrower_start_on_boot, in: overlay, overlay: unicam, key: boot}

@@ -12,6 +12,7 @@ versions:
 - '3.9'
 emu68_versions:
 - 1.1.0-beta.1
+- '26.0'
 # neptune.library spawns its subtasks with 32k stacks, so no stackattack
 requires:
 - emu68_usb_neptune

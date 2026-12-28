@@ -12,6 +12,7 @@ versions:
 emu68_versions:
 - 1.0.7
 - 1.1.0-beta.1
+- '26.0'
 provides:
 - ethernet_config
 download:

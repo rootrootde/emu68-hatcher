@@ -264,7 +264,6 @@ class _TableRelease(BaseModel):
     compat: str | None = Field(default=None, min_length=1)
     dialect: str = Field(pattern=_DIALECT.pattern)
     sfs: bool  # mounts SFS partitions
-    manager: bool = True  # False: card build only, left out of the Manager export
     assets: list[_TableAsset]
     kernels: dict[str, str]
     # driver packages Emu68 Manager installs with this build, locked in emu68_components.json
@@ -316,7 +315,7 @@ class _Emu68Table(BaseModel):
 
     @model_validator(mode="after")
     def _unique_versions(self):
-        versions = [release.version for release in self.releases]
+        versions = [(release.name, release.version) for release in self.releases]
         if len(versions) != len(set(versions)):
             raise ValueError("duplicate release version")
         # the card build keys by compat; forks of one name share it across upstream bumps
@@ -332,7 +331,7 @@ class _Emu68Table(BaseModel):
         twice = sorted({i for i in ids if ids.count(i) > 1})
         if twice:
             raise ValueError(f"release or variant id {', '.join(twice)} is listed twice")
-        bases = {release.version: release for release in self.releases}
+        bases = {release.version: release for release in self.releases if release.name is None}
         seen = set()
         for variant in self.variants:
             if (variant.name, variant.version) in seen:
@@ -520,10 +519,12 @@ class Emu68BuildIndex(BaseModel):
 
 
 def _asset_payload(release: _TableRelease, asset: _TableAsset) -> dict:
+    # any tag: 26.0 takes VideoCore.card from the 1.1.0-beta.1 release
     expected = (
-        f"https://github.com/{release.repository}/releases/download/{release.tag}/{asset.filename}"
+        rf"https://github\.com/{re.escape(release.repository)}/releases/download/"
+        rf"\w[\w.-]*/{re.escape(asset.filename)}"
     )
-    if asset.url is not None and asset.url != expected:
+    if asset.url is not None and not re.fullmatch(expected, asset.url):
         raise ValueError(
             f"{release.version}: url for {asset.filename} is not the release asset url"
         )
@@ -564,8 +565,8 @@ def builds_index_payload(revision: int, commit: str) -> dict:
             ],
         }
 
-    builds = [build(release) for release in table.releases if release.manager]
-    bases = {release.version: release for release in table.releases}
+    builds = [build(release) for release in table.releases]
+    bases = {release.version: release for release in table.releases if release.name is None}
     for variant in table.variants:
         base = bases[variant.base]
         own = {asset.role for asset in variant.assets}

@@ -165,7 +165,7 @@ def plan_components() -> dict[str, Planned]:
         )
         for release in table.releases
     }
-    bases = {release.version: release for release in table.releases}
+    bases = {release.version: release for release in table.releases if release.name is None}
     for variant in table.variants:
         plans[variant.id] = _plan_variant(variant, bases[variant.base], packages, known)
     return plans

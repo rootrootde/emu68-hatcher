@@ -86,7 +86,7 @@ class NetworkTab(QWidget):
         self.radio_roadshow.setToolTip("Roadshow demo - free TCP/IP stack with PiStorm support")
         self.radio_miamidx.setToolTip("Miami Deluxe 1.0c with GENET and WifiPi profiles")
         self.radio_lwip_amiga.setToolTip(
-            "Fast open stack from the Emu68 driver stack - AmigaOS 3.2 and Emu68 1.1 only"
+            "Fast open stack from the Emu68 driver stack - needs AmigaOS 3.2 and Emu68 1.1.0-beta.1 or later"
         )
         net_layout.addWidget(self.radio_none)
 

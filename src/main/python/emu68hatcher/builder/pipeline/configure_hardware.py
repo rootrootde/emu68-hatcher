@@ -102,14 +102,14 @@ def _use_videocore5_monitor(workflow: BuildWorkflow, boot_staging: Path) -> None
     if info is not None:
         info.unlink()
     workflow.logger.info("Renamed Devs/Monitors/Videocore to VideoCore5 for PiStorm5")
-    # Picasso96 3.x gets BoardType 39 from VideoCore5.card without it; the settings are type 14
+    # as for Videocore.info: the generated settings are for the legacy BoardType 14
     card_info = resolve_source_path(boot_staging, "Devs/Monitors/VideoCore5.info")
     if card_info is None:
-        workflow.logger.warning("Devs/Monitors/VideoCore5.info not staged; no VC5_LEGACY_ID")
+        workflow.logger.warning("Devs/Monitors/VideoCore5.info not staged; no VC4_LEGACY_ID")
         return
     tooltypes = read_info_tooltypes(card_info)
-    if "VC5_LEGACY_ID" not in tooltypes:
-        write_info_tooltypes(card_info, [*tooltypes, "VC5_LEGACY_ID"])
+    if "VC4_LEGACY_ID" not in tooltypes:
+        write_info_tooltypes(card_info, [*tooltypes, "VC4_LEGACY_ID"])
 
 
 def _override_videocore_card(

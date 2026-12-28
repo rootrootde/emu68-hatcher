@@ -10,6 +10,7 @@ versions:
 - '3.9'
 emu68_versions:
 - 1.1.0-beta.1
+- '26.0'
 mandatory: false
 default: false
 updater: held

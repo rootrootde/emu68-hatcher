@@ -138,6 +138,12 @@ disable_overscan=1
 {% elif overlay.startswith("dtoverlay=unicam") %}
 
 # Configures the Unicam capture interface for Framethrower or C790.
+{% elif overlay.startswith("dtoverlay=videocore") %}
+
+# Sets the graphics memory reserved for the VideoCore P96 driver in megabytes.
+{% elif overlay.startswith("dtoverlay=swap_df0") %}
+
+# Swaps the internal floppy drive DF0 with another drive.
 {% else %}
 
 # Loads an Emu68 device-tree overlay.
@@ -160,11 +166,13 @@ disable_overscan=1
 gpio=0-27=ip
 gpio=0-27=pu
 
+{% if stealth_firmware %}
 # Stealth boot while keyboard reset holds GPIO 4 low
 [gpio4=0]
 kernel={{ kernel_modern }}
 initramfs ps32lite-stealth-firmware.gz
 
+{% endif %}
 # PiStorm32-lite
 [all]
 [gpio24=0]

@@ -18,8 +18,14 @@ from PySide6.QtWidgets import (
 
 from emu68hatcher.config.boot_models import Emu68BootSettings
 from emu68hatcher.config.schema import Emu68Version
+from emu68hatcher.data.emu68_releases import card_release
 from emu68hatcher.gui.forms import add_form_row, form_layout, set_widget_help
 from emu68hatcher.gui.widgets import select_combo_by_data, set_release_default
+
+
+def uses_overlay_defaults(version: Emu68Version) -> bool:
+    """every release after 1.0.7, PiStorm5 included"""
+    return card_release(version.value).dialect != "legacy-1.0"
 
 
 def paired_field(primary: QWidget, secondary: QWidget) -> QWidget:
@@ -60,10 +66,7 @@ class AdvancedBootSettings:
             self.compatibility_group,
             self.manual_overrides_group,
         )
-        self._override_tooltips = (
-            self.extra_config_edit.toolTip(),
-            self.extra_cmdline_edit.toolTip(),
-        )
+        self._extra_config_tooltip = self.extra_config_edit.toolTip()
         self.set_release_visibility(emu68_version)
 
     def _create_boot_group(self) -> QGroupBox:
@@ -309,8 +312,8 @@ class AdvancedBootSettings:
             (
                 self.vbr_move_check,
                 self.no_fpu_check,
-                self.limit_2g_check,
                 self.disable_z3_check,
+                self.limit_2g_check,  # last: hidden for 26.0 without a gap
             )
         ):
             compatibility_grid.addWidget(check, index // 2, index % 2)
@@ -467,10 +470,10 @@ class AdvancedBootSettings:
         )
         for index, check in enumerate(
             (
-                self.fast_page_zero_check,
                 self.chip_slowdown_check,
                 self.dbf_slowdown_check,
                 self.blitwait_check,
+                self.fast_page_zero_check,  # last: hidden for 26.0 without a gap
             )
         ):
             compatibility_grid.addWidget(check, index // 2, index % 2)
@@ -533,7 +536,7 @@ class AdvancedBootSettings:
 
     def _create_manual_overrides_group(self) -> QGroupBox:
         advanced_group = QGroupBox("Manual overrides")
-        layout = form_layout(advanced_group, top=True)
+        layout = self.overrides_form = form_layout(advanced_group, top=True)
         labels: list[QLabel] = []
 
         self.extra_config_edit = QPlainTextEdit()
@@ -541,11 +544,11 @@ class AdvancedBootSettings:
             "One config.txt directive per line (for example dtoverlay=...)"
         )
         self.extra_config_edit.setToolTip(
-            "1.1 overlays: emu68 (args, ICNT, CCRD, IRNG, SC, SCS, FP0, BW, DBF), "
+            "Emu68 overlays: emu68 (args, ICNT, CCRD, IRNG, SC, SCS, BW, DBF; "
+            "1.1.0-beta.1 also FP0), "
             "diagnostic (buptest, bupiter, bupsize, membench, membase, memsize), "
-            "unicam (boot, smooth, integer, full_width, full_height, width, height, bpp, "
-            "mode, x, y, b, c, scaler, phase, lanes, aspect, order, type, ftmode; "
-            "beta.1 spells them int, w, h, asp, ph and adds sc, scl). "
+            "unicam (boot, smooth, int, full_width, full_height, w, h, bpp, mode, x, y, "
+            "b, c, sc, scl, scaler, ph, lanes, asp, order, type, ftmode). "
             "Turn off native-video capture in Display before adding a complete unicam overlay."
         )
         self.extra_config_edit.setMaximumHeight(100)
@@ -628,6 +631,13 @@ class AdvancedBootSettings:
                     form.setRowVisible(row, field in self._pistorm5_cpu_fields)
                 else:
                     form.setRowVisible(row, field is not self.over_voltage_delta_spin)
+        # 26.0 has neither option and does not read cmdline.txt
+        release = card_release(version.value)
+        self.limit_2g_check.setVisible(release.dialect != "26")
+        self.fast_page_zero_check.setVisible(release.dialect != "26")
+        self.overrides_form.setRowVisible(
+            self.extra_cmdline_edit, release.dialect != "26" and release.config is None
+        )
         for form, field, default_tip, pistorm5_tip in self._cpu_tooltips:
             tip = pistorm5_tip if pistorm5 else default_tip
             for item in (form.labelForField(field), field, *field.findChildren(QWidget)):
@@ -646,15 +656,13 @@ class AdvancedBootSettings:
             "Boot delay:" if pistorm5 else "start.elf delay:"
         )
         self.hidden_groups = (self.storage_group, self.compatibility_group) if pistorm5 else ()
-        config_tip, cmdline_tip = self._override_tooltips
+        config_tip = self._extra_config_tooltip
         if pistorm5:
             config_tip = (
-                "Lines are appended to the config.txt of the package. "
+                "Lines are appended to the config.txt of the boot archive. "
                 "A dtparam line there applies to the overlay loaded last."
             )
-            cmdline_tip = "Tokens are appended to the cmdline.txt of the package."
         self.extra_config_edit.setToolTip(config_tip)
-        self.extra_cmdline_edit.setToolTip(cmdline_tip)
 
     def set_release_defaults(
         self,
@@ -685,8 +693,10 @@ class AdvancedBootSettings:
         self.sd_clock_spin.setEnabled(not self.sd_low_speed_check.isChecked())
         self.emmc_clock_spin.setEnabled(not self.emmc_low_speed_check.isChecked())
         self.chip_distance_spin.setEnabled(self.chip_slowdown_check.isChecked())
-        is_11 = self.emu68_version.value.startswith("1.1")
-        default_bus_test = not is_11 and self.bus_test_combo.currentData() == "default"
+        default_bus_test = (
+            not uses_overlay_defaults(self.emu68_version)
+            and self.bus_test_combo.currentData() == "default"
+        )
         bus_test = self.bus_test_combo.currentData() == "first_boot" or default_bus_test
         self.bus_test_size_spin.setEnabled(bus_test)
         self.bus_test_iterations_spin.setEnabled(bus_test)

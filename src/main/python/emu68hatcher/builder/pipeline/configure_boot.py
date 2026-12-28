@@ -129,21 +129,18 @@ def _copy_emu68_boot_files(
                     shutil.copy2(ov, overlays_dst / ov.name)
                     boot_files_copied += 1
                     workflow.logger.info(f"Copied overlay: {ov.name}")
+        firmware_src = secondary_dir / "firmware"
+        if firmware_src.is_dir():
+            shutil.copytree(firmware_src, emu68_boot_staging / "firmware", dirs_exist_ok=True)
+            workflow.logger.info(f"Copied firmware directory from {secondary_name}")
         if kernels_copied == 0:
             raise BuildError(f"Emu68 archive {secondary_name} contained no kernel")
-
-    for asset in card_release(workflow.config.emu68_version.value).assets:
-        if asset.role == "emu68_kernel":
-            # a kernel released alone replaces the one from the boot zip
-            kernel = image.extracted.downloaded.downloaded_files["emu68_kernel"]
-            shutil.copy2(kernel, emu68_boot_staging / asset.filename)
-            boot_files_copied += 1
-            workflow.logger.info(f"Copied kernel over the archive's: {asset.filename}")
 
     workflow.logger.info(f"Total Emu68 boot files copied: {boot_files_copied}")
     if own_config:
         return
 
+    # unused by 26.0 itself; Emu68 Manager needs the file to install RGB2RTG
     stealth_fw = (
         Path(__file__).parent.parent.parent / "data" / "boot_files" / "ps32lite-stealth-firmware.gz"
     )
@@ -219,10 +216,8 @@ def vc5_hdmi_overlay(display: DisplayConfig, dvi: bool = False) -> str | None:
     return line + ",dvi=1" if dvi else line
 
 
-def pistorm5_boot_files(
-    config_text: str, cmdline_text: str, boot: Emu68BootSettings, display: DisplayConfig
-) -> dict[str, str]:
-    """the PiStorm5 package's config.txt and cmdline.txt with the boot settings applied"""
+def pistorm5_config_txt(config_text: str, boot: Emu68BootSettings, display: DisplayConfig) -> str:
+    """the boot archive's config.txt with the settings applied"""
     settings = boot.config_txt
     overlay = vc5_hdmi_overlay(display, settings.hdmi_dvi)
     lines = config_text.splitlines()
@@ -286,13 +281,11 @@ def pistorm5_boot_files(
     if end:
         lines += ["", _HATCHER_MARK, *end]
 
-    config = "\n".join(lines) + ("\n" if config_text.endswith(("\n", "\r")) else "")
-    cmdline = " ".join(cmdline_text.split() + boot.cmdline_txt.extra_tokens) + "\n"
-    return {"config.txt": config, "cmdline.txt": cmdline}
+    return "\n".join(lines) + ("\n" if config_text.endswith(("\n", "\r")) else "")
 
 
 def _apply_pistorm5_settings(workflow: BuildWorkflow, emu68_boot_staging: Path) -> None:
-    """write the boot settings into the package's config.txt and cmdline.txt"""
+    """write the boot settings into the boot archive's config.txt"""
     boot, display = workflow.config.emu68_boot, workflow.config.display
     if (
         vc5_hdmi_overlay(display, boot.config_txt.hdmi_dvi) is not None
@@ -302,17 +295,20 @@ def _apply_pistorm5_settings(workflow: BuildWorkflow, emu68_boot_staging: Path) 
             "The PiStorm5 boot archive has no overlays/vc5-hdmi.dtbo, so the HDMI mode "
             "and DVI output cannot be set. Pick Automatic under Display and turn DVI mode off."
         )
-    texts = {}
-    for name in ("config.txt", "cmdline.txt"):
-        path = emu68_boot_staging / name
-        texts[name] = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
-    files = pistorm5_boot_files(texts["config.txt"], texts["cmdline.txt"], boot, display)
-    for name, text in files.items():
-        (emu68_boot_staging / name).write_text(text, encoding="utf-8", newline="\n")
-        old = set(texts[name].splitlines()) | {"", _HATCHER_MARK}
-        for line in text.splitlines():
-            if line not in old:
-                workflow.logger.info(f"{name}: {line}")
+    if boot.cmdline_txt.extra_tokens:
+        workflow.logger.warning(
+            "This Emu68 release does not use cmdline.txt, ignored the extra tokens: "
+            + " ".join(boot.cmdline_txt.extra_tokens)
+        )
+    # _own_config_rom_name has already refused an archive without config.txt
+    path = emu68_boot_staging / "config.txt"
+    source = path.read_text(encoding="utf-8", errors="replace")
+    text = pistorm5_config_txt(source, boot, display)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    old = set(source.splitlines()) | {"", _HATCHER_MARK}
+    for line in text.splitlines():
+        if line not in old:
+            workflow.logger.info(f"config.txt: {line}")
 
 
 def _generate_boot_config(
@@ -345,9 +341,7 @@ def _generate_boot_config(
         usb_otg=bool(USB_STACKS & set(selected)),
         boot_settings=workflow.config.emu68_boot,
     )
-    workflow.logger.info(
-        f"Generated config.txt (HDMI mode: {screen_mode}, ROM: {rom_filename}) and cmdline.txt"
-    )
+    workflow.logger.info(f"Generated boot config (HDMI mode: {screen_mode}, ROM: {rom_filename})")
 
 
 def _write_hatcher_marker(emu68_boot_staging: Path) -> None:

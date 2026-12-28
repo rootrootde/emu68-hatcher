@@ -31,7 +31,7 @@ class FramethrowerPanel(QGroupBox):
             form,
             "Capture device:",
             self.unicam_device_combo,
-            "Select the connected capture board. C790 requires Emu68 1.1 or later.",
+            "Select the connected capture board. C790 requires Emu68 1.1.0-beta.1 or later.",
         )
 
         self.framethrower_boot_check = QCheckBox("Start on boot")
@@ -78,7 +78,7 @@ class FramethrowerPanel(QGroupBox):
 
         self.framethrower_note = QLabel(
             "Native-video capture requires a VideoCore Workbench mode. "
-            "C790 requires Emu68 1.1 or later. "
+            "C790 requires Emu68 1.1.0-beta.1 or later. "
             "For PAL, use a fixed 50 Hz HDMI mode."
         )
         self.framethrower_note.setWordWrap(True)

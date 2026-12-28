@@ -64,13 +64,8 @@ def configure_preferences(
         if workbench_mode != WorkbenchScreenMode.NATIVE
         else None
     )
-    pistorm5 = workflow.config.emu68_version == Emu68Version.PISTORM5
-    board_name = "VideoCore"
-    if pistorm5:
-        # the free Picasso96 2.0 knows the legacy board as uaegfx, a supplied 3.x by the card's name
-        board_name = "VideoCore5" if workflow.config.display.picasso96_archive else "uaegfx"
-    configure_picasso96_settings(boot_staging, mode, board_name)
-    workflow.logger.info(f"Generated Picasso96Settings ({board_name}, legacy BoardType 14)")
+    configure_picasso96_settings(boot_staging, mode)
+    workflow.logger.info("Generated Picasso96Settings (VideoCore, legacy BoardType 14)")
     if mode is not None:
         configure_workbench_screen_mode(prefs_dir, mode)
         for relative in ("WBStartup/FirstBootWB", "WBStartup/FirstBootWB.info"):
@@ -95,7 +90,7 @@ def configure_preferences(
         # WiFiCTL reads S:wpa_supplicant.conf on PiStorm5, WirelessManager wireless.prefs
         target = (
             resolve_staging_path(boot_staging, "S/wpa_supplicant.conf")
-            if pistorm5
+            if workflow.config.emu68_version == Emu68Version.PISTORM5
             else resolve_staging_path(
                 ensure_dir(resolve_staging_path(env_archive, "Sys")), "wireless.prefs"
             )

@@ -15,7 +15,7 @@ from emu68hatcher.config.boot_models import (
     UnicamDevice,
 )
 from emu68hatcher.data.data_manager import load_yaml_data
-from emu68hatcher.data.emu68_releases import kernel_table
+from emu68hatcher.data.emu68_releases import card_release, kernel_table
 from emu68hatcher.utils.paths import ensure_dir
 
 
@@ -33,8 +33,16 @@ def get_screen_modes() -> list[dict]:
 EMU68_KERNELS: dict[str, dict[str, str]] = kernel_table()
 
 
-def _is_emu68_11(emu68_version: str) -> bool:
-    return emu68_version.startswith("1.1")
+def _dialect(emu68_version: str) -> str:
+    return card_release(emu68_version).dialect
+
+
+def _uses_overlays(emu68_version: str) -> bool:
+    return _dialect(emu68_version) != "legacy-1.0"
+
+
+def _is_26(emu68_version: str) -> bool:
+    return _dialect(emu68_version) == "26"
 
 
 def _bus_test_enabled(settings: CmdlineTxtSettings, emu68_version: str) -> bool:
@@ -42,16 +50,17 @@ def _bus_test_enabled(settings: CmdlineTxtSettings, emu68_version: str) -> bool:
         return True
     if settings.bus_test == BusTestMode.DISABLED:
         return False
-    return not _is_emu68_11(emu68_version)
+    return not _uses_overlays(emu68_version)
 
 
-def _emu68_overlay(settings: CmdlineTxtSettings) -> str | None:
+def _emu68_overlay(settings: CmdlineTxtSettings, emu68_version: str) -> str | None:
+    is_26 = _is_26(emu68_version)
     params = []
     if settings.no_fpu:
         params.append("no_fpu")
     if settings.vbr_move:
         params.append("vbr_move")
-    if settings.fast_page_zero:
+    if settings.fast_page_zero and not is_26:
         params.append("FP0")
     if settings.chip_slowdown:
         params.append("SC")
@@ -61,6 +70,8 @@ def _emu68_overlay(settings: CmdlineTxtSettings) -> str | None:
         params.append("DBF")
     if settings.blitwait:
         params.append("BW")
+    if settings.disable_zorro3 and is_26:
+        params.append("z3_disable")
     if not params:
         return None
     return "dtoverlay=emu68," + ",".join(params)
@@ -81,7 +92,7 @@ def _storage_overlay(
 
 
 def _storage_overlays(settings: CmdlineTxtSettings, emu68_version: str) -> dict[str, str]:
-    if not _is_emu68_11(emu68_version):
+    if not _uses_overlays(emu68_version):
         return {}
     return {
         "sdhc": _storage_overlay(
@@ -104,7 +115,7 @@ def _config_overlays(
     emu68_version: str,
     include_diagnostics: bool,
 ) -> list[str]:
-    if not _is_emu68_11(emu68_version):
+    if not _uses_overlays(emu68_version):
         if (
             settings.config_txt.framethrower
             and settings.config_txt.unicam_device == UnicamDevice.C790
@@ -113,16 +124,24 @@ def _config_overlays(
         return []
 
     cmdline = settings.cmdline_txt
+    is_26 = _is_26(emu68_version)
     overlays = []
-    emu68 = _emu68_overlay(cmdline)
+    emu68 = _emu68_overlay(cmdline, emu68_version)
     if emu68:
         overlays.append(emu68)
 
     if cmdline.z2_ram_size_mb is not None:
         overlays.append(f"dtoverlay=z2ram,size={cmdline.z2_ram_size_mb}")
 
+    if is_26:
+        if cmdline.vc4_memory_mb is not None:
+            overlays.append(f"dtoverlay=videocore,mem={cmdline.vc4_memory_mb}")
+        if cmdline.swap_df0 != FloppySwap.NONE:
+            overlays.append(f"dtoverlay=swap_df0,with_{cmdline.swap_df0.value}")
+
     if include_diagnostics and _bus_test_enabled(cmdline, emu68_version):
-        size = cmdline.bus_test_size_kb * 1024
+        # 1.1.0-beta.1 reads bupsize in bytes, 26.0 in KB
+        size = cmdline.bus_test_size_kb * (1 if is_26 else 1024)
         iterations = cmdline.bus_test_iterations
         overlays.append(f"dtoverlay=diagnostic,buptest,bupsize={size},bupiter={iterations}")
 
@@ -145,7 +164,7 @@ def _config_overlays(
 
 def _config_values(settings: Emu68BootSettings, emu68_version: str) -> dict:
     config = settings.config_txt
-    is_11 = _is_emu68_11(emu68_version)
+    uses_overlays = _uses_overlays(emu68_version)
     turbo = config.cpu_turbo == ReleaseToggle.ENABLED
     antenna = None if config.antenna == AntennaMode.DEFAULT else config.antenna
 
@@ -153,15 +172,19 @@ def _config_values(settings: Emu68BootSettings, emu68_version: str) -> dict:
         "boot_delay": config.boot_delay,
         "bootcode_delay": config.bootcode_delay,
         "avoid_warnings": (
-            config.avoid_warnings if config.avoid_warnings is not None else (2 if is_11 else 1)
+            config.avoid_warnings
+            if config.avoid_warnings is not None
+            else (2 if uses_overlays else 1)
         ),
         "memory_limit_mb": (
             config.memory_limit_mb
             if config.memory_limit_mb is not None
-            else (None if is_11 else 2048)
+            else (None if uses_overlays else 2048)
         ),
         "gpu_memory_mb": (
-            config.gpu_memory_mb if config.gpu_memory_mb is not None else (None if is_11 else 32)
+            config.gpu_memory_mb
+            if config.gpu_memory_mb is not None
+            else (None if uses_overlays else 32)
         ),
         "cpu_turbo": turbo,
         "arm_freq_mhz": config.arm_freq_mhz,
@@ -179,7 +202,7 @@ def _cmdline_tokens(
     include_bus_test: bool,
 ) -> list[str]:
     cmdline = settings.cmdline_txt
-    is_11 = _is_emu68_11(emu68_version)
+    is_11 = _uses_overlays(emu68_version)
     tokens = []
     if not is_11:
         tokens.extend(
@@ -287,6 +310,7 @@ def generate_config_txt(
         kernel_classic=kernels["classic"],
         kernel_pistorm16=kernels["pistorm16"],
         storage_overlays=_storage_overlays(boot_settings.cmdline_txt, emu68_version),
+        stealth_firmware=not _is_26(emu68_version),
         overlays=_config_overlays(boot_settings, emu68_version, include_diagnostics),
         extra_config_lines=boot_settings.config_txt.extra_lines,
         **values,
@@ -339,14 +363,12 @@ def render_boot_partition_files(
         boot_settings=boot_settings,
     )
 
-    base_tokens = _cmdline_tokens(boot_settings, emu68_version, False)
-    active_tokens = _cmdline_tokens(boot_settings, emu68_version, bus_test)
-    files = {
-        "config.txt": config_txt,
-        "cmdline.txt": " ".join(active_tokens) + "\n",
-    }
+    files = {"config.txt": config_txt}
+    if not _is_26(emu68_version):
+        tokens = _cmdline_tokens(boot_settings, emu68_version, bus_test)
+        files["cmdline.txt"] = " ".join(tokens) + "\n"
 
-    if bus_test and _is_emu68_11(emu68_version):
+    if bus_test and _uses_overlays(emu68_version):
         files["configBAK.txt"] = generate_config_txt(
             screen_mode=screen_mode,
             custom_cvt=custom_cvt,
@@ -357,6 +379,7 @@ def render_boot_partition_files(
             include_diagnostics=False,
         )
     elif bus_test:
+        base_tokens = _cmdline_tokens(boot_settings, emu68_version, False)
         files["cmdlineBAK.txt"] = " ".join(base_tokens) + "\n"
 
     return files
