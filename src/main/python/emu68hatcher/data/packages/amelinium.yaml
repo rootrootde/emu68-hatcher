@@ -2,7 +2,7 @@ name: amelinium
 friendly_name: Amelinium
 group: Internet
 description: 'web browser with optional javascript'
-upstream_version: '2.1.1'
+upstream_version: '2.1.6'
 versions:
 - '3.1'
 - '3.2'
@@ -14,7 +14,7 @@ self_update: true
 download:
   source: web
   url: http://juen.in/latest/amelinium/Amelinium.lha
-  hash: 97E865F940CBD9447B6FC387585C4F98
+  hash: 01D8F7312F66EEE1740AD2B5920B74B5
   filename: Amelinium.lha
 install:
 - from: Amelinium_040
@@ -26,6 +26,9 @@ install:
 - from: jsdemo.html
   to: Programs/Amelinium/
 - from: Catalogs
+  to: Programs/Amelinium/
+# bitmap fonts the browser downloads at first start when they are missing
+- from: fonts
   to: Programs/Amelinium/
 menu_entries:
 - title: Amelinium
