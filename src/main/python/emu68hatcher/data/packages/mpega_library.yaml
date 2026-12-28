@@ -2,7 +2,7 @@ name: mpega_library
 friendly_name: mpega.library
 group: System
 description: 'MPEG audio decoder library (MP3 playback)'
-upstream_version: '3.1'
+upstream_version: '3.2'
 versions:
 - '3.1'
 - '3.2'
@@ -12,10 +12,9 @@ versions:
 download:
   source: aminet
   path: util/libs/mpega_library_3.lha
-  hash: 4f2b6a793a622a7c8ca627507f398b98
+  hash: 2de0b8deaca00bb53e4dbd439108948a
   filename: mpega_library_3.lha
 install:
-# integer 68020 decoder; the hifi flavour costs more cpu, which Emu68 has
-- from: mpega_library_3/mpega.library-hifi
+# the Hi-Fi edition the readme recommends; the other two sit in more/
+- from: mpega_library_3/mpega.library
   to: Libs/
-  rename: mpega.library
