@@ -4540,7 +4540,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Amelinium.lha",
-              "hash": "97E865F940CBD9447B6FC387585C4F98",
+              "hash": "01D8F7312F66EEE1740AD2B5920B74B5",
               "path": null,
               "repo": null,
               "source": "web",
@@ -4595,6 +4595,15 @@
                 "stack": null,
                 "to": "Programs/Amelinium/",
                 "xor": null
+              },
+              {
+                "from": "fonts",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/Amelinium/",
+                "xor": null
               }
             ],
             "mandatory": false,
@@ -4623,7 +4632,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "2.1.1",
+            "upstream_version": "2.1.6",
             "versions": [
               "3.1",
               "3.2",
@@ -4641,7 +4650,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "AmiFire.lha",
-              "hash": "8AAF38FA48E41ED0AA130416609A938F",
+              "hash": "0A6A4D69032A6F635475D9D11FB04A91",
               "path": "comm/www/AmiFire.lha",
               "repo": null,
               "source": "aminet",
@@ -4681,7 +4690,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "0.9.617",
+            "upstream_version": "0.9.655",
             "versions": [
               "3.1",
               "3.2",
@@ -6259,12 +6268,12 @@
             "description": "telnet client",
             "download": {
               "check_latest_release": true,
-              "filename": "DCTelnet-v1.10.lha",
-              "hash": "490362339e12f4609592e70c1d0244c0",
+              "filename": "DCTelnet-v2.0.lha",
+              "hash": "d55377ada8f8ad70382cb6d3669dc133",
               "path": null,
               "repo": "bruno-frederic/dctelnet",
               "source": "github",
-              "tag": "v1.10",
+              "tag": "v2.0",
               "url": null
             },
             "emu68_versions": null,
@@ -6371,6 +6380,42 @@
                 "xor": null
               },
               {
+                "from": "DCTelnet/Libs/xemviewdata.library",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Libs/",
+                "xor": null
+              },
+              {
+                "from": "DCTelnet/Libs/ssh.library.040",
+                "patch": [],
+                "recursive": false,
+                "rename": "ssh.library",
+                "stack": null,
+                "to": "Libs/",
+                "xor": null
+              },
+              {
+                "from": "DCTelnet/Sites/*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/DCTelnet/Sites/",
+                "xor": null
+              },
+              {
+                "from": "DCTelnet/Rexx/*",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Programs/DCTelnet/Rexx/",
+                "xor": null
+              },
+              {
                 "from": "DCTelnet/Fonts/*",
                 "patch": [],
                 "recursive": false,
@@ -6399,7 +6444,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "1.10",
+            "upstream_version": "2.0",
             "versions": [
               "3.1",
               "3.2",
@@ -6901,7 +6946,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "DOpus5_os3.lha",
-              "hash": "e8cca466ced1718e19bfb23171b7b3e5",
+              "hash": "e88be5f2d52bb41f2bf25e3482f254a1",
               "path": "util/dopus/DOpus5_os3.lha",
               "repo": null,
               "source": "aminet",
@@ -6966,7 +7011,7 @@
             ],
             "self_update": false,
             "updater": null,
-            "upstream_version": "5.107",
+            "upstream_version": "5.108",
             "versions": [
               "3.1",
               "3.2",
@@ -10266,7 +10311,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Lupa.lha",
-              "hash": "1C911BCB8E5ABA4CF18D67B0C38AD242",
+              "hash": "2DD1CD89E3EA633CED225BF6AF165367",
               "path": "util/cdity/Lupa.lha",
               "repo": null,
               "source": "aminet",
@@ -10278,7 +10323,7 @@
             "group": "Commodities",
             "install": [
               {
-                "from": "Lupa-1.1.13/Lupa",
+                "from": "Lupa-1.1.14/Lupa",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10287,7 +10332,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.13/Lupa.info",
+                "from": "Lupa-1.1.14/Lupa.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10296,7 +10341,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.13/LupaMac.dic",
+                "from": "Lupa-1.1.14/LupaMac.dic",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10305,7 +10350,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.13/Lupa-Prefs",
+                "from": "Lupa-1.1.14/Lupa-Prefs",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10314,7 +10359,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.13/Lupa-Prefs.info",
+                "from": "Lupa-1.1.14/Lupa-Prefs.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10323,7 +10368,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.13/Lupa-Update",
+                "from": "Lupa-1.1.14/Lupa-Update",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10332,7 +10377,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.13/Lupa-Update.info",
+                "from": "Lupa-1.1.14/Lupa-Update.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10341,7 +10386,16 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.13/SSSwitcher",
+                "from": "Lupa-1.1.14/Lupa-WBTools.rexx",
+                "patch": [],
+                "recursive": false,
+                "rename": null,
+                "stack": null,
+                "to": "Prefs/",
+                "xor": null
+              },
+              {
+                "from": "Lupa-1.1.14/SSSwitcher",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10350,7 +10404,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.13/SSSwitcher.info",
+                "from": "Lupa-1.1.14/SSSwitcher.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10359,7 +10413,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.13/SSSwitcherPrefs",
+                "from": "Lupa-1.1.14/SSSwitcherPrefs",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10368,7 +10422,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.13/SSSwitcherPrefs.info",
+                "from": "Lupa-1.1.14/SSSwitcherPrefs.info",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10377,7 +10431,7 @@
                 "xor": null
               },
               {
-                "from": "Lupa-1.1.13/Catalogs/deutsch/lupa.catalog",
+                "from": "Lupa-1.1.14/Catalogs/deutsch/lupa.catalog",
                 "patch": [],
                 "recursive": false,
                 "rename": null,
@@ -10397,7 +10451,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "1.1.13",
+            "upstream_version": "1.1.14",
             "versions": [
               "3.1",
               "3.2",
@@ -11670,7 +11724,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "MintVID.lha",
-              "hash": "70f992a54fa930efa5d376569255a838",
+              "hash": "b745ce2c674fe3414c118f4810d0f04f",
               "path": "gfx/show/MintVID.lha",
               "repo": null,
               "source": "aminet",
@@ -11728,7 +11782,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "1.6.0",
+            "upstream_version": "1.6.1",
             "versions": [
               "3.2",
               "3.2.2.1",
@@ -11745,7 +11799,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "mpega_library_3.lha",
-              "hash": "4f2b6a793a622a7c8ca627507f398b98",
+              "hash": "2de0b8deaca00bb53e4dbd439108948a",
               "path": "util/libs/mpega_library_3.lha",
               "repo": null,
               "source": "aminet",
@@ -11757,10 +11811,10 @@
             "group": "System",
             "install": [
               {
-                "from": "mpega_library_3/mpega.library-hifi",
+                "from": "mpega_library_3/mpega.library",
                 "patch": [],
                 "recursive": false,
-                "rename": "mpega.library",
+                "rename": null,
                 "stack": null,
                 "to": "Libs/",
                 "xor": null
@@ -11777,7 +11831,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "3.1",
+            "upstream_version": "3.2",
             "versions": [
               "3.1",
               "3.2",
@@ -15709,7 +15763,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "StoneBench.lha",
-              "hash": "379ad65b43c26d9d6d09212d81421d15",
+              "hash": "822fcf45bc9d5324311a3e4c52c2fe2f",
               "path": "util/moni/StoneBench.lha",
               "repo": null,
               "source": "aminet",
@@ -15774,7 +15828,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "1.96",
+            "upstream_version": "1.99",
             "versions": [
               "3.1",
               "3.2",
@@ -17397,7 +17451,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Whdload_usr.lha",
-              "hash": "C4292398CE6F49937FDDE67E5C2A6474",
+              "hash": "80E0F25513574AC9197EC4092384B60E",
               "path": null,
               "repo": null,
               "source": "web",
@@ -17486,7 +17540,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "20.1",
+            "upstream_version": "21.0",
             "versions": [
               "3.1",
               "3.2",
@@ -18696,8 +18750,8 @@
             ]
           }
         },
-        "revision": 13,
-        "source_commit": "6274846a7cb4c2934b4797460d9a1aa5868eeb5b"
+        "revision": 14,
+        "source_commit": "1f47aa5df1eba3f431766c6e53cfbdaf49f1c37b"
       }
     ],
     "hatcher": {
@@ -18742,12 +18796,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
       "version": "1.6.0"
     },
-    "revision": 1798154355,
+    "revision": 1798478188,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "sdFSDBxLz5mpFCvucfox2p5iPQZyXp6B1zS8FMfETaVCP5LVSAspyAwp0iNJJg5rmXmp75zRsp0oaWZaMKz2AQ=="
+    "value": "E3DqoIIlWAOtlBefP5MPz2dfmGVUBR9hLqvUXUlwvKUW8HViTJ4CRZxVq26rpdgE2qxZz6bU8Mucnq0l4+6BDg=="
   }
 }
