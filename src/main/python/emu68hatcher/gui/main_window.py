@@ -34,7 +34,7 @@ from emu68hatcher.builder.staging.scripts.generator import render_boot_partition
 from emu68hatcher.config.boot_models import Emu68BootSettings
 from emu68hatcher.config.constants import USB_STACKS
 from emu68hatcher.config.display_models import CustomScreenMode, DisplayConfig
-from emu68hatcher.config.loader import read_config, save_config
+from emu68hatcher.config.loader import load_config, save_config
 from emu68hatcher.config.schema import OutputType
 from emu68hatcher.data.emu68_releases import card_release
 from emu68hatcher.data.rom_detection import identify_kickstart
@@ -214,6 +214,8 @@ class MainWindow(QMainWindow):
         )
         self.output_tab.target_size_cleared.connect(self.controller.invalidate)
         self.storage_controller.changed.connect(self.controller.refresh_context)
+        self.emu68_tab.rgb2rtg_check.toggled.connect(self._sync_rgb2rtg_display)
+        self.emu68_tab.rgb2rtg_video.currentIndexChanged.connect(self._sync_rgb2rtg_display)
         self.packages_tab.selection_changed.connect(self.controller.invalidate)
         self.kickstart_tab.settings_changed.connect(self.controller.invalidate)
         self.kickstart_tab.asset_panel.state_changed.connect(self.controller.invalidate)
@@ -343,14 +345,8 @@ class MainWindow(QMainWindow):
 
     def _load_config_file(self, path) -> bool:
         try:
-            config, notices = read_config(Path(path))
-            self.controller.load(config)
-            self.statusBar().showMessage("; ".join([f"Loaded: {path}", *notices]))
-            if notices:
-                self.packages_tab.catalog_notice.setText(
-                    "\n".join(filter(None, [self.packages_tab.catalog_notice.text(), *notices]))
-                )
-                self.packages_tab.catalog_notice.show()
+            self.controller.load(load_config(Path(path)))
+            self.statusBar().showMessage(f"Loaded: {path}")
             return True
         except Exception as error:
             QMessageBox.critical(
@@ -457,6 +453,7 @@ class MainWindow(QMainWindow):
                     )
                 }
             ).to_cvt_string()
+        rgb = self.emu68_tab.get_rgb2rtg()
         return render_boot_partition_files(
             screen_mode=screen_mode,
             custom_cvt=custom_cvt,
@@ -464,7 +461,15 @@ class MainWindow(QMainWindow):
             emu68_version=self.emu68_tab.get_emu68_version().value,
             usb_otg=bool(USB_STACKS & set(self.packages_tab.resolution.selected)),
             boot_settings=self._collect_emu68_boot_settings(),
+            rgb2rtg_video=rgb.video if rgb.enabled else None,
         )
+
+    def _sync_rgb2rtg_display(self, _value=None):
+        if self._loading_config:
+            return
+        settings = self.emu68_tab.get_rgb2rtg()
+        self.display_tab.set_rgb2rtg_video(settings.video if settings.enabled else None)
+        self.controller.refresh_context()
 
     def _collect_emu68_boot_settings(self):
         settings = self.emu68_tab.get_settings()
