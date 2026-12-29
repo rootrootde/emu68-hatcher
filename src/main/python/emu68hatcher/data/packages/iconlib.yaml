@@ -13,7 +13,7 @@ mandatory: true
 download:
   source: aminet
   path: util/libs/IconLib_46.4.lha
-  hash: 2ACAF33DA7AC8949D149A408EFCDFD69
+  hash: DD52863BE8E151954D3D6FA0948B3BBC
   filename: Iconlib.lha
 install:
 - from: IconLib_*/ThirdParty/RemLib/RemLib

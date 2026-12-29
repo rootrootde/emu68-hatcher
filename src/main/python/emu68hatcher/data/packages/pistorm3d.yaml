@@ -2,7 +2,7 @@ name: pistorm3d
 friendly_name: PiStorm3D
 group: Libraries
 description: 'hardware MiniGL on the Pi 4/CM4 GPU (needs BGRA32 as the only 32-bit modes)'
-upstream_version: '30.0'
+upstream_version: '31.0'
 default: false
 versions:
 - '3.1'
@@ -19,7 +19,7 @@ requires:
 download:
   source: aminet
   path: util/libs/PiStorm3D.lha
-  hash: 870d04e8033f0b84fb63597bc35a7d2c
+  hash: 5129d1986c4f1968e4916e1f06d070bb
   filename: PiStorm3D.lha
 install:
 - from: PiStorm3D/bin/minigl.library
