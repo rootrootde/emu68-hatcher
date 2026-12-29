@@ -1,5 +1,6 @@
 """download manager - pulls all required files (startup files, Aminet + GitHub packages) before build"""
 
+import re
 import shutil
 import time
 import urllib.error
@@ -14,7 +15,7 @@ from emu68hatcher.utils.hashing import calculate_hash, calculate_sha256
 from emu68hatcher.utils.logging import get_logger
 from emu68hatcher.utils.paths import get_cache_dir, get_downloads_dir
 
-# exact copies of pinned package archives, for when upstream replaces or drops a file
+# exact copies of pinned package archives, asked first; upstream replaces and drops files
 ARCHIVE_MIRROR_REPO = "rootrootde/emu68-hatcher-archives"
 ARCHIVE_MIRROR_TAG = "archives"
 
@@ -92,6 +93,8 @@ class DownloadManager:
         self._cancel_cb = cancel_callback
         # latest failure reason -> DownloadResult.error
         self._last_error: str | None = None
+        # set after a failure other than a missing copy; the rest of the run skips the mirror
+        self._mirror_down = False
 
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.work_dir.mkdir(parents=True, exist_ok=True)
@@ -175,10 +178,13 @@ class DownloadManager:
         dest: Path,
         file_progress: Callable[[str, int, int], None] | None = None,
         name: str = "",
+        archived: bool = False,
     ) -> bool:
         """download with retries, writes to .tmp file and only renames on success"""
         tmp = dest.with_suffix(dest.suffix + ".tmp")
-        for attempt in range(self.max_retries):
+        # the archive mirror gets one try and no warning for a pin it does not hold
+        tries = 1 if archived else self.max_retries
+        for attempt in range(tries):
             try:
                 request = urllib.request.Request(
                     url, headers={"User-Agent": f"Emu68 Hatcher/{__version__}"}
@@ -209,8 +215,10 @@ class DownloadManager:
                     return True
             except urllib.error.HTTPError as e:
                 self._last_error = f"HTTP {e.code} {e.reason}"
-                self.logger.warning(f"Download failed for {url}: {self._last_error}")
                 tmp.unlink(missing_ok=True)
+                if archived and e.code == 404:
+                    return False
+                self.logger.warning(f"Download failed for {url}: {self._last_error}")
                 if e.code == 404:
                     return False
                 # 5xx / 429 / etc. - keep retrying
@@ -220,7 +228,7 @@ class DownloadManager:
                     f"Download attempt {attempt + 1} failed for {url}: {self._last_error}"
                 )
                 tmp.unlink(missing_ok=True)
-            if attempt < self.max_retries - 1:
+            if attempt < tries - 1:
                 if not self._sleep_cancellable(2**attempt):
                     return False  # cancelled
         return False
@@ -283,7 +291,10 @@ class DownloadManager:
 
             parsed = urlparse(item.url)
             host = parsed.hostname or ""
-            if host == "aminet.net" or host.endswith(".aminet.net"):
+            # the archive mirror first: it holds the pinned bytes, upstream may have replaced them
+            if self._download_archived(item, cached, file_progress):
+                success = True
+            elif host == "aminet.net" or host.endswith(".aminet.net"):
                 success = self._try_mirrors(
                     parsed.path,
                     cached,
@@ -302,8 +313,6 @@ class DownloadManager:
             # got-hash + size tell 'mirror returned an html error page' from 'upstream changed'
             failure = None if success else self._last_error or "download failed"
             mismatch = self._verify(cached, item) if success else None
-            if (failure or mismatch) and self._download_archived(item, cached, file_progress):
-                failure = mismatch = None
 
             if failure:
                 self._origin_path(cached).unlink(missing_ok=True)
@@ -338,17 +347,27 @@ class DownloadManager:
         file_progress: Callable[[str, int, int], None] | None,
     ) -> bool:
         """fetch the pinned copy from the archive mirror; False when it has none"""
-        if not item.expected_hash or self._cancelled():
+        if not item.expected_hash or self._mirror_down or self._cancelled():
             return False
-        upstream_error = self._last_error
+        previous_error = self._last_error
         url = archive_mirror_url(item.expected_hash, item.filename)
-        self.logger.info(f"Trying archived copy for {item.name}: {url}")
-        if self._download_file(url, cached, file_progress=file_progress, name=item.name):
+        # the mirror keeps only such names; a package pinned on the mirror has it as its own url
+        if url == item.url or not re.fullmatch(r"[A-Za-z0-9._-]+", item.filename):
+            return False
+        self.logger.debug(f"Trying archived copy for {item.name}: {url}")
+        if self._download_file(
+            url, cached, file_progress=file_progress, name=item.name, archived=True
+        ):
             if self._verify(cached, item) is None:
                 self.logger.info(f"Using archived copy of {item.name}")
                 return True
             self._discard_cache_entry(cached)
-        self._last_error = upstream_error
+        elif not self._cancelled() and not (self._last_error or "").startswith("HTTP 404"):
+            self._mirror_down = True
+            self.logger.warning(
+                "Archive mirror not reachable, using the packages' own download sites"
+            )
+        self._last_error = previous_error
         return False
 
     def _set_aside(self, cached: Path, item: DownloadItem) -> Path | None:
