@@ -4540,7 +4540,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Amelinium.lha",
-              "hash": "01D8F7312F66EEE1740AD2B5920B74B5",
+              "hash": "BC028E25E1A5346218486CABA27F2E8A",
               "path": null,
               "repo": null,
               "source": "web",
@@ -4632,7 +4632,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "2.1.6",
+            "upstream_version": "2.2.0",
             "versions": [
               "3.1",
               "3.2",
@@ -6462,7 +6462,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "DefBrowser.lha",
-              "hash": "b661d4815adf686d5a163503de68abda",
+              "hash": "e87d5b32a957a9ad9dc17e38f23d57de",
               "path": "comm/www/DefBrowser.lha",
               "repo": null,
               "source": "aminet",
@@ -6532,7 +6532,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "1.5",
+            "upstream_version": "1.6",
             "versions": [
               "3.1",
               "3.2",
@@ -8229,12 +8229,12 @@
             "description": "FAT12/16/32 filesystem handler",
             "download": {
               "check_latest_release": true,
-              "filename": "fat95.v20261218.lha",
-              "hash": "156EABA8FCF18C431F0575057B31E7BF",
+              "filename": "fat95.v20261229.lha",
+              "hash": "3135F764365461409A04E04F31164DBC",
               "path": null,
               "repo": "pulchart/fat95",
               "source": "github",
-              "tag": "v20261218",
+              "tag": "v20261229",
               "url": null
             },
             "emu68_versions": null,
@@ -8271,7 +8271,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "20261218",
+            "upstream_version": "20261229",
             "versions": [
               "3.1",
               "3.2",
@@ -9713,7 +9713,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Iconlib.lha",
-              "hash": "2ACAF33DA7AC8949D149A408EFCDFD69",
+              "hash": "DD52863BE8E151954D3D6FA0948B3BBC",
               "path": "util/libs/IconLib_46.4.lha",
               "repo": null,
               "source": "aminet",
@@ -10753,15 +10753,15 @@
             "bundle": "magicmenu",
             "conflicts": [],
             "default": false,
-            "description": "intuition menu enhancer 3.2 - pop-up, sticky and transparent menus",
+            "description": "intuition menu enhancer 3.3 - pop-up, sticky and transparent menus",
             "download": {
               "check_latest_release": true,
-              "filename": "MagicMenu_3.2.lha",
-              "hash": "F1D09E018E3A088FBF78A5ADAEB3C304",
+              "filename": "MagicMenu_3.3.lha",
+              "hash": "8A6F7248AC208BD64232E34D4141880C",
               "path": null,
               "repo": "AmiKit/MagicMenu",
               "source": "github",
-              "tag": "v3.2",
+              "tag": "v3.3",
               "url": null
             },
             "emu68_versions": null,
@@ -10835,7 +10835,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "3.2",
+            "upstream_version": "3.3",
             "versions": [
               "3.1",
               "3.2",
@@ -12519,12 +12519,12 @@
             "description": "OpenGL ES 2.0 on the Pi 4/CM4 GPU (Emu68, 32-bit RTG screen)",
             "download": {
               "check_latest_release": true,
-              "filename": "ogles2-1.3.3.lha",
-              "hash": "2a3767be400654bb155d52c9f3e46b9e",
+              "filename": "ogles2-1.5.lha",
+              "hash": "7d591382ac1be52e259fd2db10002142",
               "path": null,
               "repo": "ladislawv/ogles2",
               "source": "github",
-              "tag": "v1.3.3",
+              "tag": "v1.5",
               "url": null
             },
             "emu68_versions": null,
@@ -12617,7 +12617,7 @@
             ],
             "self_update": false,
             "updater": null,
-            "upstream_version": "1.3.3",
+            "upstream_version": "1.5",
             "versions": [
               "3.1",
               "3.2",
@@ -13544,7 +13544,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "PiStorm3D.lha",
-              "hash": "870d04e8033f0b84fb63597bc35a7d2c",
+              "hash": "5129d1986c4f1968e4916e1f06d070bb",
               "path": "util/libs/PiStorm3D.lha",
               "repo": null,
               "source": "aminet",
@@ -13632,7 +13632,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "30.0",
+            "upstream_version": "31.0",
             "versions": [
               "3.1",
               "3.2",
@@ -15381,7 +15381,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "7zip.lha",
-              "hash": "b75e321eead52100af6c9bde84cd04dd",
+              "hash": "570cb696c8222aa8dad1bae8e9f04000",
               "path": "util/arc/7zip.lha",
               "repo": null,
               "source": "aminet",
@@ -15422,7 +15422,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "26.06",
+            "upstream_version": "26.07",
             "versions": [
               "3.1",
               "3.2",
@@ -15763,7 +15763,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "StoneBench.lha",
-              "hash": "822fcf45bc9d5324311a3e4c52c2fe2f",
+              "hash": "ba77974c968d548f0ca876a88c4e3cec",
               "path": "util/moni/StoneBench.lha",
               "repo": null,
               "source": "aminet",
@@ -15828,7 +15828,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "1.99",
+            "upstream_version": "2.22",
             "versions": [
               "3.1",
               "3.2",
@@ -16954,7 +16954,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Vinced.lha",
-              "hash": "143C4626167BD94367A78BB96B044CB0",
+              "hash": "A71BD2E7B699378BC1277AE442A0568D",
               "path": "util/shell/ViNCEd.lha",
               "repo": null,
               "source": "aminet",
@@ -17172,7 +17172,7 @@
             ],
             "self_update": false,
             "updater": "update_only",
-            "upstream_version": "3.110",
+            "upstream_version": "3.111",
             "versions": [
               "3.1",
               "3.2",
@@ -18750,8 +18750,8 @@
             ]
           }
         },
-        "revision": 14,
-        "source_commit": "1f47aa5df1eba3f431766c6e53cfbdaf49f1c37b"
+        "revision": 15,
+        "source_commit": "d8d197bac3589e1fe8d18a7101680b3d2fac9cf0"
       }
     ],
     "hatcher": {
@@ -18796,12 +18796,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
       "version": "1.6.0"
     },
-    "revision": 1798478188,
+    "revision": 1798723167,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "E3DqoIIlWAOtlBefP5MPz2dfmGVUBR9hLqvUXUlwvKUW8HViTJ4CRZxVq26rpdgE2qxZz6bU8Mucnq0l4+6BDg=="
+    "value": "ym1nm43h8IMieI4jQ/943CXvMKiRvfgIrJ5p+nHyHEg9OR4vPufKq4gfjpFJzd6q92EzYRr25O/W/tlB2SNUDQ=="
   }
 }
