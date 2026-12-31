@@ -59,7 +59,7 @@ disable_overscan=1
 {% endmacro %}
 {% macro pistorm32_kernel() %}
 {% if rgb2rtg_video %}
-# RGB2RTG: the A1200's own picture on HDMI. Uninstalling it restores the #RGB2RTG-WAS: line.
+# RGB2RTG - Uninstall restores the #RGB2RTG-WAS: line
 kernel=kernel/Emu68-rgb2rtg.gz
 #RGB2RTG-WAS: kernel={{ kernel_modern }}
 {% else %}
@@ -73,6 +73,7 @@ kernel={{ kernel_modern }}
 cmdline=cmdline.txt
 # RGB2RTG begin
 dtoverlay=unicam,boot
+dtoverlay=rgb2rtg-vram
 hdmi_group={{ 2 if rgb2rtg_video == "ntsc" else 1 }}
 hdmi_mode={{ 82 if rgb2rtg_video == "ntsc" else 31 }}
 hdmi_force_mode=1

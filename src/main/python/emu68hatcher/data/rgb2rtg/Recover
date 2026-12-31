@@ -55,6 +55,7 @@ IF WARN
   Quit 20
 ENDIF
 C:rgb2rtg UNINSTALL SPLASH >NIL:
+C:rgb2rtg UNINSTALL FASTFW >NIL:
 C:rgb2rtg UNINSTALL OVERLAYS >NIL:
 Copy SYS:Emu68-Hatcher/RGB2RTG/Videocore.info DEVS:Monitors/Videocore.info CLONE
 IF WARN
@@ -73,7 +74,11 @@ IF EXISTS DEVS:AHI/rgb2rtg-hdmi.audio
   ENDIF
 ENDIF
 Delete >NIL: ENVARC:RGB2RTG ENV:RGB2RTG ALL QUIET FORCE
-Delete >NIL: ENVARC:RGB2RTG.prefs ENV:RGB2RTG.prefs C:rgb2rtg QUIET
+Delete >NIL: ENVARC:RGB2RTG.prefs ENV:RGB2RTG.prefs QUIET
 Delete >NIL: ENVARC:RGB2RTG_#? ENV:RGB2RTG_#? QUIET FORCE
 Delete >NIL: SYS:Utilities/RGB2RTG-SoundMonitor SYS:Utilities/RGB2RTG-SoundMonitor.info QUIET FORCE
+Delete >NIL: SYS:Utilities/RGB2RTG-Controller SYS:Utilities/RGB2RTG-Controller.info QUIET FORCE
+Delete >NIL: EMU68BOOT:overlays/rgb2rtg-vram.dtbo QUIET FORCE
+C:rgb2rtg UNINSTALL FLUSH >NIL:
+Delete >NIL: C:rgb2rtg QUIET
 Echo "Baseline kernel and driver restored. Power cycle the Amiga."

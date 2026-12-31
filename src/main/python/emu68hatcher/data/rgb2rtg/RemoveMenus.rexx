@@ -30,16 +30,20 @@ expected.4 = 'SUB Settings...'
 expected.5 = '(CLI) 8192 C:rgb2rtg IMAGE'
 expected.6 = 'SUB Sound...'
 expected.7 = '(CLI) 8192 C:rgb2rtg HDMISOUND=ASK'
-expected.8 = 'SUB About...'
-expected.9 = '(CLI) 8192 C:rgb2rtg ABOUT'
-expected.10 = 'ITEMBAR'
+expected.8 = 'SUB Controllers...'
+expected.9 = '(CLI) 8192 SYS:Utilities/RGB2RTG-Controller'
+expected.10 = 'SUB Play...'
+expected.11 = '(CLI) 8192 C:rgb2rtg PLAY'
+expected.12 = 'SUB About...'
+expected.13 = '(CLI) 8192 C:rgb2rtg ABOUT'
+expected.14 = 'ITEMBAR'
 text = ''
 system = 0
 do while ~eof('input')
     line = readln('input')
     if left(strip(line), 6) = 'TITLE ' then system = strip(line) = 'TITLE System'
     if system & strip(line) = expected.1 then do
-        do i = 2 to 10
+        do i = 2 to 14
             if eof('input') then do
                 call close 'input'
                 return 20

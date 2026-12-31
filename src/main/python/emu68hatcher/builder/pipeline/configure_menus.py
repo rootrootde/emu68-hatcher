@@ -208,14 +208,14 @@ def _build_toolsdaemon_menu(
     if rgb2rtg:
         lines.append(f"{_MENU_INDENT}ITEM RGB2RTG")
         for title, command in (
-            ("Init...", "ASK"),
-            ("Settings...", "IMAGE"),
-            ("Sound...", "HDMISOUND=ASK"),
-            ("About...", "ABOUT"),
+            ("Init...", "C:rgb2rtg ASK"),
+            ("Settings...", "C:rgb2rtg IMAGE"),
+            ("Sound...", "C:rgb2rtg HDMISOUND=ASK"),
+            ("Controllers...", "SYS:Utilities/RGB2RTG-Controller"),
+            ("Play...", "C:rgb2rtg PLAY"),
+            ("About...", "C:rgb2rtg ABOUT"),
         ):
-            _append_launcher(
-                lines, _MenuLauncher("System", title, f"C:rgb2rtg {command}"), keyword="SUB"
-            )
+            _append_launcher(lines, _MenuLauncher("System", title, command), keyword="SUB")
         lines.append(f"{_MENU_INDENT}ITEMBAR")
 
     lines.append(f"{_MENU_INDENT}ITEM Prefs")

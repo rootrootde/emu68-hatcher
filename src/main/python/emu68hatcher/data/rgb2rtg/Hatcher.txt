@@ -1,6 +1,7 @@
-RGB2RTG v0.81 installed by Emu68 Hatcher
+RGB2RTG v0.95 installed by Emu68 Hatcher
 
-System -> RGB2RTG opens the Init, Settings, Sound and About windows.
+System -> RGB2RTG opens the Init, Settings, Sound, Controllers, Play and
+About windows.
 Use these menus to change settings. C:rgb2rtg APPLY runs at startup.
 New installations default to picture=off when these settings are applied:
 the RTG desktop still shows, but native Amiga screens show black on HDMI.
@@ -10,6 +11,10 @@ With the AHI package installed, the RGB2RTG HDMI driver for AHI is in DEVS:AHI;
 switch AHI programs to it in the Sound window (HiFi) or with C:rgb2rtg AHI=ON.
 The splash picture chooser under Init, Expert has no effect on this image:
 the boot screen keeps the RGB2RTG logo.
+The fast PiStorm32 firmware is not on this image: its switch under Settings,
+Expert stays grey.
+The VideoCore monitor icon says SoftSprite=NO, as the upstream installer sets
+it; recovery puts the icon back as it was.
 Do not run MENU, UNMENU or the upstream installer/uninstaller: they do not
 know Hatcher's System submenu or matched recovery files.
 
