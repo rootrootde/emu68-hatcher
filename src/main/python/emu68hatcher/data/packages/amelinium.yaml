@@ -2,7 +2,7 @@ name: amelinium
 friendly_name: Amelinium
 group: Internet
 description: 'web browser with optional javascript'
-upstream_version: '2.2.0'
+upstream_version: '2.2.2'
 versions:
 - '3.1'
 - '3.2'
@@ -14,7 +14,7 @@ self_update: true
 download:
   source: web
   url: http://juen.in/latest/amelinium/Amelinium.lha
-  hash: BC028E25E1A5346218486CABA27F2E8A
+  hash: 8C9C41C9577A28A0FEC1CEC6C1BD048C
   filename: Amelinium.lha
 install:
 - from: Amelinium_040
