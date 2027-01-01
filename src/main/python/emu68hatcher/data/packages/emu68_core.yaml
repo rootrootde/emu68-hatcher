@@ -8,6 +8,10 @@ versions:
 - 3.2.2.1
 - 3.2.3
 - '3.9'
+emu68_versions:
+- 1.0.7
+- 1.1.0-beta.1
+- pistorm5
 mandatory: true
 default: false
 updater: held

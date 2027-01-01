@@ -519,12 +519,10 @@ class Emu68BuildIndex(BaseModel):
 
 
 def _asset_payload(release: _TableRelease, asset: _TableAsset) -> dict:
-    # any tag: 26.0 takes VideoCore.card from the 1.1.0-beta.1 release
     expected = (
-        rf"https://github\.com/{re.escape(release.repository)}/releases/download/"
-        rf"\w[\w.-]*/{re.escape(asset.filename)}"
+        f"https://github.com/{release.repository}/releases/download/{release.tag}/{asset.filename}"
     )
-    if asset.url is not None and not re.fullmatch(expected, asset.url):
+    if asset.url is not None and asset.url != expected:
         raise ValueError(
             f"{release.version}: url for {asset.filename} is not the release asset url"
         )

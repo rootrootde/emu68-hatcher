@@ -1,0 +1,21 @@
+name: emu68_tools_26
+friendly_name: Emu68 Tools 26
+group: System
+description: 'emu68 tools for Emu68 26.0'
+upstream_version: '26.0'
+versions:
+- '3.1'
+- '3.2'
+- 3.2.2.1
+- 3.2.3
+- '3.9'
+emu68_versions:
+- '26.0'
+mandatory: false
+updater: held
+download:
+  source: github
+  repo: michalsc/Emu68-tools
+  tag: v26.0
+  hash: 169C9C8C8CA0EE2C8666B0D2312183E6
+  filename: Emu68-tools.zip

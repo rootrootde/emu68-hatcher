@@ -282,6 +282,27 @@
       "archive": {
         "filename": "Emu68-tools.zip",
         "kind": "zip",
+        "md5": "169c9c8c8ca0ee2c8666b0d2312183e6",
+        "sha256": "8cc4ab75c8a2f65026d339a6be9ea3ca50d5b29ab85d01c9c34b998beee4ab00",
+        "size": 1805584,
+        "url": "https://github.com/michalsc/Emu68-tools/releases/download/v26.0/Emu68-tools.zip"
+      },
+      "files": [
+        {
+          "member": "VideoCore/VideoCore.card",
+          "sha256": "6fceafe1b74204591351e2636b06c5943fa3dcf8043d99d56f72a7e2731770e8",
+          "size": 32320,
+          "to": "Libs/Picasso96/VideoCore.card"
+        }
+      ],
+      "id": "emu68_core_26",
+      "requires": [],
+      "upstream_version": "2.0"
+    },
+    {
+      "archive": {
+        "filename": "Emu68-tools.zip",
+        "kind": "zip",
         "md5": "505c72151d67988e415b330aa6e19a8c",
         "sha256": "d8386650d9f6094a0b858fc62619c58188acf2037b98a55452a5331d29f6ec1a",
         "size": 1753452,
@@ -295,9 +316,9 @@
           "to": "C/EMU68INFO"
         }
       ],
-      "id": "emu68_core",
+      "id": "emu68_info_26",
       "requires": [],
-      "upstream_version": null
+      "upstream_version": "0.1"
     },
     {
       "archive": {

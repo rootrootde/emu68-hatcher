@@ -43,6 +43,7 @@ dosbox_rtg
 edgesnap
 emu68_driver_stack
 emu68_tools
+emu68_tools_26
 expat_library
 fat95
 filesysbox

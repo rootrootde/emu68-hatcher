@@ -17,3 +17,5 @@ download:
   tag: v1.1
   hash: 505C72151D67988E415B330AA6E19A8C
   filename: Emu68-tools.zip
+  # Emu68 26.0 uses emu68_tools_26; Emu68Info, Emu68EDID, ListDeviceTree and WaitUntilConnected are only here
+  check_latest_release: false

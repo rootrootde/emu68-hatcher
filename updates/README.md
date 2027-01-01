@@ -124,7 +124,7 @@ The **components** list of each release names the driver packages Emu68 Manager 
 install with it. **data/reference/emu68_components.json** locks their archive urls,
 MD5 pins, archive member names, target paths and sha256 hashes. A change to one of
 those packages or to the archive it installs from (**emu68_driver_stack**,
-**emu68_tools**, **genet_device_legacy**: a new **hash**, **tag** or **filename**) needs
+**emu68_tools**, **emu68_tools_26**, **genet_device_legacy**: a new **hash**, **tag** or **filename**) needs
 **scripts/lock-emu68-components.py** run and the lock committed with it; otherwise
 **export-emu68-releases.py** stops, and **--check** names the stale package.
 
