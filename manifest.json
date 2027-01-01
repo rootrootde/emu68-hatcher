@@ -114,12 +114,12 @@
         "url": null
       }
     },
-    "revision": 1798723167,
+    "revision": 1798840943,
     "schema_version": 1
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "3H2FLEfBsrnOYRZUJ4ugTCvZ62xkmtm0Vx633mEA0nLLOWwe0G6jzy9vlO4/Y9pkLutpDxqrBnS+9ualGU2iCQ=="
+    "value": "aaf+4GGQuBUJrn3fAsbw/181HfUvi3zgRreDukIGrDuvtr8lIhGyBl6EZUuTASTBPWkHO268ZbBIqCr9n8+bAQ=="
   }
 }

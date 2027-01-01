@@ -4540,7 +4540,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "Amelinium.lha",
-              "hash": "BC028E25E1A5346218486CABA27F2E8A",
+              "hash": "8C9C41C9577A28A0FEC1CEC6C1BD048C",
               "path": null,
               "repo": null,
               "source": "web",
@@ -4632,7 +4632,7 @@
             "scripts": [],
             "self_update": true,
             "updater": null,
-            "upstream_version": "2.2.0",
+            "upstream_version": "2.2.2",
             "versions": [
               "3.1",
               "3.2",
@@ -8229,12 +8229,12 @@
             "description": "FAT12/16/32 filesystem handler",
             "download": {
               "check_latest_release": true,
-              "filename": "fat95.v20261229.lha",
-              "hash": "3135F764365461409A04E04F31164DBC",
+              "filename": "fat95.v20270101.lha",
+              "hash": "21A7D1363DA627F3C52774CFF3186DBF",
               "path": null,
               "repo": "pulchart/fat95",
               "source": "github",
-              "tag": "v20261229",
+              "tag": "v20270101",
               "url": null
             },
             "emu68_versions": null,
@@ -8271,7 +8271,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "20261229",
+            "upstream_version": "20270101",
             "versions": [
               "3.1",
               "3.2",
@@ -15381,7 +15381,7 @@
             "download": {
               "check_latest_release": true,
               "filename": "7zip.lha",
-              "hash": "570cb696c8222aa8dad1bae8e9f04000",
+              "hash": "d2004012c5da66f5863aa22b818de8fa",
               "path": "util/arc/7zip.lha",
               "repo": null,
               "source": "aminet",
@@ -15422,7 +15422,7 @@
             "scripts": [],
             "self_update": false,
             "updater": null,
-            "upstream_version": "26.07",
+            "upstream_version": "26.07a",
             "versions": [
               "3.1",
               "3.2",
@@ -18750,8 +18750,8 @@
             ]
           }
         },
-        "revision": 15,
-        "source_commit": "d8d197bac3589e1fe8d18a7101680b3d2fac9cf0"
+        "revision": 16,
+        "source_commit": "df91f7b4d00393d6bb5c21a5c9cd9bcded05e39d"
       }
     ],
     "hatcher": {
@@ -18796,12 +18796,12 @@
       "release_url": "https://github.com/rootrootde/emu68-hatcher/releases/tag/v1.6.0",
       "version": "1.6.0"
     },
-    "revision": 1798723167,
+    "revision": 1798840943,
     "schema_version": 2
   },
   "signature": {
     "algorithm": "ed25519",
     "key_id": "updates-2026",
-    "value": "ym1nm43h8IMieI4jQ/943CXvMKiRvfgIrJ5p+nHyHEg9OR4vPufKq4gfjpFJzd6q92EzYRr25O/W/tlB2SNUDQ=="
+    "value": "8tZa4yPrcrkJ9kiYYb940jm5QrvkhiltviVspkxLOmz3kHUJbQDDh+zZB3M0BDAs0b4yc2DMprOmhTf+7ukzDA=="
   }
 }
